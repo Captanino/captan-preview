@@ -309,6 +309,7 @@ function initCatalogAndConfigurator() {
   const cfgSwatches = document.querySelectorAll('#cfgSwatches .sw-dot');
   const cfgCustomColor = document.getElementById('cfgCustomColor');
   const cfgColorHex = document.getElementById('cfgColorHex');
+  const cfgMotionEffect = document.getElementById('cfgMotionEffect');
   const cfgPkgRadios = document.querySelectorAll('input[name="cfgPkg"]');
   const cfgSeoRadios = document.querySelectorAll('input[name="cfgSeoTier"]');
   const cfgModuleChecks = document.querySelectorAll('#cfgModules input[type="checkbox"]');
@@ -616,15 +617,22 @@ function initCatalogAndConfigurator() {
     const seoPrice = seoRadio ? Number(seoRadio.dataset.price) : 0;
     const seoScore = seoRadio ? Number(seoRadio.dataset.score) : 92;
 
+    const motionOpt = cfgMotionEffect ? cfgMotionEffect.options[cfgMotionEffect.selectedIndex] : null;
+    const motionName = motionOpt ? motionOpt.value : 'Dezente Standard-Motion';
+    const motionPrice = motionOpt ? Number(motionOpt.dataset.price || 0) : 0;
+
     const lineItems = [{ label: pkgName, price: `${pkgPrice.toLocaleString('de-DE')} €` }];
     if (extraPages > 0) {
       lineItems.push({ label: `+${extraPages} Unterseite(n)`, price: `+${extraPagesPrice} €` });
+    }
+    if (motionPrice > 0) {
+      lineItems.push({ label: `Motion: ${motionName}`, price: `+${motionPrice} €` });
     }
     if (seoPrice > 0) {
       lineItems.push({ label: seoName, price: `+${seoPrice} €` });
     }
 
-    let oneTimeTotal = pkgPrice + extraPagesPrice + seoPrice;
+    let oneTimeTotal = pkgPrice + extraPagesPrice + motionPrice + seoPrice;
     let monthlyTotal = 0;
     const modsList = [];
 
@@ -656,6 +664,7 @@ function initCatalogAndConfigurator() {
       `Firmenname: ${bizName}\n` +
       `Zielregion (Local SEO): ${city}\n` +
       `Design-Stil: ${selectedStyle}\n` +
+      `Motion-Signatur: ${motionName}${motionPrice ? ` (+${motionPrice} €)` : ' (Inklusive)'}\n` +
       `Akzentfarbe: ${selectedColorName} (${selectedColor})\n` +
       `Paket: ${pkgName}${extraPages ? ` + ${extraPages} Zusatzseite(n)` : ''}\n` +
       `SEO-Paket: ${seoName} (Potenzial ${seoScore}/100)\n` +
@@ -677,6 +686,8 @@ function initCatalogAndConfigurator() {
       extraPagesPrice,
       seoName,
       seoScore,
+      motionName,
+      motionPrice,
       daysText,
       lineItems,
       oneTimeTotal,
@@ -692,7 +703,12 @@ function initCatalogAndConfigurator() {
     if (cfgExtraPagesVal) {
       cfgExtraPagesVal.textContent = `${s.extraPages} Seite(n) (+${s.extraPagesPrice} €)`;
     }
-    if (cfgPvStyle) cfgPvStyle.textContent = selectedStyle;
+    if (cfgPvStyle) {
+      cfgPvStyle.textContent =
+        s.motionName && s.motionName !== 'Dezente Standard-Motion'
+          ? `${selectedStyle} · ${s.motionName}`
+          : selectedStyle;
+    }
     if (cfgPvBody) {
       cfgPvBody.style.background = pal.bg;
       cfgPvBody.style.color = pal.ink;
@@ -768,6 +784,19 @@ function initCatalogAndConfigurator() {
   cfgPkgRadios.forEach((r) => r.addEventListener('change', updateConfigurator));
   cfgSeoRadios.forEach((r) => r.addEventListener('change', updateConfigurator));
   cfgModuleChecks.forEach((c) => c.addEventListener('change', updateConfigurator));
+  if (cfgMotionEffect) cfgMotionEffect.addEventListener('change', updateConfigurator);
+
+  window.applyMotionEffectToConfigurator = (effectName) => {
+    if (cfgMotionEffect) {
+      const opt = Array.from(cfgMotionEffect.options).find((o) => o.value === effectName);
+      if (opt) cfgMotionEffect.value = opt.value;
+      cfgMotionEffect.classList.add('is-highlighted');
+      setTimeout(() => cfgMotionEffect.classList.remove('is-highlighted'), 1600);
+    }
+    updateConfigurator();
+    const target = document.getElementById('konfigurator');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   if (cfgCopyBtn) {
     cfgCopyBtn.addEventListener('click', async () => {

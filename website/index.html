@@ -106,8 +106,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../assets/brand-tokens.css?v=20261222a" />
-  <link rel="stylesheet" href="styles.css?v=20261222a" />
+  <link rel="stylesheet" href="../assets/brand-tokens.css?v=20261222b" />
+  <link rel="stylesheet" href="styles.css?v=20261222b" />
 </head>
 <body>
   <div class="grain-overlay" aria-hidden="true"></div>
@@ -143,7 +143,8 @@
     <a href="#projekte">Konzept-Studien</a>
     <a href="#referenzen">Live-Showcase</a>
     <a href="#pakete">Pakete</a>
-    <a href="#katalog">Branchen (72+)</a>
+    <a href="#motion-studio">UI/UX Motion (16)</a>
+    <a href="#katalog">Branchen (96+)</a>
     <a href="#faq">FAQ</a>
     <a href="#kontakt" class="btn btn-primary" style="margin-top:8px;">Kostenlose Analyse</a>
   </div>
@@ -739,19 +740,63 @@
   </section>
 
   <!-- ======================================================================
-       BRANCHEN-BIBLIOTHEK (72+) & LIVE STUDIO WEBSITE-KONFIGURATOR
+       INTERAKTIVES UI/UX & MOTION-ATELIER (16 LIVE-KOMPONENTEN)
+       ====================================================================== -->
+  <section class="section-dark section-pad motion-studio-section" id="motion-studio" style="border-top: 1px solid var(--border-dark);">
+    <div class="container">
+      <div class="catalog-head" data-reveal>
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> UI/UX &amp; MOTION-ATELIER · ANTI-SLOP DESIGN</span>
+          <h2 class="section-heading">16 interaktive <span class="serif-accent">Design-Effekte.</span><br />Direkt im Browser testbar.</h2>
+          <p class="section-lead">
+            Warum viele Websites heute austauschbar wirken? Weil ihnen feine Bewegung, Physik und spürbare Detailqualität fehlen. Testen Sie unsere 16 sauberen 60-FPS-Bausteine live – und übernehmen Sie Ihre Favoriten direkt in den Konfigurator.
+          </p>
+        </div>
+        <div class="motion-counter" id="motionCounter">16 von 16 Live-Effekten</div>
+      </div>
+
+      <div class="ml-toolbar" data-reveal>
+        <div class="ml-pills" id="motionCatPills" role="group" aria-label="Motion Kategorie">
+          <button type="button" class="ml-pill active" data-ml-cat="Alle">Alle (16)</button>
+          <button type="button" class="ml-pill" data-ml-cat="Anti-Slop UI">Anti-Slop UI</button>
+          <button type="button" class="ml-pill" data-ml-cat="Motion &amp; Scroll">Motion &amp; Scroll</button>
+          <button type="button" class="ml-pill" data-ml-cat="3D &amp; Physik">3D &amp; Physik</button>
+          <button type="button" class="ml-pill" data-ml-cat="Conversion-UX">Conversion-UX</button>
+        </div>
+        <div class="ml-search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="motionSearch" placeholder="Effekt suchen (z. B. 3D, Physik, Beam, Dock...)" aria-label="UI-Effekt suchen" />
+        </div>
+      </div>
+
+      <div class="ml-grid" id="motionGrid"></div>
+
+      <div class="ml-jump-banner" data-reveal>
+        <span>Passende Branchen-Vorlage gesucht? Unten warten <strong>96 vorkonfigurierte Branchen-Konzepte</strong> mit SEO-Keywords &amp; Live-Kalkulator.</span>
+        <a href="#katalog" class="btn btn-ghost-dark btn-sm">Zu den 96 Branchen →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       BRANCHEN-BIBLIOTHEK (96) & LIVE STUDIO WEBSITE-KONFIGURATOR
        ====================================================================== -->
   <section class="section-light section-pad" id="katalog" style="border-top: 1px solid var(--border-light);">
     <div class="container">
       <div class="catalog-head" data-reveal>
         <div>
           <span class="eyebrow"><span class="eyebrow-dot"></span> BRANCHEN-BIBLIOTHEK &amp; LIVE-STUDIO</span>
-          <h2 class="section-heading">72 Branchen-Konzepte.<br />Oder direkt <span class="serif-accent">maßgeschneidert konfigurieren.</span></h2>
+          <h2 class="section-heading">96 Branchen-Konzepte.<br />Oder direkt <span class="serif-accent">maßgeschneidert konfigurieren.</span></h2>
           <p class="section-lead">
             Jedes Branchen-Konzept enthält erprobte Conversion-Strukturen, lokale Google-SEO-Keywords und transparente Festpreise ab Werk. Prüfen Sie die Live-Vorschau oder konfigurieren Sie unten Ihre Wunsch-Website in Echtzeit.
           </p>
         </div>
-        <div class="catalog-counter" id="catalogCounter">72 von 72 Branchen-Konzepten</div>
+        <div class="catalog-counter" id="catalogCounter">96 von 96 Branchen-Konzepten</div>
+      </div>
+
+      <div class="catalog-motion-strip" data-reveal>
+        <span>✨ Neu: Alle 16 interaktiven UI/UX- &amp; Motion-Bausteine (3D, Physik, Beam, Dock) direkt kombinierbar.</span>
+        <a href="#motion-studio">↑ Motion-Atelier ansehen</a>
       </div>
 
       <!-- SEO & Performance Trust Strip -->
@@ -780,7 +825,7 @@
         </div>
 
         <div class="filter-pills" id="categoryPills" role="group" aria-label="Branchenkategorie">
-          <button type="button" class="cat-pill active" data-cat="Alle">Alle (72)</button>
+          <button type="button" class="cat-pill active" data-cat="Alle">Alle (96)</button>
           <button type="button" class="cat-pill" data-cat="Handwerk &amp; Bau">Handwerk &amp; Bau</button>
           <button type="button" class="cat-pill" data-cat="Gastronomie &amp; Food">Gastronomie &amp; Food</button>
           <button type="button" class="cat-pill" data-cat="Gesundheit &amp; Praxis">Gesundheit &amp; Praxis</button>
@@ -913,6 +958,29 @@
                 <input type="color" id="cfgCustomColor" value="#2563EB" aria-label="Eigene Wunschfarbe" />
                 <span id="cfgColorHex">#2563EB</span>
               </label>
+            </div>
+
+            <div class="cfg-motion-pick">
+              <label for="cfgMotionEffect">UI/UX &amp; Motion-Signatur (aus dem Motion-Atelier)</label>
+              <select id="cfgMotionEffect">
+                <option value="Dezente Standard-Motion" data-price="0">Dezente Standard-Motion (Inklusive)</option>
+                <option value="Border-Beam &amp; Cursor-Spotlight" data-price="0">Border-Beam &amp; Cursor-Spotlight (Inklusive)</option>
+                <option value="Spring Magnetic Action-Dock" data-price="0">Spring Magnetic Action-Dock (Inklusive)</option>
+                <option value="Hyper-Text Scramble &amp; Split-Flap" data-price="0">Hyper-Text Scramble &amp; Split-Flap (Inklusive)</option>
+                <option value="Animated Conversion-Beam" data-price="0">Animated Conversion-Beam (Inklusive)</option>
+                <option value="Spring Number-Ticker" data-price="0">Spring Number-Ticker (Inklusive)</option>
+                <option value="3D Stacked Review-Deck" data-price="0">3D Stacked Review-Deck (Inklusive)</option>
+                <option value="Dynamic Island &amp; Morph-Tabs" data-price="0">Dynamic Island &amp; Morph-Tabs (Inklusive)</option>
+                <option value="Live-Audit Status-Trace" data-price="0">Live-Audit Status-Trace (Inklusive)</option>
+                <option value="Vektor Micro-Icon Draw" data-price="0">Vektor Micro-Icon Draw (Inklusive)</option>
+                <option value="Dual-Marquee &amp; Shimmer-CTA" data-price="0">Dual-Marquee &amp; Shimmer-CTA (Inklusive)</option>
+                <option value="3D Parallax &amp; Holographic Glare" data-price="180">3D Parallax &amp; Holographic Glare (+180 €)</option>
+                <option value="2D Physik &amp; Gravity-Tags" data-price="180">2D Physik &amp; Gravity-Tags (+180 €)</option>
+                <option value="Interaktives Vektor-Wellenfeld" data-price="180">Interaktives Vektor-Wellenfeld (+180 €)</option>
+                <option value="Timeline-Keyframe Scrubber" data-price="180">Timeline-Keyframe Scrubber (+180 €)</option>
+                <option value="App-View Page-Transition" data-price="180">App-View Page-Transition (+180 €)</option>
+                <option value="3D Wireframe &amp; Aurora-Mesh" data-price="180">3D Wireframe &amp; Aurora-Mesh (+180 €)</option>
+              </select>
             </div>
           </div>
 
@@ -1268,7 +1336,8 @@
           <a href="#leistungen">Leistungen</a>
           <a href="#projekte">Konzept-Studien</a>
           <a href="#referenzen">Live-Showcase</a>
-          <a href="#katalog">Branchen (72+)</a>
+          <a href="#motion-studio">Motion-Atelier</a>
+          <a href="#katalog">Branchen (96+)</a>
           <a href="#pakete">Pakete</a>
           <a href="../brand-guidelines.html">Brand Guidelines</a>
           <a href="impressum.html">Impressum</a>
@@ -1283,7 +1352,8 @@
     </div>
   </footer>
 
-  <script src="catalog-data.js?v=20261222a"></script>
-  <script src="app.js?v=20261222a"></script>
+  <script src="catalog-data.js?v=20261222b"></script>
+  <script src="motion-lab.js?v=20261222b"></script>
+  <script src="app.js?v=20261222b"></script>
 </body>
 </html>
