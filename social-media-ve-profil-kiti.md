@@ -1,4 +1,4 @@
-# SOLITUDE — Sosyal Medya & İşletme Profili Kiti
+# CAPTAN — Sosyal Medya & İşletme Profili Kiti
 
 Tüm profil görsellerini [export-png.html](assets/export-png.html) üzerinden tek tıkla **PNG** olarak indirip aşağıdaki hazır Almanca metinleri doğrudan yapıştırabilirsin.
 
@@ -8,7 +8,7 @@ Tüm profil görsellerini [export-png.html](assets/export-png.html) üzerinden t
 
 Gewerbe kaydını aldıktan sonra açacağın ilk hesap budur. Bir esnaf ismini Google'da arattığında karşına boşluk değil, resmi profilin çıkmalı.
 
-- **Unternehmensname:** `SOLITUDE — Webdesign & Digitale Präsenz`
+- **Unternehmensname:** `CAPTAN — Webdesign & Digitale Präsenz`
 - **Hauptkategorie:** `Webdesigner` (Ek kategoriler: `Internet-Marketing-Service`, `Werbeagentur`)
 - **Einzugsgebiet (Hizmet Bölgesi):** `Gerlingen`, `Stuttgart`, `Leonberg`, `Ditzingen`, `Korntal-Münchingen`, `Ludwigsburg`
 - **Kapak Görseli:** `assets/social/google-business-cover.svg` (PNG olarak indir)
@@ -16,7 +16,7 @@ Gewerbe kaydını aldıktan sonra açacağın ilk hesap budur. Bir esnaf ismini 
 
 **Kopyala-Yapıştır İşletme Açıklaması (Beschreibung):**
 ```text
-SOLITUDE entwickelt schnelle, mobiloptimierte Websites für lokale Unternehmen in Gerlingen und der Region Stuttgart. Wir modernisieren veraltete Webauftritte, verbessern die lokale Google-Sichtbarkeit und sorgen für eine verlässliche technische Betreuung – klar strukturiert, transparent im Preis und ohne unnötiges Agentur-Blabla.
+CAPTAN entwickelt schnelle, mobiloptimierte Websites für lokale Unternehmen in Gerlingen und der Region Stuttgart. Wir modernisieren veraltete Webauftritte, verbessern die lokale Google-Sichtbarkeit und sorgen für eine verlässliche technische Betreuung – klar strukturiert, transparent im Preis und ohne unnötiges Agentur-Blabla.
 ```
 
 ---
@@ -26,20 +26,20 @@ SOLITUDE entwickelt schnelle, mobiloptimierte Websites für lokale Unternehmen i
 Alman esnafın çoğu mail yerine hızlıca WhatsApp üzerinden fotoğraf veya onay gönderir. Kişisel hattından ayrı bir iş profili kur (veya çift SIM / WhatsApp Business kullan).
 
 - **Profil Fotoğrafı:** `assets/social/whatsapp-profile.svg` (PNG olarak indir)
-- **İşletme Adı:** `SOLITUDE`
+- **İşletme Adı:** `CAPTAN`
 - **Kategori:** `Dienstleistung / IT & Webdesign`
 - **Kısa Açıklama (Info):** `Moderne Websites für lokale Unternehmen · Gerlingen & Stuttgart`
-- **Web Sitesi:** `https://bysolitude.de`
-- **E-Posta:** `kontakt@bysolitude.de`
+- **Web Sitesi:** `https://bycaptan.de`
+- **E-Posta:** `kontakt@bycaptan.de`
 
 **Otomatik Karşılama Mesajı (Begrüßungsnachricht):**
 ```text
-Hallo und vielen Dank für Ihre Nachricht an SOLITUDE! Teilen Sie uns gerne kurz mit, um welches Unternehmen oder welche Website es geht – wir melden uns in der Regel noch am selben Tag zurück.
+Hallo und vielen Dank für Ihre Nachricht an CAPTAN! Teilen Sie uns gerne kurz mit, um welches Unternehmen oder welche Website es geht – wir melden uns in der Regel noch am selben Tag zurück.
 ```
 
 **Mesai Dışı Otomatik Mesaj (Abwesenheitsnotiz):**
 ```text
-Vielen Dank für Ihre Nachricht! Wir sind aktuell außerhalb unserer Bürozeiten nicht direkt erreichbar, melden uns aber am nächsten Werktag zuverlässig bei Ihnen. Viele Grüße – SOLITUDE
+Vielen Dank für Ihre Nachricht! Wir sind aktuell außerhalb unserer Bürozeiten nicht direkt erreichbar, melden uns aber am nächsten Werktag zuverlässig bei Ihnen. Viele Grüße – CAPTAN
 ```
 
 ---
@@ -54,26 +54,26 @@ Vielen Dank für Ihre Nachricht! Wir sind aktuell außerhalb unserer Bürozeiten
 ```text
 Viele starke Handwerksbetriebe, Praxen und Restaurants verlieren täglich Kunden, weil ihre Website von 2012 stammt, auf dem Smartphone nicht funktioniert oder „Nicht sicher“ anzeigt.
 
-SOLITUDE baut schlanke, blitzschnelle Webauftritte ohne Baukasten-Ballast – speziell für lokale Betriebe in Gerlingen, Leonberg, Ditzingen und Stuttgart.
+CAPTAN baut schlanke, blitzschnelle Webauftritte ohne Baukasten-Ballast – speziell für lokale Betriebe in Gerlingen, Leonberg, Ditzingen und Stuttgart.
 
 • Webdesign & Relaunch (Mobile-First)
 • Lokale Sichtbarkeit (Local SEO & Google-Profil)
 • Laufende Betreuung & Updates ohne Technik-Stress
 
-Kostenlose Ersteinschätzung: kontakt@bysolitude.de | https://bysolitude.de
+Kostenlose Ersteinschätzung: kontakt@bycaptan.de | https://bycaptan.de
 ```
 
 ---
 
 ## 4. Instagram (İsteğe Bağlı Vitrin)
 
-- **Kullanıcı Adı Önerisi:** `@bysolitude.de` veya `@solitude.webdesign`
+- **Kullanıcı Adı Önerisi:** `@bycaptan.de` veya `@captan.webdesign`
 - **Bio:**
 ```text
 Websites mit Charakter.
 Für lokale Betriebe in Stuttgart & Gerlingen.
 ⚡ < 0,8s Ladezeit · Mobiloptimiert · Local SEO
 📩 Kostenlose Analyse 👇
-bysolitude.de
+bycaptan.de
 ```
 - **İlk Gönderi Taslağı:** `assets/social/instagram-showcase-card.svg` (1080×1080 PNG olarak indir).

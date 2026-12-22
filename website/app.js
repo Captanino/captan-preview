@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOLITUDE — Interactive Motion & UI Controller
+   CAPTAN — Interactive Motion & UI Controller
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -163,7 +163,7 @@ function initContactForm() {
     );
 
     if (mailFallback) {
-      mailFallback.href = `mailto:kontakt@bysolitude.de?subject=${subject}&body=${body}`;
+      mailFallback.href = `mailto:kontakt@bycaptan.de?subject=${subject}&body=${body}`;
     }
 
     feedback.innerHTML =
@@ -259,7 +259,7 @@ function initShowcaseMarquee() {
 }
 
 function initCatalogAndConfigurator() {
-  const catalog = Array.isArray(window.SOLITUDE_CATALOG) ? window.SOLITUDE_CATALOG : [];
+  const catalog = Array.isArray(window.CAPTAN_CATALOG) ? window.CAPTAN_CATALOG : [];
   const grid = document.getElementById('catalogGrid');
   const counter = document.getElementById('catalogCounter');
   const searchInput = document.getElementById('catalogSearch');
@@ -650,7 +650,7 @@ function initCatalogAndConfigurator() {
     const notes = (cfgNotes?.value || '').trim() || '-';
 
     const text =
-      `SOLITUDE Live-Studio Website-Konfiguration\n` +
+      `CAPTAN Live-Studio Website-Konfiguration\n` +
       `==========================================\n` +
       `Branche / Vorlage: ${industry}\n` +
       `Firmenname: ${bizName}\n` +
@@ -729,7 +729,7 @@ function initCatalogAndConfigurator() {
     if (cfgMailBtn) {
       const subj = encodeURIComponent(`Website-Konfiguration: ${s.bizName} (${s.industry})`);
       const body = encodeURIComponent(s.text);
-      cfgMailBtn.href = `mailto:kontakt@bysolitude.de?subject=${subj}&body=${body}`;
+      cfgMailBtn.href = `mailto:kontakt@bycaptan.de?subject=${subj}&body=${body}`;
     }
   }
 

@@ -10,7 +10,7 @@ if (!chromePath || !targetUri || !outPng) {
 }
 
 const port = 9229 + Math.floor(Math.random() * 400);
-const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'solitude-cdp-'));
+const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'captan-cdp-'));
 
 const chrome = spawn(
   chromePath,

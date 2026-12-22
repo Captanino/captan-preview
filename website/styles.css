@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOLITUDE — Flagship Agency Stylesheet
+   CAPTAN — Flagship Agency Stylesheet
    Land-book Architectural Minimalism × MotionSites.ai Kinetic Depth
    ========================================================================== */
 
@@ -536,7 +536,7 @@ svg {
   flex-direction: column;
 }
 
-/* AFTER (Modern SOLITUDE Build) */
+/* AFTER (Modern CAPTAN Build) */
 .layer-after {
   background: #0B0D12;
   color: #F6F5F1;
@@ -701,7 +701,7 @@ svg {
   font-size: 0.72rem;
 }
 
-/* Modern SOLITUDE Mock Content */
+/* Modern CAPTAN Mock Content */
 .mock-modern-body {
   padding: 34px 40px;
   height: 100%;

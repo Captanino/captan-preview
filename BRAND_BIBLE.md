@@ -1,15 +1,17 @@
-# SOLITUDE — Marka Kitabı (Brand Bible v1.0)
+# CAPTAN — Marka Kitabı (Brand Bible v1.0)
 
-Bu rehber, **SOLITUDE** markasının stratejik temelini, görsel dilini, fiyatlandırma yapısını ve Almanya’daki resmi çıkış (Kleingewerbe) yol haritasını özetler.
+Bu rehber, **CAPTAN** markasının stratejik temelini, görsel dilini, fiyatlandırma yapısını ve Almanya’daki resmi çıkış (Kleingewerbe) yol haritasını özetler.
 
 ---
 
-## 1. Marka Mimarisi: SOLITUDE vs. CAPTAN
+## 1. Marka Mimarisi: Kurumsal CAPTAN Kimliği & Kanal Ayrımı
 
-- **SOLITUDE (B2B Web Ajansı):** Yerel işletmelere (zanaatkarlar, restoranlar, klinikler, avukatlar, oto servisleri) yüksek güven veren ciddi, mimari, kurumsal marka.
-- **CAPTAN (Kişisel Yaratıcı Kimlik):** Oyun, içerik üretimi ve kişisel deneysel projeler için ayrı kalır. İki dünya birbirine karıştırılmaz.
-- **Marka Adı Kuralı:** İsim tek kelimedir: **`SOLITUDE`**. Yanına "Digital" veya "Media" eklenmez; işi her zaman sabit alt imza (*Tagline*) açıklar:
-  > **SOLITUDE** — *Webdesign & Digitale Präsenz*
+- **CAPTAN (B2B Web Ajansı):** Yerel işletmelere (zanaatkarlar, restoranlar, klinikler, avukatlar, oto servisleri) yüksek güven veren ciddi, mimari, kurumsal web tasarım markası.
+- **Kişisel / Oyun İçeriklerinden Kesin Ayrım:** Kişisel sosyal medya, oyun veya deneysel projeler ayrı hesaplarda tutulur; kurumsal **CAPTAN** (Google Unternehmensprofil, LinkedIn, WhatsApp Business, `bycaptan.de`) kanallarıyla asla karıştırılmaz.
+- **Marka Adı Kuralı:** İsim tek kelimedir: **`CAPTAN`**. Yanına "Digital" veya "Media" eklenmez; işi her zaman sabit alt imza (*Tagline*) açıklar:
+  > **CAPTAN** — *Webdesign & Digitale Präsenz*
+- **Telefon & Sözlü İletişim İpucu:** Almanya’da telefonla konuşurken veya e-posta adresi verirken karışıklığı önlemek için tek cümle yeterlidir:
+  > *„Captan – ohne i, C-A-P-T-A-N.“*
 
 ---
 
@@ -33,7 +35,7 @@ Tüm renk ve tipografi sabitleri [`assets/brand-tokens.css`](assets/brand-tokens
 | Koyu Zemin | **Obsidian** | `#0A0B0E` | Hero, koyu bento kartları, kartvizit ön yüzü |
 | Koyu Kart | **Carbon** | `#12141A` | Bento kartları, form yüzeyi |
 | Açık Zemin | **Warm Alabaster** | `#F6F5F1` | Portföy/paket bölümleri, kartvizit arka yüzü |
-| Ana Vurgu | **Precision Cobalt** | `#2563EB` | CTA butonları, ikon çekirdeği, aktif bağlantılar |
+| Ana Vurgu | **Precision Cobalt** | `#2563EB` | CTA butonları, C-Monolith çekirdek noktası, aktif bağlantılar |
 | Durum Rozeti | **Signal Emerald** | `#10B981` | Müsaitlik durumu, PageSpeed 99/100 göstergesi |
 
 **Yazı Tipleri:**
@@ -60,7 +62,7 @@ Almanya’da **Kleinunternehmerregelung (§ 19 UStG)** kapsamında başlandığ�
 
 Satış yapmadan önce kenarda hazır bekleyecek olan resmi adımlar:
 
-1. **DPMA Marka Kontrolü:** [register.dpma.de](https://register.dpma.de) üzerinden Almanya’da IT/Webdesign sınıfında (Nizza-Klasse 42) birebir `SOLITUDE` çakışması olup olmadığını kontrol et.
+1. **DPMA Marka Kontrolü:** [register.dpma.de](https://register.dpma.de) üzerinden Almanya’da IT/Webdesign sınıfında (Nizza-Klasse 42) birebir `CAPTAN` tescili olup olmadığını kontrol et.
 2. **Gewerbeanmeldung (Gerlingen / Belediye):**
    - Faaliyet tanımını (*Tätigkeit*) dar tutma, şunu yazdır:
      `Webdesign, Erstellung und Pflege von Websites sowie digitale Medienberatung`

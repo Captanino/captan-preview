@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-label="CAPTAN Mark Light">
+  <title>CAPTAN Logo Mark (Light)</title>
+  <!-- Upper C-Arm -->
+  <path d="M14 6H42V14H15V22.5H6V14L14 6Z" fill="#F6F5F1"/>
+  <!-- Lower C-Arm -->
+  <path d="M6 25.5H15V34H42V42H14L6 34V25.5Z" fill="#F6F5F1"/>
+  <!-- Precision Cobalt Core Vector -->
+  <path d="M23 20H35L39 24L35 28H23V20Z" fill="#3B82F6"/>
+</svg>

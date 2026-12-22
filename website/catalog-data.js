@@ -1,8 +1,8 @@
 /* ==========================================================================
-   SOLITUDE — 72 Branchen-Konzepte (UI/UX Blueprints für lokale Unternehmen)
+   CAPTAN — 72 Branchen-Konzepte (UI/UX Blueprints für lokale Unternehmen)
    ========================================================================== */
 
-window.SOLITUDE_CATALOG = [
+window.CAPTAN_CATALOG = [
   // 1. HANDWERK & BAU (12)
   {
     id: 'hw-sanitaer',
@@ -1050,7 +1050,7 @@ window.SOLITUDE_CATALOG = [
 
   const cleanKeywordBase = (name) => name.split('/')[0].split('(')[0].trim();
 
-  window.SOLITUDE_CATALOG.forEach((item, idx) => {
+  window.CAPTAN_CATALOG.forEach((item, idx) => {
     const isBiz = businessIds.has(item.id) || item.category === 'Beratung & Recht';
     const kwBase = cleanKeywordBase(item.name);
     item.recPkg = isBiz ? 'Business' : 'Starter';
