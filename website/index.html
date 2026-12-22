@@ -106,8 +106,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../assets/brand-tokens.css?v=20261222b" />
-  <link rel="stylesheet" href="styles.css?v=20261222b" />
+  <link rel="stylesheet" href="../assets/brand-tokens.css?v=20261222c" />
+  <link rel="stylesheet" href="styles.css?v=20261222c" />
 </head>
 <body>
   <div class="grain-overlay" aria-hidden="true"></div>
@@ -143,24 +143,34 @@
     <a href="#projekte">Konzept-Studien</a>
     <a href="#referenzen">Live-Showcase</a>
     <a href="#pakete">Pakete</a>
-    <a href="#motion-studio">UI/UX Motion (16)</a>
-    <a href="#katalog">Branchen (96+)</a>
+    <a href="#motion-studio">UI/UX Studio (20)</a>
+    <a href="#katalog">Branchen (96)</a>
+    <a href="#konfigurator">Drag-&amp;-Drop Baukasten</a>
     <a href="#faq">FAQ</a>
     <a href="#kontakt" class="btn btn-primary" style="margin-top:8px;">Kostenlose Analyse</a>
   </div>
 
   <!-- ======================================================================
-       HERO (Obsidian Architectural)
+       HERO (Obsidian Architectural + Live Simplex-Noise Vortex Engine)
        ====================================================================== -->
-  <header class="hero section-dark" id="top">
+  <header class="hero section-dark" id="top" data-hero-shader="vortex">
+    <canvas id="heroVortexCanvas" class="hero-vortex-canvas" aria-hidden="true"></canvas>
     <div class="hero-bg-grid" aria-hidden="true"></div>
     <div class="hero-glow" aria-hidden="true"></div>
 
     <div class="container">
       <div class="hero-inner">
-        <div class="status-pill" data-reveal>
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>GERLINGEN · REGION STUTTGART · FREIE KAPAZITÄTEN</span>
+        <div class="hero-top-row" data-reveal>
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>GERLINGEN · REGION STUTTGART · FREIE KAPAZITÄTEN</span>
+          </div>
+          <div class="hero-shader-switch" id="heroShaderSwitch" role="group" aria-label="Live Hintergrund-Shader">
+            <button type="button" class="hs-btn active" data-shader="vortex">● Vortex</button>
+            <button type="button" class="hs-btn" data-shader="wavy">Wavy</button>
+            <button type="button" class="hs-btn" data-shader="beams">Beams</button>
+            <button type="button" class="hs-btn" data-shader="minimal">Minimal</button>
+          </div>
         </div>
 
         <h1 class="hero-title display-title" data-reveal data-delay="1">
@@ -174,12 +184,12 @@
         </p>
 
         <div class="hero-cta-row" data-reveal data-delay="3">
-          <a href="#kontakt" class="btn btn-primary" data-magnetic>
-            <span>Kostenlose Website-Analyse</span>
+          <a href="#konfigurator" class="btn btn-primary" data-magnetic>
+            <span>Website im Baukasten planen</span>
             <span aria-hidden="true">→</span>
           </a>
-          <a href="#vorher-nachher" class="btn btn-ghost-dark">
-            Vorher / Nachher ansehen
+          <a href="#motion-studio" class="btn btn-ghost-dark">
+            20 Live UI- &amp; Shader-Demos testen
           </a>
         </div>
 
@@ -695,7 +705,7 @@
             <li><span class="check-icon">✓</span> SSL-Zertifikat &amp; Grundstruktur für Impressum/Datenschutz</li>
             <li><span class="check-icon">✓</span> Schnelle Umsetzung innerhalb von ca. 5–7 Werktagen</li>
           </ul>
-          <a href="#kontakt" class="btn btn-outline-light">Starter anfragen</a>
+          <a href="#konfigurator" data-open-preset="handwerk" class="btn btn-outline-light">Im Baukasten starten →</a>
         </article>
 
         <!-- Business -->
@@ -713,7 +723,7 @@
             <li><span class="check-icon">✓</span> Hilfe bei der Optimierung Ihres Google-Unternehmensprofils</li>
             <li><span class="check-icon">✓</span> Persönliche Einweisung &amp; 30 Tage Support nach Launch</li>
           </ul>
-          <a href="#kontakt" class="btn btn-primary" data-magnetic>Business anfragen</a>
+          <a href="#konfigurator" data-open-preset="tech" class="btn btn-primary" data-magnetic>Business konfigurieren →</a>
         </article>
 
         <!-- Care -->
@@ -740,40 +750,79 @@
   </section>
 
   <!-- ======================================================================
-       INTERAKTIVES UI/UX & MOTION-ATELIER (16 LIVE-KOMPONENTEN)
+       ACETERNITY-STYLE 20-COMPONENT GIANT INTERACTIVE UI/UX & SHADER STUDIO
        ====================================================================== -->
   <section class="section-dark section-pad motion-studio-section" id="motion-studio" style="border-top: 1px solid var(--border-dark);">
-    <div class="container">
+    <div class="container container-wide">
       <div class="catalog-head" data-reveal>
         <div>
-          <span class="eyebrow"><span class="eyebrow-dot"></span> UI/UX &amp; MOTION-ATELIER · ANTI-SLOP DESIGN</span>
-          <h2 class="section-heading">16 interaktive <span class="serif-accent">Design-Effekte.</span><br />Direkt im Browser testbar.</h2>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> INTERAKTIVES UI/UX &amp; SHADER-ATELIER · 20 LIVE-KOMPONENTEN</span>
+          <h2 class="section-heading">Jede Komponente ein <span class="serif-accent">Unikat.</span><br />Auf der großen Bühne live testen.</h2>
           <p class="section-lead">
-            Warum viele Websites heute austauschbar wirken? Weil ihnen feine Bewegung, Physik und spürbare Detailqualität fehlen. Testen Sie unsere 16 sauberen 60-FPS-Bausteine live – und übernehmen Sie Ihre Favoriten direkt in den Konfigurator.
+            Von Simplex-Noise Vortex-Partikeln über 3D-Globus, Hologramm-Karten, optische Kristall-Lupe und 2D-Physik bis zum Dynamic Island: Wählen Sie links einen Baustein, testen Sie ihn in Echtzeit und fügen Sie ihn direkt in Ihren Website-Baukasten ein.
           </p>
         </div>
-        <div class="motion-counter" id="motionCounter">16 von 16 Live-Effekten</div>
-      </div>
-
-      <div class="ml-toolbar" data-reveal>
-        <div class="ml-pills" id="motionCatPills" role="group" aria-label="Motion Kategorie">
-          <button type="button" class="ml-pill active" data-ml-cat="Alle">Alle (16)</button>
-          <button type="button" class="ml-pill" data-ml-cat="Anti-Slop UI">Anti-Slop UI</button>
-          <button type="button" class="ml-pill" data-ml-cat="Motion &amp; Scroll">Motion &amp; Scroll</button>
-          <button type="button" class="ml-pill" data-ml-cat="3D &amp; Physik">3D &amp; Physik</button>
-          <button type="button" class="ml-pill" data-ml-cat="Conversion-UX">Conversion-UX</button>
-        </div>
-        <div class="ml-search-wrap">
-          <span aria-hidden="true">⌕</span>
-          <input type="search" id="motionSearch" placeholder="Effekt suchen (z. B. 3D, Physik, Beam, Dock...)" aria-label="UI-Effekt suchen" />
+        <div class="exp-head-right">
+          <div class="motion-counter" id="motionCounter">20 von 20 Live-Komponenten</div>
+          <div class="exp-mode-tabs" role="group" aria-label="Ansicht wechseln">
+            <button type="button" class="exp-mtab active" id="expViewStageBtn">Große Live-Bühne</button>
+            <button type="button" class="exp-mtab" id="expViewGridBtn">Alle 20 im Raster</button>
+          </div>
         </div>
       </div>
 
-      <div class="ml-grid" id="motionGrid"></div>
+      <!-- Giant Aceternity-Style Split Explorer -->
+      <div class="exp-split" id="aceternityExplorer" data-reveal>
+        <aside class="exp-sidebar-wrap">
+          <div class="exp-search-box">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="explorerSearch" placeholder="Komponente suchen (Vortex, 3D, Globus...)" aria-label="Komponente suchen" />
+          </div>
+          <div class="exp-sidebar" id="explorerSidebar"></div>
+        </aside>
+
+        <div class="exp-main">
+          <div class="exp-topbar">
+            <div>
+              <span class="exp-source" id="expSource">Aceternity UI · Vortex</span>
+              <h3 id="expTitle">Vortex Particle Field</h3>
+            </div>
+            <div class="exp-controls">
+              <label class="exp-ctrl" id="expHueWrap">
+                <span>Farbton</span>
+                <input type="range" id="expHueRange" min="0" max="360" value="218" />
+              </label>
+              <label class="exp-ctrl" id="expSpeedWrap">
+                <span>Tempo</span>
+                <input type="range" id="expSpeedRange" min="15" max="120" value="55" />
+              </label>
+              <span class="exp-badge" id="expBadge">60 FPS · Simplex Noise</span>
+            </div>
+          </div>
+
+          <div class="exp-stage" id="explorerStage"></div>
+
+          <div class="exp-footer-bar">
+            <div class="exp-foot-copy">
+              <p id="expDesc"></p>
+              <small><strong>Warum das verkauft:</strong> <span id="expBenefit"></span></small>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="expAddToBuilder" data-block="hero-vortex">
+              ➕ In meinen Website-Baukasten einfügen →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional 20-Card Overview Grid -->
+      <div class="exp-overview-grid" id="explorerOverviewGrid" hidden></div>
 
       <div class="ml-jump-banner" data-reveal>
-        <span>Passende Branchen-Vorlage gesucht? Unten warten <strong>96 vorkonfigurierte Branchen-Konzepte</strong> mit SEO-Keywords &amp; Live-Kalkulator.</span>
-        <a href="#katalog" class="btn btn-ghost-dark btn-sm">Zu den 96 Branchen →</a>
+        <span>Fertige Branchen-Layouts ansehen oder unten per <strong>Drag &amp; Drop</strong> selbst zusammenbauen?</span>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="#katalog" class="btn btn-ghost-dark btn-sm">96 Branchen-Architekturen →</a>
+          <a href="#konfigurator" class="btn btn-primary btn-sm">Direkt zum Drag-&amp;-Drop Baukasten →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -795,8 +844,8 @@
       </div>
 
       <div class="catalog-motion-strip" data-reveal>
-        <span>✨ Neu: Alle 16 interaktiven UI/UX- &amp; Motion-Bausteine (3D, Physik, Beam, Dock) direkt kombinierbar.</span>
-        <a href="#motion-studio">↑ Motion-Atelier ansehen</a>
+        <span>✨ 12 echte Seiten-Architekturen statt Einheits-Karten: Klicken Sie auf „Im Baukasten ⊞“, um die komplette Website per Drag &amp; Drop anzupassen.</span>
+        <a href="#konfigurator">↓ Zum Drag-&amp;-Drop Baukasten</a>
       </div>
 
       <!-- SEO & Performance Trust Strip -->
@@ -854,263 +903,232 @@
       </div>
 
       <!-- ==================================================================
-           EXECUTIVE 5-STEP LIVE STUDIO WEBSITE-KONFIGURATOR
+           ODOO-STYLE 3-PANEL DRAG-AND-DROP WEBSITE BUILDER & ORDER STUDIO
            ================================================================== -->
-      <div class="configurator-box" id="konfigurator" data-reveal>
-        <div class="cfg-left">
-          <div class="cfg-header">
-            <span class="eyebrow" style="color:var(--accent);"><span class="eyebrow-dot"></span> LIVE-STUDIO KONFIGURATOR</span>
-            <h3>Ihre Wunsch-Website detailliert planen &amp; kalkulieren</h3>
-            <p class="cfg-sub">Wählen Sie oben eine Vorlage oder gestalten Sie Schritt für Schritt Ihren individuellen Auftritt – inklusive Echtzeit-Vorschau, Google-SEO-Check und transparenter Preisübersicht.</p>
-          </div>
-
-          <!-- STEP 01 -->
-          <div class="cfg-step-block">
-            <div class="cfg-step-head"><span class="cfg-step-num">01</span><h4>Ihr Betrieb &amp; Standort (für Local SEO)</h4></div>
-            <div class="cfg-grid-3">
-              <div class="cfg-field">
-                <label for="cfgIndustry">Branche / Vorlage</label>
-                <input type="text" id="cfgIndustry" placeholder="z. B. Konditorei &amp; Patisserie" />
-              </div>
-              <div class="cfg-field">
-                <label for="cfgBizName">Ihr Firmenname</label>
-                <input type="text" id="cfgBizName" placeholder="z. B. Bäckerei &amp; Café Weber" />
-              </div>
-              <div class="cfg-field">
-                <label for="cfgCity">Stadt / Zielregion</label>
-                <input type="text" id="cfgCity" placeholder="Gerlingen / Stuttgart" />
-              </div>
-            </div>
-          </div>
-
-          <!-- STEP 02 -->
-          <div class="cfg-step-block">
-            <div class="cfg-step-head"><span class="cfg-step-num">02</span><h4>Paket-Architektur &amp; Seitenumfang</h4></div>
-            <div class="cfg-pkg-grid-3">
-              <label class="cfg-pkg-card">
-                <input type="radio" name="cfgPkg" value="Starter (One-Pager)" data-price="690" data-days="5–7 Werktage" checked />
-                <div class="cfg-pkg-inner">
-                  <div class="cfg-pkg-top"><strong>Starter</strong><span>ab 690 €</span></div>
-                  <small>Moderner One-Pager · ca. 5–7 Werktage</small>
-                </div>
-              </label>
-
-              <label class="cfg-pkg-card">
-                <input type="radio" name="cfgPkg" value="Business (bis 5 Seiten)" data-price="1290" data-days="10–14 Werktage" />
-                <div class="cfg-pkg-inner">
-                  <div class="cfg-pkg-top"><strong>Business</strong><span>ab 1.290 €</span></div>
-                  <small>Bis 5 Unterseiten · ca. 10–14 Werktage <em class="pkg-beliebt">Beliebt</em></small>
-                </div>
-              </label>
-
-              <label class="cfg-pkg-card">
-                <input type="radio" name="cfgPkg" value="Signature (bis 8 Seiten + Motion)" data-price="1990" data-days="2–3 Wochen" />
-                <div class="cfg-pkg-inner">
-                  <div class="cfg-pkg-top"><strong>Signature</strong><span>ab 1.990 €</span></div>
-                  <small>Bis 8 Seiten + 3D/Motion · 2–3 Wochen</small>
-                </div>
-              </label>
-            </div>
-
-            <div class="cfg-slider-row">
-              <div class="cfg-slider-label">
-                <span>Zusätzliche Unterseiten (+120 € / Seite)</span>
-                <strong id="cfgExtraPagesVal">0 Seiten (+0 €)</strong>
-              </div>
-              <input type="range" id="cfgExtraPages" min="0" max="6" value="0" />
-            </div>
-          </div>
-
-          <!-- STEP 03 -->
-          <div class="cfg-step-block">
-            <div class="cfg-step-head"><span class="cfg-step-num">03</span><h4>UI/UX Design-Stil &amp; Markenfarbe</h4></div>
-            <div class="style-tile-grid" id="cfgStyleTiles">
-              <button type="button" class="style-tile active" data-style="Minimal &amp; Editorial">
-                <span class="st-chip" style="background:#F6F5F1; border:1px solid #D1D5DB;"></span>
-                <div><strong>Minimal &amp; Editorial</strong><small>Hell, ruhig &amp; hochwertig</small></div>
-              </button>
-              <button type="button" class="style-tile" data-style="Dark &amp; Motion">
-                <span class="st-chip" style="background:#0A0B0E;"></span>
-                <div><strong>Dark &amp; Motion</strong><small>Modern, kontraststark &amp; dynamisch</small></div>
-              </button>
-              <button type="button" class="style-tile" data-style="Warm &amp; Lokal">
-                <span class="st-chip" style="background:linear-gradient(135deg,#141B16,#D4A373);"></span>
-                <div><strong>Warm &amp; Lokal</strong><small>Einladend, persönlich &amp; nah</small></div>
-              </button>
-              <button type="button" class="style-tile" data-style="Vertrauen &amp; Klassisch">
-                <span class="st-chip" style="background:linear-gradient(135deg,#0F172A,#2563EB);"></span>
-                <div><strong>Vertrauen &amp; Klassisch</strong><small>Seriös, klar &amp; strukturiert</small></div>
-              </button>
-            </div>
-
-            <div class="cfg-color-row">
-              <div class="color-swatches" id="cfgSwatches">
-                <button type="button" class="sw-dot active" data-color="#2563EB" data-cname="Precision Cobalt" style="background:#2563EB;" aria-label="Precision Cobalt"></button>
-                <button type="button" class="sw-dot" data-color="#10B981" data-cname="Signal Emerald" style="background:#10B981;" aria-label="Signal Emerald"></button>
-                <button type="button" class="sw-dot" data-color="#EA580C" data-cname="Warm Copper" style="background:#EA580C;" aria-label="Warm Copper"></button>
-                <button type="button" class="sw-dot" data-color="#9A5B3A" data-cname="Atelier Bronze" style="background:#9A5B3A;" aria-label="Atelier Bronze"></button>
-                <button type="button" class="sw-dot" data-color="#D9381E" data-cname="Technik Rot" style="background:#D9381E;" aria-label="Technik Rot"></button>
-                <button type="button" class="sw-dot" data-color="#8367C7" data-cname="Lavendel Violett" style="background:#8367C7;" aria-label="Lavendel Violett"></button>
-                <button type="button" class="sw-dot" data-color="#0F766E" data-cname="Praxis Petrol" style="background:#0F766E;" aria-label="Praxis Petrol"></button>
-                <button type="button" class="sw-dot" data-color="#0A0B0E" data-cname="Pure Obsidian" style="background:#0A0B0E;" aria-label="Pure Obsidian"></button>
-              </div>
-              <label class="custom-color-wrap">
-                <input type="color" id="cfgCustomColor" value="#2563EB" aria-label="Eigene Wunschfarbe" />
-                <span id="cfgColorHex">#2563EB</span>
-              </label>
-            </div>
-
-            <div class="cfg-motion-pick">
-              <label for="cfgMotionEffect">UI/UX &amp; Motion-Signatur (aus dem Motion-Atelier)</label>
-              <select id="cfgMotionEffect">
-                <option value="Dezente Standard-Motion" data-price="0">Dezente Standard-Motion (Inklusive)</option>
-                <option value="Border-Beam &amp; Cursor-Spotlight" data-price="0">Border-Beam &amp; Cursor-Spotlight (Inklusive)</option>
-                <option value="Spring Magnetic Action-Dock" data-price="0">Spring Magnetic Action-Dock (Inklusive)</option>
-                <option value="Hyper-Text Scramble &amp; Split-Flap" data-price="0">Hyper-Text Scramble &amp; Split-Flap (Inklusive)</option>
-                <option value="Animated Conversion-Beam" data-price="0">Animated Conversion-Beam (Inklusive)</option>
-                <option value="Spring Number-Ticker" data-price="0">Spring Number-Ticker (Inklusive)</option>
-                <option value="3D Stacked Review-Deck" data-price="0">3D Stacked Review-Deck (Inklusive)</option>
-                <option value="Dynamic Island &amp; Morph-Tabs" data-price="0">Dynamic Island &amp; Morph-Tabs (Inklusive)</option>
-                <option value="Live-Audit Status-Trace" data-price="0">Live-Audit Status-Trace (Inklusive)</option>
-                <option value="Vektor Micro-Icon Draw" data-price="0">Vektor Micro-Icon Draw (Inklusive)</option>
-                <option value="Dual-Marquee &amp; Shimmer-CTA" data-price="0">Dual-Marquee &amp; Shimmer-CTA (Inklusive)</option>
-                <option value="3D Parallax &amp; Holographic Glare" data-price="180">3D Parallax &amp; Holographic Glare (+180 €)</option>
-                <option value="2D Physik &amp; Gravity-Tags" data-price="180">2D Physik &amp; Gravity-Tags (+180 €)</option>
-                <option value="Interaktives Vektor-Wellenfeld" data-price="180">Interaktives Vektor-Wellenfeld (+180 €)</option>
-                <option value="Timeline-Keyframe Scrubber" data-price="180">Timeline-Keyframe Scrubber (+180 €)</option>
-                <option value="App-View Page-Transition" data-price="180">App-View Page-Transition (+180 €)</option>
-                <option value="3D Wireframe &amp; Aurora-Mesh" data-price="180">3D Wireframe &amp; Aurora-Mesh (+180 €)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- STEP 04 -->
-          <div class="cfg-step-block">
-            <div class="cfg-step-head"><span class="cfg-step-num">04</span><h4>Lokales Google-SEO &amp; Funktions-Module</h4></div>
-            <div class="seo-tier-grid">
-              <label class="seo-tier-card">
-                <input type="radio" name="cfgSeoTier" value="Basis-SEO" data-price="0" data-score="92" checked />
-                <div class="seo-tier-inner">
-                  <div class="cfg-pkg-top"><strong>Basis-SEO</strong><span>Inklusive</span></div>
-                  <small>Saubere H1–H3 Struktur, Meta-Tags, Sitemap &amp; Mobil-Indexierung.</small>
-                </div>
-              </label>
-              <label class="seo-tier-card">
-                <input type="radio" name="cfgSeoTier" value="Local SEO Pro" data-price="240" data-score="97" />
-                <div class="seo-tier-inner">
-                  <div class="cfg-pkg-top"><strong>Local SEO Pro</strong><span>+240 €</span></div>
-                  <small>Keyword-Optimierung für bis zu 3 Städte, Schema.org &amp; Google-Profil.</small>
-                </div>
-              </label>
-              <label class="seo-tier-card">
-                <input type="radio" name="cfgSeoTier" value="Dominanz-SEO" data-price="490" data-score="100" />
-                <div class="seo-tier-inner">
-                  <div class="cfg-pkg-top"><strong>Dominanz-SEO</strong><span>+490 €</span></div>
-                  <small>5 regionale Ziel-Landingpages, FAQ-Schema &amp; Wettbewerbs-Audit.</small>
-                </div>
-              </label>
-            </div>
-
-            <div class="cfg-mods" id="cfgModules">
-              <label class="cfg-chk"><input type="checkbox" value="SSL & DSGVO-Basis" data-once="0" data-monthly="0" checked /> <span>SSL &amp; DSGVO-Basispaket</span><em>Inkl.</em></label>
-              <label class="cfg-chk"><input type="checkbox" value="Klick-Anruf & WhatsApp" data-once="0" data-monthly="0" checked /> <span>Klick-Anruf &amp; WhatsApp</span><em>Inkl.</em></label>
-              <label class="cfg-chk"><input type="checkbox" value="Online-Termin / Rechner" data-once="140" data-monthly="0" /> <span>Termin- / Preisrechner</span><em>+140 €</em></label>
-              <label class="cfg-chk"><input type="checkbox" value="Digitale Speise-/Preisliste" data-once="160" data-monthly="0" /> <span>Mobile Speise-/Preisliste</span><em>+160 €</em></label>
-              <label class="cfg-chk"><input type="checkbox" value="Profi-Copywriting (Texte)" data-once="190" data-monthly="0" /> <span>Profi-Texte (Copywriting)</span><em>+190 €</em></label>
-              <label class="cfg-chk"><input type="checkbox" value="Mehrsprachig (DE/EN oder DE/TR)" data-once="290" data-monthly="0" /> <span>Mehrsprachig (2 Sprachen)</span><em>+290 €</em></label>
-              <label class="cfg-chk"><input type="checkbox" value="Express-Umsetzung (4 Werktage)" data-once="250" data-monthly="0" /> <span>Express (4 Werktage)</span><em>+250 €</em></label>
-              <label class="cfg-chk"><input type="checkbox" value="Care & Wartung (Hosting/Backups)" data-once="0" data-monthly="39" /> <span>Care &amp; Wartung</span><em>+39 €/Mt.</em></label>
-            </div>
-          </div>
-
-          <!-- STEP 05 -->
-          <div class="cfg-step-block" style="border-bottom:none; padding-bottom:0; margin-bottom:0;">
-            <div class="cfg-step-head"><span class="cfg-step-num">05</span><h4>Ihre Kontaktdaten &amp; individuelle Wünsche</h4></div>
-            <div class="cfg-grid-3">
-              <div class="cfg-field">
-                <label for="cfgClientName">Ihr Name *</label>
-                <input type="text" id="cfgClientName" placeholder="Max Mustermann" />
-              </div>
-              <div class="cfg-field">
-                <label for="cfgClientContact">E-Mail oder Telefon *</label>
-                <input type="text" id="cfgClientContact" placeholder="info@firma.de" />
-              </div>
-              <div class="cfg-field">
-                <label for="cfgCurrentUrl">Bisherige Website (falls vorhanden)</label>
-                <input type="text" id="cfgCurrentUrl" placeholder="www.aktuelle-seite.de" />
-              </div>
-            </div>
-            <div class="cfg-field" style="margin-bottom:0;">
-              <label for="cfgNotes">Besondere Wünsche oder Funktionen</label>
-              <textarea id="cfgNotes" rows="3" placeholder="Beschreiben Sie kurz Ihre wichtigsten Leistungen, gewünschte Fotos oder individuelle Ideen..."></textarea>
-            </div>
+      <div class="ob-wrapper" id="konfigurator" data-reveal>
+        <div class="ob-intro">
+          <div>
+            <span class="eyebrow" style="color:var(--accent);"><span class="eyebrow-dot"></span> VISUELLER WEBSITE-BAUKASTEN &amp; SOFORT-BESTELLUNG</span>
+            <h3>Ihre Wunsch-Website per Drag &amp; Drop selbst zusammenbauen</h3>
+            <p>Ziehen Sie links beliebige Bausteine auf die Live-Leinwand, bearbeiten Sie Überschriften direkt per Klick, passen Sie Farben &amp; SEO rechts an – und erstellen Sie direkt Ihre Projekt-Bestellung inkl. A4-Dossier.</p>
           </div>
         </div>
 
-        <!-- RIGHT STICKY EXECUTIVE LIVE STUDIO PANEL -->
-        <aside class="cfg-summary">
-          <div>
-            <div class="cfg-sum-top">
-              <span class="cfg-sum-tag">LIVE-STUDIO VORSCHAU</span>
-              <div class="vp-switch" role="group" aria-label="Vorschauansicht">
-                <button type="button" class="vp-btn active" id="cfgViewDesktop">Desktop</button>
-                <button type="button" class="vp-btn" id="cfgViewMobile">Mobil</button>
+        <div class="ob-studio" id="odooBuilderStudio">
+          <!-- TOP STUDIO BAR -->
+          <div class="ob-topbar">
+            <div class="ob-tb-left">
+              <label for="obPresetSelect">Branchen-Startvorlage:</label>
+              <select id="obPresetSelect">
+                <option value="handwerk">Handwerk &amp; Meisterbetrieb</option>
+                <option value="gastro">Gastronomie &amp; Restaurant</option>
+                <option value="praxis">Arzt- &amp; Zahnarztpraxis</option>
+                <option value="kfz">Kfz-Meisterwerkstatt</option>
+                <option value="architektur">Architektur &amp; Innenausbau</option>
+                <option value="beauty">Beauty, Kosmetik &amp; Spa</option>
+                <option value="kanzlei">Kanzlei &amp; Beratung</option>
+                <option value="handel">Einzelhandel &amp; Feinkost</option>
+                <option value="tech">Tech, SaaS &amp; Digital-Flagship</option>
+                <option value="blank">Leere Leinwand (Neu starten)</option>
+              </select>
+            </div>
+
+            <div class="ob-tb-center" role="group" aria-label="Bildschirmgröße">
+              <button type="button" class="ob-vp-btn active" data-ob-vp="desktop">🖥 Desktop</button>
+              <button type="button" class="ob-vp-btn" data-ob-vp="tablet">📱 Tablet</button>
+              <button type="button" class="ob-vp-btn" data-ob-vp="mobile">📲 Mobil</button>
+            </div>
+
+            <div class="ob-tb-right">
+              <button type="button" class="ob-mini-btn" id="obUndoBtn" title="Rückgängig">↶ Zurück</button>
+              <button type="button" class="ob-mini-btn" id="obClearBtn" title="Leinwand leeren">✕ Leeren</button>
+              <span class="ob-pill-count" id="obBlockCount">7 Bausteine</span>
+              <span class="ob-pill-price" id="obTopPrice">ab 1.290 €</span>
+            </div>
+          </div>
+
+          <!-- 3-PANEL BODY -->
+          <div class="ob-panels">
+            <!-- LEFT: 24 DRAGGABLE BLOCKS -->
+            <aside class="ob-left">
+              <div class="ob-panel-hdr">
+                <span>1. BAUSTEINE (24)</span>
+                <small>Ziehen oder „+“ klicken</small>
+              </div>
+              <div class="ob-ptabs" id="obPaletteTabs">
+                <button type="button" class="ob-ptab active" data-pcat="Hero &amp; Shader">Hero &amp; Shader</button>
+                <button type="button" class="ob-ptab" data-pcat="Inhalte &amp; Bento">Inhalte</button>
+                <button type="button" class="ob-ptab" data-pcat="Branchen-Module">Branchen</button>
+                <button type="button" class="ob-ptab" data-pcat="Motion &amp; 3D">Motion &amp; 3D</button>
+                <button type="button" class="ob-ptab" data-pcat="Kontakt &amp; Recht">Kontakt</button>
+              </div>
+              <div class="ob-plist" id="obPaletteList"></div>
+            </aside>
+
+            <!-- CENTER: LIVE INTERACTIVE MULTI-SECTION CANVAS -->
+            <div class="ob-center">
+              <div class="ob-canvas-frame" id="obCanvasFrame" data-theme="obsidian" data-font="sans" data-vp="desktop">
+                <div class="ob-canvas-inner" id="obCanvasInner"></div>
               </div>
             </div>
 
-            <!-- Live Mini Website Mockup -->
-            <div class="cfg-preview-stage" id="cfgPreviewStage">
-              <div class="cfg-preview-card" id="cfgPreviewCard">
-                <div class="cfg-pv-bar">
-                  <span class="cfg-pv-dots">•••</span>
-                  <span id="cfgPvStyle">Minimal &amp; Editorial</span>
+            <!-- RIGHT: INSPECTOR, DESIGN TOKENS, SEO & ORDER CHECKOUT -->
+            <aside class="ob-right">
+              <div class="ob-panel-hdr">
+                <span>2. DESIGN, SEO &amp; BESTELLUNG</span>
+                <small id="obTierBadge">Business · 10–14 Tage</small>
+              </div>
+
+              <div class="ob-insp-scroll">
+                <div class="ob-insp-group">
+                  <label for="obBizName">Firmenname (Live auf Leinwand)</label>
+                  <input type="text" id="obBizName" value="Weber Sanitär &amp; Heizung" />
+                  <label for="obCity">Stadt / Zielregion (Local SEO)</label>
+                  <input type="text" id="obCity" value="Gerlingen / Stuttgart" />
+                  <label for="obDomain">Wunsch-Domain</label>
+                  <input type="text" id="obDomain" value="weber-sanitaer-gerlingen.de" />
                 </div>
-                <div class="cfg-pv-body" id="cfgPvBody">
-                  <div class="cfg-pv-nav">
-                    <strong id="cfgPvBrand">Ihr Unternehmen</strong>
-                    <span>Leistungen · Kontakt</span>
+
+                <div class="ob-insp-group">
+                  <span class="ob-ig-label">Farbwelt &amp; Hintergrund</span>
+                  <div class="ob-chip-grid-2">
+                    <button type="button" class="ob-chip active" data-ob-theme="obsidian">Obsidian Dark</button>
+                    <button type="button" class="ob-chip" data-ob-theme="alabaster">Warm Alabaster</button>
+                    <button type="button" class="ob-chip" data-ob-theme="navy">Midnight Navy</button>
+                    <button type="button" class="ob-chip" data-ob-theme="espresso">Warm Espresso</button>
                   </div>
-                  <span class="cfg-pv-pill" id="cfgPvCity">GERLINGEN / STUTTGART</span>
-                  <h4 id="cfgPvTitle">Professioneller Webauftritt</h4>
-                  <p id="cfgPvSub">Schnell, mobiloptimiert &amp; sichtbar in Ihrer Region.</p>
-                  <span class="cfg-pv-cta" id="cfgPvCta">Jetzt anfragen →</span>
+
+                  <span class="ob-ig-label" style="margin-top:10px;">Schriftstil &amp; Ecken</span>
+                  <div class="ob-chip-grid-3">
+                    <button type="button" class="ob-chip active" data-ob-font="sans">Tech Sans</button>
+                    <button type="button" class="ob-chip" data-ob-font="editorial">Editorial</button>
+                    <button type="button" class="ob-chip" data-ob-font="trust">Klassisch</button>
+                  </div>
+                  <div class="ob-chip-grid-3" style="margin-top:6px;">
+                    <button type="button" class="ob-chip" data-ob-radius="4px">Scharf</button>
+                    <button type="button" class="ob-chip active" data-ob-radius="14px">Modern</button>
+                    <button type="button" class="ob-chip" data-ob-radius="24px">Weich</button>
+                  </div>
+
+                  <span class="ob-ig-label" style="margin-top:10px;">Akzentfarbe</span>
+                  <div class="ob-color-row">
+                    <div class="color-swatches" id="obColorDots">
+                      <button type="button" class="sw-dot active" data-color="#2563EB" style="background:#2563EB;" aria-label="Cobalt"></button>
+                      <button type="button" class="sw-dot" data-color="#10B981" style="background:#10B981;" aria-label="Emerald"></button>
+                      <button type="button" class="sw-dot" data-color="#EA580C" style="background:#EA580C;" aria-label="Copper"></button>
+                      <button type="button" class="sw-dot" data-color="#D9381E" style="background:#D9381E;" aria-label="Rot"></button>
+                      <button type="button" class="sw-dot" data-color="#9A5B3A" style="background:#9A5B3A;" aria-label="Bronze"></button>
+                      <button type="button" class="sw-dot" data-color="#0F766E" style="background:#0F766E;" aria-label="Petrol"></button>
+                      <button type="button" class="sw-dot" data-color="#8B5CF6" style="background:#8B5CF6;" aria-label="Violett"></button>
+                    </div>
+                    <input type="color" id="obCustomColor" value="#2563EB" aria-label="Wunschfarbe" class="ob-color-pick" />
+                  </div>
+                </div>
+
+                <div class="ob-insp-group">
+                  <span class="ob-ig-label">Lokales Google-SEO</span>
+                  <div class="ob-radio-stack">
+                    <label><input type="radio" name="obSeo" value="Basis-SEO" data-price="0" checked /> <span>Basis-SEO</span><em>Inkl.</em></label>
+                    <label><input type="radio" name="obSeo" value="Local SEO Pro (3 Städte)" data-price="240" /> <span>Local SEO Pro</span><em>+240 €</em></label>
+                    <label><input type="radio" name="obSeo" value="Dominanz-SEO (5 Zielseiten)" data-price="490" /> <span>Dominanz-SEO</span><em>+490 €</em></label>
+                  </div>
+
+                  <span class="ob-ig-label" style="margin-top:10px;">Zusatz-Leistungen</span>
+                  <div class="ob-addon-stack" id="obAddons">
+                    <label><input type="checkbox" value="Profi-Copywriting (Texte)" data-once="190" data-monthly="0" /> <span>Profi-Texte</span><em>+190 €</em></label>
+                    <label><input type="checkbox" value="Mehrsprachig (DE/EN/TR)" data-once="290" data-monthly="0" /> <span>2 Sprachen</span><em>+290 €</em></label>
+                    <label><input type="checkbox" value="Logo &amp; Marken-Refresh" data-once="220" data-monthly="0" /> <span>Logo-Refresh</span><em>+220 €</em></label>
+                    <label><input type="checkbox" value="Express-Umsetzung (4 Tage)" data-once="250" data-monthly="0" /> <span>Express 4 Tage</span><em>+250 €</em></label>
+                    <label><input type="checkbox" value="Care &amp; Hosting Wartung" data-once="0" data-monthly="39" /> <span>Care &amp; Hosting</span><em>+39 €/Mt.</em></label>
+                  </div>
+                </div>
+
+                <!-- Live Google SERP Preview -->
+                <div class="cfg-serp-box" style="margin-top:10px;">
+                  <span class="serp-tag">GOOGLE LOCAL-SEO VORSCHAU</span>
+                  <div class="serp-url" id="obSerpUrl">https://weber-sanitaer-gerlingen.de</div>
+                  <div class="serp-title" id="obSerpTitle">Weber Sanitär &amp; Heizung | Gerlingen</div>
+                  <div class="serp-desc" id="obSerpDesc">Maßgeschneiderter Webauftritt in Gerlingen &amp; Stuttgart. ★ 4,9</div>
+                </div>
+
+                <!-- Itemized Quote -->
+                <div class="cfg-price-box" style="margin-top:10px;">
+                  <div class="cfg-breakdown" id="obBreakdown"></div>
+                  <div class="cfg-total-row">
+                    <span>Gesamtbetrag</span>
+                    <strong id="obTotalPrice">ab 1.290 € *</strong>
+                  </div>
+                  <small id="obMonthlyPrice"></small>
                 </div>
               </div>
-            </div>
 
-            <!-- Live Google Local-SEO Preview -->
-            <div class="cfg-serp-box">
-              <span class="serp-tag">GOOGLE LOCAL-SEO VORSCHAU</span>
-              <div class="serp-url" id="cfgSerpUrl">https://ihr-betrieb.de › leistungen</div>
-              <div class="serp-title" id="cfgSerpTitle">Ihr Betrieb · Ihr Angebot in Gerlingen &amp; Stuttgart</div>
-              <div class="serp-desc" id="cfgSerpDesc">Zuverlässig, schnell &amp; direkt vor Ort in Gerlingen. Jetzt unverbindlich informieren und Termin anfragen. ★ 4,9</div>
-            </div>
-
-            <!-- 3 Live Telemetry Metrics -->
-            <div class="cfg-telemetry">
-              <div><span id="cfgMetricSeo">92/100</span><small>SEO-Potenzial</small></div>
-              <div><span id="cfgMetricSpeed">99/100</span><small>PageSpeed</small></div>
-              <div><span id="cfgMetricDays">5–7 Tage</span><small>Umsetzung</small></div>
-            </div>
-
-            <!-- Itemized Price Breakdown -->
-            <div class="cfg-price-box">
-              <div class="cfg-breakdown" id="cfgBreakdown"></div>
-              <div class="cfg-total-row">
-                <span>Gesamtbetrag</span>
-                <strong id="cfgPrice">ab 690 € *</strong>
+              <div class="ob-insp-foot">
+                <button type="button" class="btn btn-primary" id="obOpenOrderBtn" style="width:100%;">
+                  Jetzt Projekt-Bestellung erstellen →
+                </button>
+                <button type="button" class="btn btn-ghost-dark btn-sm" id="obQuickPdfBtn" style="width:100%; margin-top:8px;">
+                  📄 Aktuellen Entwurf als A4-PDF drucken
+                </button>
+                <p class="cfg-legal" style="margin-top:6px;">* Endpreise gemäß § 19 UStG (Kleinunternehmerregelung).</p>
               </div>
-              <small id="cfgMonthly"></small>
-            </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDER CHECKOUT MODAL -->
+      <div class="cat-modal" id="orderModal" hidden role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+        <div class="cat-modal-backdrop" id="orderModalBackdrop"></div>
+        <div class="cat-modal-dialog order-modal-dialog">
+          <div class="cat-modal-chrome">
+            <div class="chrome-dots"><span></span><span></span><span></span></div>
+            <span class="cat-modal-url">CAPTAN PROJEKT-BESTELLUNG &amp; DOSSIER</span>
+            <button type="button" class="cat-modal-close" id="orderModalClose" aria-label="Schließen">✕</button>
           </div>
 
-          <div class="cfg-actions">
-            <a id="cfgMailBtn" href="mailto:kontakt@bycaptan.de" class="btn btn-primary" style="width:100%;">Individuelles Angebot anfragen →</a>
-            <button type="button" id="cfgCopyBtn" class="btn btn-ghost-dark" style="width:100%;">Konfiguration kopieren</button>
-            <span class="cfg-copy-msg" id="cfgCopyMsg"></span>
-            <p class="cfg-legal">* Endpreise gemäß § 19 UStG (Kleinunternehmerregelung – keine Umsatzsteuer ausgewiesen).</p>
+          <div class="order-modal-body">
+            <h3 id="orderModalTitle">Ihre zusammengestellte Website anfragen &amp; bestellen</h3>
+            <div class="order-summary-strip" id="orderSummaryBox"></div>
+
+            <form id="orderCheckoutForm" class="order-form">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="orderName">Ihr Vor- &amp; Nachname *</label>
+                  <input id="orderName" name="orderName" type="text" placeholder="Max Mustermann" required />
+                </div>
+                <div class="field">
+                  <label for="orderContact">E-Mail oder Telefon / WhatsApp *</label>
+                  <input id="orderContact" name="orderContact" type="text" placeholder="info@ihr-betrieb.de / +49 ..." required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="orderNotes">Wunschtermin, bestehende Domain oder besondere Hinweise</label>
+                <textarea id="orderNotes" name="orderNotes" rows="3" placeholder="z. B. Go-Live bis nächsten Monat, Fotos sind vorhanden..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">
+                Bestell-Referenz &amp; Projekt-Dossier jetzt erstellen →
+              </button>
+            </form>
+
+            <div id="orderResultBox" class="order-result" hidden>
+              <div class="order-success-banner">
+                <span>✓</span>
+                <div>
+                  <strong>Projekt-Bestellung erstellt! Referenz: <code id="orderRefCode">CAP-2026-0000</code></strong>
+                  <small>Wählen Sie jetzt Ihren bevorzugten Weg zur direkten Übermittlung oder sichern Sie das A4-Dossier als PDF:</small>
+                </div>
+              </div>
+              <div class="order-action-grid">
+                <button type="button" class="btn btn-primary" id="orderPrintBtn">📄 A4 Bestell-Dossier als PDF</button>
+                <a href="#" target="_blank" rel="noopener" class="btn btn-dark-solid" id="orderWaBtn">💬 Per WhatsApp senden</a>
+                <a href="mailto:kontakt@bycaptan.de" class="btn btn-outline-light" id="orderMailBtn">✉ Per E-Mail senden</a>
+                <button type="button" class="btn btn-outline-light" id="orderCopyBtn">📋 Bestell-Code kopieren</button>
+              </div>
+              <div class="order-copy-fb" id="orderCopyFeedback"></div>
+              <button type="button" class="order-back-link" id="orderEditBack">← Kontaktdaten ändern</button>
+            </div>
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   </section>
@@ -1157,7 +1175,7 @@
         <span id="modalSpeed">Ladezeit: 0,6 s · ab 690 €</span>
         <div class="cat-modal-btns">
           <a id="modalLiveLink" href="#" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm" style="display:none;">Live-Website öffnen ↗</a>
-          <button type="button" id="modalUseBtn" class="btn btn-primary btn-sm">In den Konfigurator übernehmen →</button>
+          <button type="button" id="modalUseBtn" class="btn btn-primary btn-sm">Im Drag-&amp;-Drop Baukasten bearbeiten →</button>
         </div>
       </div>
     </div>
@@ -1173,6 +1191,7 @@
         <h2 class="section-heading">In 4 klaren Schritten zur neuen Website.</h2>
       </div>
 
+      <div class="process-beam-track" aria-hidden="true"><div class="process-beam-fill" id="processBeamFill"></div></div>
       <div class="process-grid">
         <div class="process-step" data-reveal>
           <span class="step-num">01 / ANALYSE</span>
@@ -1314,7 +1333,10 @@
           <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
             <button type="submit" class="btn btn-primary" data-magnetic>Kostenlose Analyse anfordern</button>
             <a id="mailtoFallback" href="mailto:kontakt@bycaptan.de" class="btn btn-ghost-dark" style="display:none;">
-              Per E-Mail absenden →
+              ✉ Per E-Mail absenden →
+            </a>
+            <a id="whatsappFallback" href="#" target="_blank" rel="noopener" class="btn btn-ghost-dark" style="display:none;">
+              💬 Per WhatsApp senden →
             </a>
           </div>
         </form>
@@ -1352,8 +1374,10 @@
     </div>
   </footer>
 
-  <script src="catalog-data.js?v=20261222b"></script>
-  <script src="motion-lab.js?v=20261222b"></script>
-  <script src="app.js?v=20261222b"></script>
+  <script src="vortex-engine.js?v=20261222c"></script>
+  <script src="catalog-data.js?v=20261222c"></script>
+  <script src="motion-lab.js?v=20261222c"></script>
+  <script src="builder-studio.js?v=20261222c"></script>
+  <script src="app.js?v=20261222c"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CAPTAN — Interactive Motion & UI Controller
+   CAPTAN — Core Interactive UI, 12-Architecture Catalog & Agency Flow
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -12,16 +12,23 @@ document.addEventListener('DOMContentLoaded', () => {
   initFaqAccordion();
   initContactForm();
   initShowcaseMarquee();
-  initCatalogAndConfigurator();
+  initPricingHooks();
+  initProcessBeam();
+  initDistinctCatalog();
 });
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 function initNavbarScroll() {
   const navbar = document.getElementById('navbar');
   if (!navbar) return;
-
-  const onScroll = () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 36);
-  };
+  const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 36);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 }
@@ -47,12 +54,10 @@ function initMobileMenu() {
 function initScrollReveals() {
   const nodes = document.querySelectorAll('[data-reveal]');
   if (!nodes.length) return;
-
   if (!('IntersectionObserver' in window)) {
     nodes.forEach((n) => n.setAttribute('data-reveal', 'visible'));
     return;
   }
-
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -62,37 +67,30 @@ function initScrollReveals() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
   );
-
   nodes.forEach((n) => observer.observe(n));
 }
 
 function initBentoSpotlight() {
-  const cards = document.querySelectorAll('.bento-card');
-  cards.forEach((card) => {
+  document.querySelectorAll('.bento-card').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
       const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mx', `${x}px`);
-      card.style.setProperty('--my', `${y}px`);
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
     });
   });
 }
 
 function initMagneticButtons() {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) return;
-
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('[data-magnetic]').forEach((btn) => {
     btn.addEventListener('pointermove', (e) => {
       const rect = btn.getBoundingClientRect();
-      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
-      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.2;
       btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
     });
-
     btn.addEventListener('pointerleave', () => {
       btn.style.transform = 'translate(0, 0)';
     });
@@ -103,31 +101,26 @@ function initBeforeAfterSlider() {
   const stage = document.getElementById('compareStage');
   const range = document.getElementById('compareRange');
   if (!stage || !range) return;
-
   const updateSplit = (val) => {
     const clamped = Math.max(8, Math.min(92, Number(val)));
     stage.style.setProperty('--split', `${clamped}%`);
   };
-
   updateSplit(range.value);
   range.addEventListener('input', (e) => updateSplit(e.target.value));
 }
 
 function initFaqAccordion() {
-  const items = document.querySelectorAll('.faq-item');
-  items.forEach((item) => {
+  document.querySelectorAll('.faq-item').forEach((item) => {
     const trigger = item.querySelector('.faq-trigger');
     const panel = item.querySelector('.faq-panel');
     if (!trigger || !panel) return;
-
     trigger.addEventListener('click', () => {
       const isOpen = item.classList.contains('open');
-      items.forEach((other) => {
+      document.querySelectorAll('.faq-item').forEach((other) => {
         other.classList.remove('open');
         const p = other.querySelector('.faq-panel');
         if (p) p.style.maxHeight = null;
       });
-
       if (!isOpen) {
         item.classList.add('open');
         panel.style.maxHeight = `${panel.scrollHeight}px`;
@@ -136,10 +129,34 @@ function initFaqAccordion() {
   });
 }
 
+function initPricingHooks() {
+  document.querySelectorAll('[data-open-preset]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (typeof window.selectBuilderPreset === 'function') {
+        window.selectBuilderPreset(btn.dataset.openPreset);
+      }
+    });
+  });
+}
+
+function initProcessBeam() {
+  const steps = document.querySelectorAll('#prozess .process-step');
+  const beam = document.getElementById('processBeamFill');
+  if (!steps.length || !beam) return;
+  steps.forEach((step, idx) => {
+    step.addEventListener('pointerenter', () => {
+      beam.style.width = `${(idx + 1) * 25}%`;
+      steps.forEach((s, i) => s.classList.toggle('is-lit', i <= idx));
+    });
+  });
+}
+
 function initContactForm() {
   const form = document.getElementById('analysisForm');
   const feedback = document.getElementById('formFeedback');
   const mailFallback = document.getElementById('mailtoFallback');
+  const waFallback = document.getElementById('whatsappFallback');
   if (!form || !feedback) return;
 
   form.addEventListener('submit', (e) => {
@@ -152,37 +169,34 @@ function initContactForm() {
     const message = String(data.get('message') || '').trim();
 
     if (!name || !email) {
-      feedback.textContent = 'Bitte geben Sie mindestens Ihren Namen und eine E-Mail-Adresse an.';
+      feedback.textContent = 'Bitte geben Sie Ihren Namen sowie eine E-Mail-Adresse oder Telefonnummer an.';
       feedback.classList.add('show');
       return;
     }
 
-    const subject = encodeURIComponent(`Kostenlose Website-Analyse: ${company || name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nUnternehmen: ${company || '-'}\nAktuelle Website: ${url || 'Keine vorhanden'}\nKontakt: ${email}\n\nNachricht:\n${message || '-'}`
-    );
+    const ref = `ANA-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const bodyText =
+      `Anfrage-Referenz: ${ref}\nName: ${name}\nUnternehmen: ${company || '-'}\nAktuelle Website: ${url || 'Keine vorhanden'}\nKontakt: ${email}\n\nNachricht:\n${message || '-'}`;
+    const subject = encodeURIComponent(`Kostenlose Website-Analyse (${ref}): ${company || name}`);
+
+    try {
+      localStorage.setItem('captan_last_analysis', JSON.stringify({ ref, name, company, email, url, message }));
+    } catch (_) {}
 
     if (mailFallback) {
-      mailFallback.href = `mailto:kontakt@bycaptan.de?subject=${subject}&body=${body}`;
+      mailFallback.href = `mailto:kontakt@bycaptan.de?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+      mailFallback.style.display = 'inline-flex';
+    }
+    if (waFallback) {
+      waFallback.href = `https://wa.me/?text=${encodeURIComponent(bodyText)}`;
+      waFallback.style.display = 'inline-flex';
     }
 
     feedback.innerHTML =
-      `Vielen Dank, <strong>${escapeHtml(name)}</strong>! Ihre Anfrage ist vorbereitet. ` +
-      `Da dies eine statische Vorschau ohne Server-Backend ist, klicken Sie bitte direkt auf „Per E-Mail absenden“, um Ihr Mailprogramm zu öffnen.`;
+      `<strong>✓ Analyse-Anfrage ${ref} für ${escapeHtml(name)} vorbereitet!</strong><br />` +
+      `Senden Sie die fertige Zusammenfassung jetzt mit einem Klick per E-Mail oder WhatsApp an unser Team in Gerlingen.`;
     feedback.classList.add('show');
-
-    if (mailFallback) {
-      mailFallback.style.display = 'inline-flex';
-    }
   });
-}
-
-function escapeHtml(str) {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
 }
 
 function initShowcaseMarquee() {
@@ -214,7 +228,6 @@ function initShowcaseMarquee() {
     let nudge = 0;
     const applyNudge = (delta) => {
       nudge = Math.max(-420, Math.min(420, nudge + delta));
-      viewport.scrollBy({ left: -delta, behavior: 'smooth' });
       track.style.marginLeft = `${nudge}px`;
     };
     prevBtn.addEventListener('click', () => applyNudge(260));
@@ -223,7 +236,6 @@ function initShowcaseMarquee() {
 
   cards.forEach((card) => {
     const video = card.querySelector('video');
-
     card.addEventListener('pointerenter', () => {
       syncPauseState(true);
       if (video) {
@@ -231,20 +243,16 @@ function initShowcaseMarquee() {
         video.play().catch(() => {});
       }
     });
-
     card.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch') return;
       const rect = card.getBoundingClientRect();
       const px = (e.clientX - rect.left) / rect.width;
       const py = (e.clientY - rect.top) / rect.height;
-      const rx = (0.5 - py) * 11;
-      const ry = (px - 0.5) * 11;
-      card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
-      card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+      card.style.setProperty('--rx', `${((0.5 - py) * 11).toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${((px - 0.5) * 11).toFixed(2)}deg`);
       card.style.setProperty('--sx', `${(px * 100).toFixed(1)}%`);
       card.style.setProperty('--sy', `${(py * 100).toFixed(1)}%`);
     });
-
     card.addEventListener('pointerleave', () => {
       card.style.setProperty('--rx', '0deg');
       card.style.setProperty('--ry', '0deg');
@@ -258,7 +266,164 @@ function initShowcaseMarquee() {
   });
 }
 
-function initCatalogAndConfigurator() {
+/* ==========================================================================
+   12 GENUINELY DISTINCT WEBPAGE ARCHITECTURES FOR THE 96-CONCEPT CATALOG
+   ========================================================================== */
+function getArchType(item, idx) {
+  if (item.category === 'Gastronomie & Food') return idx % 2 === 0 ? 3 : 6;
+  if (item.category === 'Gesundheit & Praxis') return idx % 2 === 0 ? 5 : 0;
+  if (item.category === 'Kfz & Mobilität') return idx % 2 === 0 ? 8 : 1;
+  if (item.category === 'Beratung & Recht') return idx % 2 === 0 ? 7 : 2;
+  if (item.category === 'Einzelhandel & Lokal') return idx % 2 === 0 ? 9 : 6;
+  if (item.category === 'Beauty & Studio') return idx % 2 === 0 ? 6 : 11;
+  if (item.category === 'Handwerk & Bau') return [4, 11, 0, 2][idx % 4];
+  return [10, 1, 2, 0][idx % 4];
+}
+
+function renderBlueprintMiniDOM(item, idx) {
+  const arch = getArchType(item, idx);
+  const f0 = escapeHtml(item.features[0] || 'Leistung');
+  const f1 = escapeHtml(item.features[1] || 'Beratung');
+  const f2 = escapeHtml(item.features[2] || 'Kontakt');
+  const shortTitle = escapeHtml(item.headline.length > 48 ? item.headline.slice(0, 46) + '…' : item.headline);
+
+  switch (arch) {
+    case 0: // Split-Hero + Floating Stat Card
+      return `
+        <div class="bp-arch bp-arch-0">
+          <div class="bpa-nav"><b>${escapeHtml(item.name.split(' ')[0])}</b><span>Leistungen · Kontakt</span></div>
+          <div class="bpa-split">
+            <div><strong>${shortTitle}</strong><em style="background:${item.accent}">Termin →</em></div>
+            <div class="bpa-card" style="background:${item.surface}; border-color:${item.accent}44;">
+              <small style="color:${item.accent}">★ 4,9 GOOGLE</small>
+              <span>${f0}</span>
+              <span>${f1}</span>
+            </div>
+          </div>
+        </div>`;
+    case 1: // Centered Vortex / Dark Shader Hero
+      return `
+        <div class="bp-arch bp-arch-1">
+          <div class="bpa-orb" style="background:radial-gradient(circle, ${item.accent}66 0%, transparent 70%);"></div>
+          <span class="bpa-kicker" style="border-color:${item.accent}66; color:${item.accent};">● VORTEX FLAGSHIP</span>
+          <strong>${shortTitle}</strong>
+          <div class="bpa-dual-cta"><em style="background:${item.accent}">Starten</em><i>Demo</i></div>
+          <div class="bpa-strip"><span>0,6 s</span><span>99 SEO</span><span>DSGVO</span></div>
+        </div>`;
+    case 2: // Asymmetric 4-Tile Bento Grid
+      return `
+        <div class="bp-arch bp-arch-2">
+          <div class="bpa-bento">
+            <div class="bpa-bt tall" style="background:${item.surface}; border-left:2px solid ${item.accent};"><strong>${shortTitle}</strong><small>${f0}</small></div>
+            <div class="bpa-bt" style="background:${item.accent}; color:#FFF;"><b>99/100</b><small>Speed</small></div>
+            <div class="bpa-bt" style="background:${item.surface};"><b>${f1}</b><small>Regional</small></div>
+            <div class="bpa-bt wide" style="background:${item.surface};"><span>${f2} · Direkt anfragen →</span></div>
+          </div>
+        </div>`;
+    case 3: // Gastronomie Editorial Menu Grid
+      return `
+        <div class="bp-arch bp-arch-3">
+          <div class="bpa-crest" style="color:${item.accent};">✦ ${escapeHtml(item.name.toUpperCase())} ✦</div>
+          <div class="bpa-menu-grid">
+            <div style="border-bottom:1px dashed ${item.accent}55;"><span>Spezialität I</span><b>18,50 €</b></div>
+            <div style="border-bottom:1px dashed ${item.accent}55;"><span>Haus-Empfehlung</span><b>24,00 €</b></div>
+            <div><span>Tagesmenü</span><b>14,90 €</b></div>
+            <div><span>Dessert / Wein</span><b>8,50 €</b></div>
+          </div>
+          <div class="bpa-res-bar" style="background:${item.accent};">Tisch direkt reservieren →</div>
+        </div>`;
+    case 4: // 24h Notdienst & Handwerk Command Bar
+      return `
+        <div class="bp-arch bp-arch-4">
+          <div class="bpa-emerg" style="background:${item.accent};">⚡ 24h NOTDIENST · GERLINGEN &amp; STUTTGART</div>
+          <div class="bpa-split">
+            <div><strong>${shortTitle}</strong><small>✓ ${f0} · ✓ ${f1}</small></div>
+            <div class="bpa-phone" style="background:${item.surface};"><span>SOFORT-HILFE</span><b>07156 / 000</b></div>
+          </div>
+        </div>`;
+    case 5: // Praxis & Klinik Time-Slot Calendar Split
+      return `
+        <div class="bp-arch bp-arch-5">
+          <div class="bpa-nav"><b>${escapeHtml(item.name.split('&')[0].trim())}</b><em style="background:${item.accent}">Termin</em></div>
+          <div class="bpa-split">
+            <div><strong>${shortTitle}</strong><small>${f0}</small></div>
+            <div class="bpa-cal" style="background:${item.surface};">
+              <span style="background:${item.accent};color:#FFF;">Mo 09:30</span><span>Di 11:00</span><span>Mi 14:00</span><span>Do 16:30</span>
+            </div>
+          </div>
+        </div>`;
+    case 6: // 3-Column Showroom / Editorial Lookbook
+      return `
+        <div class="bp-arch bp-arch-6">
+          <div class="bpa-nav"><b>ATELIER</b><span>${f0} · ${f2}</span></div>
+          <div class="bpa-look3">
+            <div style="background:${item.surface}; border-top:3px solid ${item.accent};"><span>01</span><small>${f0}</small></div>
+            <div style="background:${item.surface}; border-top:3px solid ${item.accent}88;"><span>02</span><small>${f1}</small></div>
+            <div style="background:${item.surface}; border-top:3px solid ${item.accent}55;"><span>03</span><small>${f2}</small></div>
+          </div>
+        </div>`;
+    case 7: // Kanzlei & Beratung 3-Pillar Architecture
+      return `
+        <div class="bp-arch bp-arch-7">
+          <div class="bpa-kicker-plain" style="color:${item.accent};">MANDANTEN · STUTTGART</div>
+          <strong>${shortTitle}</strong>
+          <div class="bpa-pillars">
+            <div style="border-top:2px solid ${item.accent};"><b>01</b><small>${f0}</small></div>
+            <div style="border-top:2px solid ${item.accent}77;"><b>02</b><small>${f1}</small></div>
+            <div style="border-top:2px solid ${item.accent}44;"><b>03</b><small>${f2}</small></div>
+          </div>
+        </div>`;
+    case 8: // Kfz / Technik Service-Calculator Layout
+      return `
+        <div class="bp-arch bp-arch-8">
+          <div class="bpa-tabs"><span style="background:${item.accent};color:#FFF;">Kompakt</span><span>Kombi</span><span>SUV</span></div>
+          <div class="bpa-calc-row">
+            <div class="bpa-chk-list"><span>☑ ${f0}</span><span>☑ ${f1}</span></div>
+            <div class="bpa-price-pill" style="background:${item.surface}; border-color:${item.accent};">ab 220 €</div>
+          </div>
+        </div>`;
+    case 9: // Einzelhandel / Local Shop 3-Product Grid
+      return `
+        <div class="bp-arch bp-arch-9">
+          <div class="bpa-nav"><b>SHOP &amp; LOKAL</b><span style="color:${item.accent};">● Vor Ort</span></div>
+          <div class="bpa-prod3">
+            <div style="background:${item.surface};"><i style="background:${item.accent}33;"></i><span>Bestseller</span><b>19 €</b></div>
+            <div style="background:${item.surface};"><i style="background:${item.accent}55;"></i><span>Regional</span><b>29 €</b></div>
+            <div style="background:${item.surface};"><i style="background:${item.accent}22;"></i><span>Geschenk</span><b>45 €</b></div>
+          </div>
+        </div>`;
+    case 10: // SaaS / Tech App-Dashboard Frame
+      return `
+        <div class="bp-arch bp-arch-10">
+          <div class="bpa-dash">
+            <div class="bpa-dside" style="background:${item.surface};"><i></i><i></i><i></i></div>
+            <div class="bpa-dmain">
+              <strong>${shortTitle}</strong>
+              <div class="bpa-bars">
+                <span style="height:40%;background:${item.accent}55;"></span>
+                <span style="height:68%;background:${item.accent}88;"></span>
+                <span style="height:54%;background:${item.accent}66;"></span>
+                <span style="height:95%;background:${item.accent};"></span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    case 11: // Vorher / Nachher Split-Transformation
+    default:
+      return `
+        <div class="bp-arch bp-arch-11">
+          <div class="bpa-ba">
+            <div class="bpa-ba-l"><span>ALT</span><small>Unruhig</small></div>
+            <div class="bpa-ba-r" style="background:${item.surface}; border-left:2px solid ${item.accent};">
+              <span style="color:${item.accent};">NEU · 0,5 s</span>
+              <strong>${shortTitle}</strong>
+            </div>
+          </div>
+        </div>`;
+  }
+}
+
+function initDistinctCatalog() {
   const catalog = Array.isArray(window.CAPTAN_CATALOG) ? window.CAPTAN_CATALOG : [];
   const grid = document.getElementById('catalogGrid');
   const counter = document.getElementById('catalogCounter');
@@ -268,14 +433,7 @@ function initCatalogAndConfigurator() {
   const moreBtn = document.getElementById('catalogMoreBtn');
   const catPills = document.querySelectorAll('#categoryPills .cat-pill');
   const stylePills = document.querySelectorAll('#stylePills .st-pill');
-
   if (!grid || !catalog.length) return;
-
-  let activeCat = 'Alle';
-  let activeStyle = 'Alle';
-  let searchTerm = '';
-  let sortMode = 'recommended';
-  let visibleLimit = 9;
 
   // Modal elements
   const modal = document.getElementById('catalogModal');
@@ -286,65 +444,19 @@ function initCatalogAndConfigurator() {
   const modalViewDesktop = document.getElementById('modalViewDesktop');
   const modalViewMobile = document.getElementById('modalViewMobile');
   const modalBadge = document.getElementById('modalBadge');
-  const modalBrand = document.getElementById('modalBrand');
-  const modalStyleTag = document.getElementById('modalStyleTag');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalSub = document.getElementById('modalSub');
-  const modalFeatures = document.getElementById('modalFeatures');
   const modalSerpUrl = document.getElementById('modalSerpUrl');
   const modalSerpTitle = document.getElementById('modalSerpTitle');
   const modalSerpDesc = document.getElementById('modalSerpDesc');
   const modalSpeed = document.getElementById('modalSpeed');
   const modalLiveLink = document.getElementById('modalLiveLink');
   const modalUseBtn = document.getElementById('modalUseBtn');
+
+  let activeCat = 'Alle';
+  let activeStyle = 'Alle';
+  let searchTerm = '';
+  let sortMode = 'recommended';
+  let visibleLimit = 12;
   let modalCurrentItem = null;
-
-  // Configurator elements
-  const cfgIndustry = document.getElementById('cfgIndustry');
-  const cfgBizName = document.getElementById('cfgBizName');
-  const cfgCity = document.getElementById('cfgCity');
-  const cfgExtraPages = document.getElementById('cfgExtraPages');
-  const cfgExtraPagesVal = document.getElementById('cfgExtraPagesVal');
-  const cfgStyleTiles = document.querySelectorAll('#cfgStyleTiles .style-tile');
-  const cfgSwatches = document.querySelectorAll('#cfgSwatches .sw-dot');
-  const cfgCustomColor = document.getElementById('cfgCustomColor');
-  const cfgColorHex = document.getElementById('cfgColorHex');
-  const cfgMotionEffect = document.getElementById('cfgMotionEffect');
-  const cfgPkgRadios = document.querySelectorAll('input[name="cfgPkg"]');
-  const cfgSeoRadios = document.querySelectorAll('input[name="cfgSeoTier"]');
-  const cfgModuleChecks = document.querySelectorAll('#cfgModules input[type="checkbox"]');
-  const cfgClientName = document.getElementById('cfgClientName');
-  const cfgClientContact = document.getElementById('cfgClientContact');
-  const cfgCurrentUrl = document.getElementById('cfgCurrentUrl');
-  const cfgNotes = document.getElementById('cfgNotes');
-
-  // Right sticky live studio elements
-  const cfgViewDesktop = document.getElementById('cfgViewDesktop');
-  const cfgViewMobile = document.getElementById('cfgViewMobile');
-  const cfgPreviewStage = document.getElementById('cfgPreviewStage');
-  const cfgPvStyle = document.getElementById('cfgPvStyle');
-  const cfgPvBody = document.getElementById('cfgPvBody');
-  const cfgPvBrand = document.getElementById('cfgPvBrand');
-  const cfgPvCity = document.getElementById('cfgPvCity');
-  const cfgPvTitle = document.getElementById('cfgPvTitle');
-  const cfgPvSub = document.getElementById('cfgPvSub');
-  const cfgPvCta = document.getElementById('cfgPvCta');
-  const cfgSerpUrl = document.getElementById('cfgSerpUrl');
-  const cfgSerpTitle = document.getElementById('cfgSerpTitle');
-  const cfgSerpDesc = document.getElementById('cfgSerpDesc');
-  const cfgMetricSeo = document.getElementById('cfgMetricSeo');
-  const cfgMetricSpeed = document.getElementById('cfgMetricSpeed');
-  const cfgMetricDays = document.getElementById('cfgMetricDays');
-  const cfgBreakdown = document.getElementById('cfgBreakdown');
-  const cfgPrice = document.getElementById('cfgPrice');
-  const cfgMonthly = document.getElementById('cfgMonthly');
-  const cfgMailBtn = document.getElementById('cfgMailBtn');
-  const cfgCopyBtn = document.getElementById('cfgCopyBtn');
-  const cfgCopyMsg = document.getElementById('cfgCopyMsg');
-
-  let selectedStyle = 'Minimal & Editorial';
-  let selectedColor = '#2563EB';
-  let selectedColorName = 'Precision Cobalt';
 
   function getFiltered() {
     const q = searchTerm.trim().toLowerCase();
@@ -360,24 +472,42 @@ function initCatalogAndConfigurator() {
         item.features.some((f) => f.toLowerCase().includes(q));
       return matchCat && matchStyle && matchSearch;
     });
-
     if (sortMode === 'live') {
       list.sort((a, b) => (b.liveUrl ? 1 : 0) - (a.liveUrl ? 1 : 0));
     } else if (sortMode === 'price-asc') {
       list.sort((a, b) => (a.priceFrom || 690) - (b.priceFrom || 690));
+    } else if (activeCat === 'Alle' && !q) {
+      // Interleave across all 8 industries so the first screen showcases all 12 distinct webpage architectures
+      const buckets = new Map();
+      list.forEach((it) => {
+        if (!buckets.has(it.category)) buckets.set(it.category, []);
+        buckets.get(it.category).push(it);
+      });
+      const keys = Array.from(buckets.keys());
+      const mixed = [];
+      let added = true;
+      let depth = 0;
+      while (added) {
+        added = false;
+        for (const k of keys) {
+          const arr = buckets.get(k);
+          if (arr[depth]) {
+            mixed.push(arr[depth]);
+            added = true;
+          }
+        }
+        depth++;
+      }
+      return mixed;
     }
     return list;
   }
 
   function renderCatalog() {
     const filtered = getFiltered();
-    if (counter) {
-      counter.textContent = `${filtered.length} von ${catalog.length} Branchen-Konzepten`;
-    }
-
+    if (counter) counter.textContent = `${filtered.length} von ${catalog.length} Branchen-Konzepten`;
     if (!filtered.length) {
-      grid.innerHTML =
-        '<div class="catalog-empty">Keine passende Vorlage gefunden – geben Sie Ihre Branche einfach direkt unten im Live-Studio Konfigurator ein!</div>';
+      grid.innerHTML = '<div class="catalog-empty">Keine Vorlage gefunden – ziehen Sie unten im Drag-&-Drop Baukasten einfach Ihre Wunsch-Sektionen zusammen!</div>';
       if (moreWrap) moreWrap.style.display = 'none';
       return;
     }
@@ -385,17 +515,14 @@ function initCatalogAndConfigurator() {
     const slice = filtered.slice(0, visibleLimit);
     grid.innerHTML = slice
       .map(
-        (item) => `
+        (item, idx) => `
       <article class="bp-card">
         <div class="bp-screen" style="background:${item.bg}; color:${item.ink};">
           <div class="bp-screen-top">
             <span class="bp-dots"><span></span><span></span><span></span></span>
             <span class="bp-pill" style="background:${item.accent}; color:#FFFFFF;">SEO ${item.seoScore || 99} · ${escapeHtml(item.speed)}</span>
           </div>
-          <div class="bp-screen-box" style="background:${item.surface}; color:${item.ink}; border:1px solid rgba(128,128,128,0.22);">
-            <strong>${escapeHtml(item.headline)}</strong>
-            <span class="bp-mini-cta" style="background:${item.accent};">Anfragen →</span>
-          </div>
+          ${renderBlueprintMiniDOM(item, idx)}
         </div>
         <div class="bp-body">
           <div class="bp-meta">
@@ -407,12 +534,9 @@ function initCatalogAndConfigurator() {
           <div class="bp-seo-row">
             ${(item.seoKeywords || []).slice(0, 2).map((kw) => `<span class="bp-kw">⌕ ${escapeHtml(kw)}</span>`).join('')}
           </div>
-          <div class="bp-tags">
-            ${item.features.map((f) => `<span class="bp-tag">${escapeHtml(f)}</span>`).join('')}
-          </div>
           <div class="bp-actions">
-            <button type="button" class="bp-btn" data-preview="${item.id}">Live-Vorschau</button>
-            <button type="button" class="bp-btn bp-btn-primary" data-pick="${item.id}">Konfigurieren →</button>
+            <button type="button" class="bp-btn" data-preview="${item.id}">Voll-Vorschau</button>
+            <button type="button" class="bp-btn bp-btn-primary" data-pick="${item.id}">Im Baukasten ⊞</button>
           </div>
         </div>
       </article>`
@@ -422,81 +546,56 @@ function initCatalogAndConfigurator() {
     if (moreWrap && moreBtn) {
       if (filtered.length > visibleLimit) {
         moreWrap.style.display = 'block';
-        moreBtn.textContent = `Weitere Konzepte anzeigen (${filtered.length - visibleLimit} übrig)`;
+        moreBtn.textContent = `Weitere Konzepte laden (${filtered.length - visibleLimit} übrig)`;
       } else {
         moreWrap.style.display = 'none';
       }
     }
   }
 
-  catPills.forEach((p) => {
-    p.addEventListener('click', () => {
-      catPills.forEach((x) => x.classList.remove('active'));
-      p.classList.add('active');
-      activeCat = p.dataset.cat;
-      visibleLimit = 9;
-      renderCatalog();
-    });
-  });
-
-  stylePills.forEach((p) => {
-    p.addEventListener('click', () => {
-      stylePills.forEach((x) => x.classList.remove('active'));
-      p.classList.add('active');
-      activeStyle = p.dataset.style;
-      visibleLimit = 9;
-      renderCatalog();
-    });
-  });
-
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      searchTerm = e.target.value;
-      visibleLimit = 9;
-      renderCatalog();
-    });
-  }
-
-  if (sortSelect) {
-    sortSelect.addEventListener('change', (e) => {
-      sortMode = e.target.value;
-      visibleLimit = 9;
-      renderCatalog();
-    });
-  }
-
-  if (moreBtn) {
-    moreBtn.addEventListener('click', () => {
-      visibleLimit += 12;
-      renderCatalog();
-    });
-  }
-
   function openModal(item) {
     if (!modal || !item) return;
     modalCurrentItem = item;
     const slug = item.id.replace(/[^a-z0-9]/gi, '-');
-    modalBadge.textContent = `${item.category.toUpperCase()} · ${item.pagesCount?.toUpperCase() || 'ONE-PAGER'}`;
-    modalBrand.textContent = item.name;
-    modalStyleTag.textContent = `${item.style} · ${item.days || '5–7 Werktage'}`;
-    modalStyleTag.style.background = item.accent;
-    modalStyleTag.style.color = '#FFFFFF';
-    modalTitle.textContent = item.headline;
-    modalSub.textContent = item.sub;
+    modalBadge.textContent = `${item.category.toUpperCase()} · ${item.style.toUpperCase()}`;
     modalStage.style.background = item.bg;
     modalStage.style.color = item.ink;
-    modalFeatures.innerHTML = item.features
-      .map(
-        (f) =>
-          `<span class="bp-tag" style="background:${item.surface}; color:${item.ink}; border:1px solid rgba(128,128,128,0.25);">✓ ${escapeHtml(f)}</span>`
-      )
-      .join('');
+
+    // Render a full scrollable multi-section live website preview inside the modal
+    modalStage.innerHTML = `
+      <div class="modal-full-site">
+        <div class="modal-mock-nav">
+          <strong>${escapeHtml(item.name)}</strong>
+          <span>Leistungen · Bewertungen · Kontakt</span>
+          <em style="background:${item.accent}; color:#FFF; padding:4px 10px; border-radius:999px; font-style:normal; font-size:0.72rem;">Termin anfragen</em>
+        </div>
+        <div class="modal-mock-hero">
+          <span class="modal-style-pill" style="background:${item.accent}; color:#FFF;">${escapeHtml(item.category)} · ${escapeHtml(item.days)}</span>
+          <h3>${escapeHtml(item.headline)}</h3>
+          <p>${escapeHtml(item.sub)}</p>
+        </div>
+        <div class="modal-mock-bento">
+          ${item.features
+            .map(
+              (f, i) => `
+            <div style="background:${item.surface}; border:1px solid rgba(128,128,128,0.22); border-radius:10px; padding:12px;">
+              <small style="color:${item.accent}; font-family:var(--font-mono); font-size:0.68rem;">0${i + 1} / MODUL</small>
+              <strong style="display:block; margin-top:4px; font-size:0.88rem;">${escapeHtml(f)}</strong>
+            </div>`
+            )
+            .join('')}
+        </div>
+        <div class="modal-mock-trust" style="background:${item.surface}; border:1px solid rgba(128,128,128,0.2);">
+          <span>★ 4,9 Google-Bewertung</span>
+          <span>⚡ ${escapeHtml(item.speed)} Ladezeit</span>
+          <span>🔒 SSL &amp; DSGVO-konform</span>
+        </div>
+      </div>`;
 
     if (modalSerpUrl) modalSerpUrl.textContent = `https://ihr-${slug}.de › leistungen`;
     if (modalSerpTitle) modalSerpTitle.textContent = `${item.name} in Gerlingen & Stuttgart | Empfohlen`;
     if (modalSerpDesc) modalSerpDesc.textContent = `${item.headline} ${item.sub} ★ 4,9 Google-Bewertung.`;
-
-    modalSpeed.textContent = `SEO ${item.seoScore || 99}/100 · Speed ${item.speed} · ab ${(item.priceFrom || 690).toLocaleString('de-DE')} €`;
+    if (modalSpeed) modalSpeed.textContent = `SEO ${item.seoScore || 99}/100 · Speed ${item.speed} · ab ${(item.priceFrom || 690).toLocaleString('de-DE')} €`;
 
     if (item.liveUrl) {
       modalLiveLink.href = item.liveUrl;
@@ -504,11 +603,9 @@ function initCatalogAndConfigurator() {
     } else {
       modalLiveLink.style.display = 'none';
     }
-    if (modalStageWrap) modalStageWrap.classList.remove('is-mobile');
-    if (modalViewDesktop && modalViewMobile) {
-      modalViewDesktop.classList.add('active');
-      modalViewMobile.classList.remove('active');
-    }
+    modalStageWrap?.classList.remove('is-mobile');
+    modalViewDesktop?.classList.add('active');
+    modalViewMobile?.classList.remove('active');
     modal.hidden = false;
   }
 
@@ -516,303 +613,73 @@ function initCatalogAndConfigurator() {
     if (modal) modal.hidden = true;
   }
 
-  if (modalViewDesktop && modalViewMobile && modalStageWrap) {
-    modalViewDesktop.addEventListener('click', () => {
-      modalStageWrap.classList.remove('is-mobile');
-      modalViewDesktop.classList.add('active');
-      modalViewMobile.classList.remove('active');
-    });
-    modalViewMobile.addEventListener('click', () => {
-      modalStageWrap.classList.add('is-mobile');
-      modalViewMobile.classList.add('active');
-      modalViewDesktop.classList.remove('active');
-    });
-  }
-
-  function selectStyleTile(styleName) {
-    selectedStyle = styleName;
-    cfgStyleTiles.forEach((t) => t.classList.toggle('active', t.dataset.style === styleName));
-  }
-
-  function applyItemToConfigurator(item) {
-    if (!item) return;
-    if (cfgIndustry) cfgIndustry.value = item.name;
-    selectStyleTile(item.style);
-    selectedColor = item.accent;
-    selectedColorName = item.accent;
-    if (cfgCustomColor) cfgCustomColor.value = item.accent;
-    if (cfgColorHex) cfgColorHex.textContent = item.accent.toUpperCase();
-    cfgSwatches.forEach((s) => s.classList.toggle('active', s.dataset.color.toLowerCase() === item.accent.toLowerCase()));
-
-    // Match recommended package radio
-    const targetPkg = item.recPkg === 'Business' ? 'Business (bis 5 Seiten)' : 'Starter (One-Pager)';
-    cfgPkgRadios.forEach((r) => {
-      r.checked = r.value === targetPkg;
-    });
-
-    updateConfigurator();
-    const target = document.getElementById('konfigurator');
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+  catPills.forEach((p) =>
+    p.addEventListener('click', () => {
+      catPills.forEach((x) => x.classList.remove('active'));
+      p.classList.add('active');
+      activeCat = p.dataset.cat;
+      visibleLimit = 12;
+      renderCatalog();
+    })
+  );
+  stylePills.forEach((p) =>
+    p.addEventListener('click', () => {
+      stylePills.forEach((x) => x.classList.remove('active'));
+      p.classList.add('active');
+      activeStyle = p.dataset.style;
+      visibleLimit = 12;
+      renderCatalog();
+    })
+  );
+  searchInput?.addEventListener('input', (e) => {
+    searchTerm = e.target.value;
+    visibleLimit = 12;
+    renderCatalog();
+  });
+  sortSelect?.addEventListener('change', (e) => {
+    sortMode = e.target.value;
+    visibleLimit = 12;
+    renderCatalog();
+  });
+  moreBtn?.addEventListener('click', () => {
+    visibleLimit += 12;
+    renderCatalog();
+  });
 
   grid.addEventListener('click', (e) => {
     const prevBtn = e.target.closest('[data-preview]');
     const pickBtn = e.target.closest('[data-pick]');
     if (prevBtn) {
-      const item = catalog.find((x) => x.id === prevBtn.dataset.preview);
-      openModal(item);
+      openModal(catalog.find((x) => x.id === prevBtn.dataset.preview));
     } else if (pickBtn) {
       const item = catalog.find((x) => x.id === pickBtn.dataset.pick);
-      applyItemToConfigurator(item);
+      if (item && typeof window.openBlueprintInBuilder === 'function') {
+        window.openBlueprintInBuilder(item);
+      }
     }
   });
 
-  if (modalClose) modalClose.addEventListener('click', closeModal);
-  if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
-  if (modalUseBtn) {
-    modalUseBtn.addEventListener('click', () => {
-      closeModal();
-      applyItemToConfigurator(modalCurrentItem);
-    });
-  }
+  modalClose?.addEventListener('click', closeModal);
+  modalBackdrop?.addEventListener('click', closeModal);
+  modalUseBtn?.addEventListener('click', () => {
+    closeModal();
+    if (modalCurrentItem && typeof window.openBlueprintInBuilder === 'function') {
+      window.openBlueprintInBuilder(modalCurrentItem);
+    }
+  });
+  modalViewDesktop?.addEventListener('click', () => {
+    modalStageWrap?.classList.remove('is-mobile');
+    modalViewDesktop.classList.add('active');
+    modalViewMobile?.classList.remove('active');
+  });
+  modalViewMobile?.addEventListener('click', () => {
+    modalStageWrap?.classList.add('is-mobile');
+    modalViewMobile.classList.add('active');
+    modalViewDesktop?.classList.remove('active');
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
   });
 
-  if (cfgViewDesktop && cfgViewMobile && cfgPreviewStage) {
-    cfgViewDesktop.addEventListener('click', () => {
-      cfgPreviewStage.classList.remove('is-mobile');
-      cfgViewDesktop.classList.add('active');
-      cfgViewMobile.classList.remove('active');
-    });
-    cfgViewMobile.addEventListener('click', () => {
-      cfgPreviewStage.classList.add('is-mobile');
-      cfgViewMobile.classList.add('active');
-      cfgViewDesktop.classList.remove('active');
-    });
-  }
-
-  function getStylePalette(styleName) {
-    if (styleName === 'Dark & Motion') return { bg: '#0E1017', ink: '#F6F5F1' };
-    if (styleName === 'Warm & Lokal') return { bg: '#FAF6EE', ink: '#1F241E' };
-    if (styleName === 'Vertrauen & Klassisch') return { bg: '#F3F6FA', ink: '#0F172A' };
-    return { bg: '#FFFFFF', ink: '#0A0B0E' };
-  }
-
-  function buildConfigSummary() {
-    const industry = (cfgIndustry?.value || '').trim() || 'Ihr Unternehmen';
-    const bizName = (cfgBizName?.value || '').trim() || industry;
-    const city = (cfgCity?.value || '').trim() || 'Gerlingen / Stuttgart';
-
-    const pkgRadio = document.querySelector('input[name="cfgPkg"]:checked');
-    const pkgName = pkgRadio ? pkgRadio.value : 'Starter (One-Pager)';
-    const pkgPrice = pkgRadio ? Number(pkgRadio.dataset.price) : 690;
-    let daysText = pkgRadio ? pkgRadio.dataset.days : '5–7 Werktage';
-
-    const extraPages = Number(cfgExtraPages?.value || 0);
-    const extraPagesPrice = extraPages * 120;
-
-    const seoRadio = document.querySelector('input[name="cfgSeoTier"]:checked');
-    const seoName = seoRadio ? seoRadio.value : 'Basis-SEO';
-    const seoPrice = seoRadio ? Number(seoRadio.dataset.price) : 0;
-    const seoScore = seoRadio ? Number(seoRadio.dataset.score) : 92;
-
-    const motionOpt = cfgMotionEffect ? cfgMotionEffect.options[cfgMotionEffect.selectedIndex] : null;
-    const motionName = motionOpt ? motionOpt.value : 'Dezente Standard-Motion';
-    const motionPrice = motionOpt ? Number(motionOpt.dataset.price || 0) : 0;
-
-    const lineItems = [{ label: pkgName, price: `${pkgPrice.toLocaleString('de-DE')} €` }];
-    if (extraPages > 0) {
-      lineItems.push({ label: `+${extraPages} Unterseite(n)`, price: `+${extraPagesPrice} €` });
-    }
-    if (motionPrice > 0) {
-      lineItems.push({ label: `Motion: ${motionName}`, price: `+${motionPrice} €` });
-    }
-    if (seoPrice > 0) {
-      lineItems.push({ label: seoName, price: `+${seoPrice} €` });
-    }
-
-    let oneTimeTotal = pkgPrice + extraPagesPrice + motionPrice + seoPrice;
-    let monthlyTotal = 0;
-    const modsList = [];
-
-    cfgModuleChecks.forEach((c) => {
-      if (c.checked) {
-        const once = Number(c.dataset.once || 0);
-        const monthly = Number(c.dataset.monthly || 0);
-        oneTimeTotal += once;
-        monthlyTotal += monthly;
-        modsList.push(c.value);
-        if (once > 0) {
-          lineItems.push({ label: c.value, price: `+${once} €` });
-        }
-        if (c.value.includes('Express')) {
-          daysText = '4 Werktage (Express)';
-        }
-      }
-    });
-
-    const client = (cfgClientName?.value || '').trim() || '-';
-    const contact = (cfgClientContact?.value || '').trim() || '-';
-    const currentUrl = (cfgCurrentUrl?.value || '').trim() || 'Keine';
-    const notes = (cfgNotes?.value || '').trim() || '-';
-
-    const text =
-      `CAPTAN Live-Studio Website-Konfiguration\n` +
-      `==========================================\n` +
-      `Branche / Vorlage: ${industry}\n` +
-      `Firmenname: ${bizName}\n` +
-      `Zielregion (Local SEO): ${city}\n` +
-      `Design-Stil: ${selectedStyle}\n` +
-      `Motion-Signatur: ${motionName}${motionPrice ? ` (+${motionPrice} €)` : ' (Inklusive)'}\n` +
-      `Akzentfarbe: ${selectedColorName} (${selectedColor})\n` +
-      `Paket: ${pkgName}${extraPages ? ` + ${extraPages} Zusatzseite(n)` : ''}\n` +
-      `SEO-Paket: ${seoName} (Potenzial ${seoScore}/100)\n` +
-      `Module: ${modsList.join(', ') || 'Basis'}\n` +
-      `Richtpreis einmalig: ab ${oneTimeTotal.toLocaleString('de-DE')} € (§ 19 UStG)\n` +
-      (monthlyTotal ? `Laufende Betreuung: ${monthlyTotal} € / Monat\n` : '') +
-      `------------------------------------------\n` +
-      `Ansprechpartner: ${client}\n` +
-      `Kontakt: ${contact}\n` +
-      `Aktuelle Website: ${currentUrl}\n` +
-      `Wünsche: ${notes}`;
-
-    return {
-      industry,
-      bizName,
-      city,
-      pkgName,
-      extraPages,
-      extraPagesPrice,
-      seoName,
-      seoScore,
-      motionName,
-      motionPrice,
-      daysText,
-      lineItems,
-      oneTimeTotal,
-      monthlyTotal,
-      text
-    };
-  }
-
-  function updateConfigurator() {
-    const s = buildConfigSummary();
-    const pal = getStylePalette(selectedStyle);
-
-    if (cfgExtraPagesVal) {
-      cfgExtraPagesVal.textContent = `${s.extraPages} Seite(n) (+${s.extraPagesPrice} €)`;
-    }
-    if (cfgPvStyle) {
-      cfgPvStyle.textContent =
-        s.motionName && s.motionName !== 'Dezente Standard-Motion'
-          ? `${selectedStyle} · ${s.motionName}`
-          : selectedStyle;
-    }
-    if (cfgPvBody) {
-      cfgPvBody.style.background = pal.bg;
-      cfgPvBody.style.color = pal.ink;
-    }
-    if (cfgPvBrand) cfgPvBrand.textContent = s.bizName;
-    if (cfgPvCity) {
-      cfgPvCity.textContent = s.city.toUpperCase();
-      cfgPvCity.style.color = selectedColor;
-    }
-    if (cfgPvTitle) cfgPvTitle.textContent = `${s.industry} mit klarem Fokus.`;
-    if (cfgPvSub) cfgPvSub.textContent = `${s.pkgName} · sichtbar in ${s.city}.`;
-    if (cfgPvCta) cfgPvCta.style.background = selectedColor;
-
-    // Live Google SERP snippet
-    const cleanSlug = s.bizName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'ihr-betrieb';
-    if (cfgSerpUrl) cfgSerpUrl.textContent = `https://${cleanSlug}.de › ${s.city.toLowerCase().split('/')[0].trim()}`;
-    if (cfgSerpTitle) cfgSerpTitle.textContent = `${s.bizName} | ${s.industry} in ${s.city}`;
-    if (cfgSerpDesc) {
-      cfgSerpDesc.textContent = `Professionelle Leistungen in ${s.city} – mobiloptimiert, schnell & direkt erreichbar. (${s.seoName}) ★ 4,9`;
-    }
-
-    if (cfgMetricSeo) cfgMetricSeo.textContent = `${s.seoScore}/100`;
-    if (cfgMetricSpeed) cfgMetricSpeed.textContent = '99/100';
-    if (cfgMetricDays) cfgMetricDays.textContent = s.daysText;
-
-    if (cfgBreakdown) {
-      cfgBreakdown.innerHTML = s.lineItems
-        .map((li) => `<div class="cfg-bd-line"><span>${escapeHtml(li.label)}</span><strong>${escapeHtml(li.price)}</strong></div>`)
-        .join('');
-    }
-    if (cfgPrice) cfgPrice.textContent = `ab ${s.oneTimeTotal.toLocaleString('de-DE')} € *`;
-    if (cfgMonthly) cfgMonthly.textContent = s.monthlyTotal ? `+ ${s.monthlyTotal} € / Monat Care & Wartung` : '';
-
-    if (cfgMailBtn) {
-      const subj = encodeURIComponent(`Website-Konfiguration: ${s.bizName} (${s.industry})`);
-      const body = encodeURIComponent(s.text);
-      cfgMailBtn.href = `mailto:kontakt@bycaptan.de?subject=${subj}&body=${body}`;
-    }
-  }
-
-  cfgStyleTiles.forEach((tile) => {
-    tile.addEventListener('click', () => {
-      selectStyleTile(tile.dataset.style);
-      updateConfigurator();
-    });
-  });
-
-  cfgSwatches.forEach((sw) => {
-    sw.addEventListener('click', () => {
-      cfgSwatches.forEach((x) => x.classList.remove('active'));
-      sw.classList.add('active');
-      selectedColor = sw.dataset.color;
-      selectedColorName = sw.dataset.cname;
-      if (cfgCustomColor) cfgCustomColor.value = selectedColor;
-      if (cfgColorHex) cfgColorHex.textContent = selectedColor.toUpperCase();
-      updateConfigurator();
-    });
-  });
-
-  if (cfgCustomColor) {
-    cfgCustomColor.addEventListener('input', (e) => {
-      cfgSwatches.forEach((x) => x.classList.remove('active'));
-      selectedColor = e.target.value;
-      selectedColorName = 'Wunschfarbe';
-      if (cfgColorHex) cfgColorHex.textContent = selectedColor.toUpperCase();
-      updateConfigurator();
-    });
-  }
-
-  [cfgIndustry, cfgBizName, cfgCity, cfgExtraPages, cfgClientName, cfgClientContact, cfgCurrentUrl, cfgNotes].forEach((el) => {
-    if (el) el.addEventListener('input', updateConfigurator);
-  });
-  cfgPkgRadios.forEach((r) => r.addEventListener('change', updateConfigurator));
-  cfgSeoRadios.forEach((r) => r.addEventListener('change', updateConfigurator));
-  cfgModuleChecks.forEach((c) => c.addEventListener('change', updateConfigurator));
-  if (cfgMotionEffect) cfgMotionEffect.addEventListener('change', updateConfigurator);
-
-  window.applyMotionEffectToConfigurator = (effectName) => {
-    if (cfgMotionEffect) {
-      const opt = Array.from(cfgMotionEffect.options).find((o) => o.value === effectName);
-      if (opt) cfgMotionEffect.value = opt.value;
-      cfgMotionEffect.classList.add('is-highlighted');
-      setTimeout(() => cfgMotionEffect.classList.remove('is-highlighted'), 1600);
-    }
-    updateConfigurator();
-    const target = document.getElementById('konfigurator');
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  if (cfgCopyBtn) {
-    cfgCopyBtn.addEventListener('click', async () => {
-      const s = buildConfigSummary();
-      try {
-        await navigator.clipboard.writeText(s.text);
-      } catch (_) {}
-      if (cfgCopyMsg) {
-        cfgCopyMsg.textContent = '✓ Konfiguration in die Zwischenablage kopiert!';
-        setTimeout(() => {
-          cfgCopyMsg.textContent = '';
-        }, 2400);
-      }
-    });
-  }
-
   renderCatalog();
-  updateConfigurator();
 }
