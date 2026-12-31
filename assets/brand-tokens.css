@@ -1,40 +1,43 @@
 /* ==========================================================================
-   CAPTAN — Brand Design Tokens
-   Webdesign & Digitale Präsenz | Gerlingen · Region Stuttgart
+   CAPTAN — Editorial Design System Tokens v2.0
+   Linear · Vercel · Apple · Aceternity Restraint | Gerlingen · Stuttgart
    ========================================================================== */
 
 :root {
   /* Core Surfaces */
-  --bg-dark: #0A0B0E;
-  --bg-dark-elevated: #12141A;
-  --bg-dark-card: #161821;
-  --bg-light: #F6F5F1;
+  --bg-dark: #09090B;
+  --bg-dark-elevated: #111114;
+  --bg-dark-card: #141418;
+  --bg-light: #F7F7F5;
   --bg-surface: #FFFFFF;
-  --bg-surface-muted: #ECEAE3;
+  --bg-surface-muted: #EFEFEA;
 
-  /* Ink / Text */
-  --text-dark: #0A0B0E;
-  --text-muted-light: #525866;
-  --text-light: #F6F5F1;
-  --text-muted-dark: #9CA3AF;
+  /* Ink Hierarchy */
+  --text-light: #FAFAFA;
+  --text-muted-dark: #A1A1AA;
+  --text-subtle-dark: #71717A;
+  --text-dark: #09090B;
+  --text-muted-light: #52525B;
+  --text-subtle-light: #71717A;
 
-  /* Brand Accent */
+  /* Controlled Accent & Optical Light */
   --accent: #2563EB;
-  --accent-hover: #3B82F6;
-  --accent-deep: #1D4ED8;
-  --accent-soft: rgba(37, 99, 235, 0.14);
-  --accent-glow: rgba(37, 99, 235, 0.32);
+  --accent-hover: #1D4ED8;
+  --accent-ice: #93C5FD;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-subtle: rgba(147, 197, 253, 0.14);
+  --accent-glow: rgba(147, 197, 253, 0.22);
 
-  /* Semantic Signals */
+  /* Semantic Signals (Muted & Refined) */
   --signal-green: #10B981;
-  --signal-amber: #F59E0B;
-  --signal-red: #EF4444;
+  --signal-amber: #D97706;
+  --signal-red: #DC2626;
 
-  /* Hairline Borders */
-  --border-dark: rgba(255, 255, 255, 0.09);
-  --border-dark-strong: rgba(255, 255, 255, 0.18);
-  --border-light: rgba(10, 11, 14, 0.09);
-  --border-light-strong: rgba(10, 11, 14, 0.18);
+  /* Architectural 1px Hairlines */
+  --border-dark: rgba(255, 255, 255, 0.08);
+  --border-dark-strong: rgba(255, 255, 255, 0.16);
+  --border-light: rgba(9, 9, 11, 0.08);
+  --border-light-strong: rgba(9, 9, 11, 0.16);
 
   /* Typography */
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -42,14 +45,25 @@
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Radii & Spacing */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  /* 8pt Modular Spacing Scale */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+  --space-16: 128px;
+
+  /* Disciplined Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
   --radius-pill: 9999px;
 
-  /* Shadows & Motion */
-  --shadow-card-light: 0 12px 36px -12px rgba(10, 11, 14, 0.08);
-  --shadow-card-dark: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+  /* Subtle Elevation & Motion Curves */
+  --shadow-card-light: 0 1px 2px rgba(9, 9, 11, 0.04), 0 12px 32px -16px rgba(9, 9, 11, 0.08);
+  --shadow-card-dark: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 60px -24px rgba(0, 0, 0, 0.72);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 }

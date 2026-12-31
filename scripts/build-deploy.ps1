@@ -22,9 +22,9 @@ if (Test-Path $internalExporter) {
   Remove-Item -Path $internalExporter -Force
 }
 
-# 3. Rewrite relative paths in dist/*.html (top-level pages)
+# 3. Rewrite relative paths in dist/*.html & site.webmanifest (top-level pages)
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-Get-ChildItem -Path $distDir -Filter "*.html" -File | ForEach-Object {
+Get-ChildItem -Path $distDir -File | Where-Object { $_.Extension -in @(".html", ".webmanifest") } | ForEach-Object {
   $text = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8)
   $text = $text.Replace("../assets/", "assets/")
   # Remove internal brand-guidelines link from public production footer

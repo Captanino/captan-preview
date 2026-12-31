@@ -1,975 +1,397 @@
 /* ==========================================================================
-   CAPTAN — Aceternity-Style 20-Component Interactive Showcase Explorer
-   Left Categorized Sidebar + Giant 500px Live Interactive Stage + Live Sliders
-   + Direct "In Website-Baukasten einfügen ->" Integration
+   CAPTAN — Aceternity Animated Tabs · 8 Curated High-Craft Capabilities
+   Restrained Monochrome Showcase · Sliding Indicator · Studio Builder Bridge
    ========================================================================== */
 
 (function () {
-  const COMPONENTS = [
-    // 1. SHADERS & HINTERGRÜNDE (5)
+  const CAPABILITIES = [
     {
-      id: 'vortex',
-      name: 'Vortex Particle Field',
-      group: 'Shaders & Hintergründe',
-      source: 'Aceternity UI · Vortex',
-      badge: '60 FPS · Simplex Noise',
-      builderBlock: 'hero-vortex',
-      hasHue: true,
-      hasSpeed: true,
-      desc: '600 leuchtende Partikel strömen entlang eines organischen 3D-Simplex-Noise-Feldes und reagieren sanft auf den Mauszeiger.',
-      benefit: 'Sofortiger Wow-Effekt im Hero – Besucher erkennen in 0,5 Sekunden, dass hier kein Standard-Baukasten am Werk war.'
-    },
-    {
-      id: 'wavy-ribbons',
-      name: 'Wavy Silk Ribbon Shader',
-      group: 'Shaders & Hintergründe',
-      source: 'Aceternity UI · Wavy Background',
-      badge: 'Canvas Blur · Fluid',
-      builderBlock: 'hero-vortex',
-      hasHue: true,
-      hasSpeed: true,
-      desc: 'Fünf weichgezeichnete, durchscheinende Lichtbänder gleiten wie flüssige Seide hinter Ihrer Typografie.',
-      benefit: 'Ruhige, luxuriöse Atmosphäre für Architektur, Kliniken, Hotels und Premium-Dienstleister.'
-    },
-    {
-      id: 'collision-beams',
-      name: 'Background Beams w/ Collision',
-      group: 'Shaders & Hintergründe',
-      source: 'Aceternity UI · Beams Collision',
-      badge: 'Partikel-Explosion · GPU',
+      id: 'spotlight-beams',
+      label: 'Spotlight & Beams',
+      source: 'Aceternity UI · Spotlight & Background Beams',
+      badge: 'SVG · 0 KB Runtime',
       builderBlock: 'hero-lamp',
-      hasHue: true,
-      hasSpeed: true,
-      desc: 'Leuchtende Lichtstrahlen fallen herab und zerplatzen beim Aufprall auf die Horizontlinie in feine Funken.',
-      benefit: 'Dynamische Energie für Tech-Unternehmen, Elektrotechnik, Photovoltaik und Kfz-Betriebe.'
+      desc: 'Feine architektonische Lichtkegel und animierte Bézier-Strahlen lenken den Blick auf Ihre Kernaussage, ohne Textlesbarkeit oder Ladezeit zu beeinträchtigen.'
     },
     {
-      id: 'lamp-spotlight',
-      name: 'Lamp Conic Hero Spotlight',
-      group: 'Shaders & Hintergründe',
-      source: 'Aceternity UI · Lamp Effect',
-      badge: 'Pure CSS · 0 KB JS',
-      builderBlock: 'hero-lamp',
-      hasHue: true,
-      desc: 'Zwei symmetrische Konus-Lichtkegel tauchen Ihre zentrale Botschaft in dramatisches Bühnenlicht.',
-      benefit: 'Maximale Fokussierung auf ein einziges starkes Angebot oder einen Marken-Slogan.'
-    },
-    {
-      id: 'meteors-starfield',
-      name: 'Meteors & Midnight Card',
-      group: 'Shaders & Hintergründe',
-      source: 'Magic UI · Meteors',
-      badge: 'Pure CSS · Ultralight',
-      builderBlock: 'motion-3d-card',
-      hasHue: false,
-      desc: 'Diagonale Sternschnuppen mit feinem Lichtschweif ziehen über dunkle Obsidian-Feature-Karten.',
-      benefit: 'Verwandelt trockene Produkt- oder Paketkarten in hochwertige visuelle Highlights.'
-    },
-
-    // 2. 3D, GLAS & KARTEN (5)
-    {
-      id: 'comet-3d-foil',
-      name: 'Comet 3D Holographic Foil',
-      group: '3D, Glas & Karten',
-      source: 'Aceternity Comet · SmoothUI Foil',
-      badge: '3D Depth · Iridescent',
-      builderBlock: 'motion-3d-card',
-      hasHue: false,
-      desc: 'Echte Z-Ebenen-Tiefe kombiniert mit einem irisierenden Hologramm-Schimmer, der Ihrem Mauszeiger folgt.',
-      benefit: 'Ideal für Gutscheine, Meisterbriefe, Premium-Pakete und exklusive Referenzkarten.'
-    },
-    {
-      id: 'macbook-3d-scroll',
-      name: '3D Perspective Browser / Lid',
-      group: '3D, Glas & Karten',
-      source: 'Aceternity · Macbook Scroll',
-      badge: '3D Perspective · Scrub',
-      builderBlock: 'hero-showcase',
-      hasHue: false,
-      desc: 'Ein perspektivisch gekipptes Display klappt beim Ziehen/Scrollen butterweich in die volle Frontansicht auf.',
-      benefit: 'Perfekt für Vorher/Nachher-Enthüllungen, Software-Demos und Immobilien-Exposés.'
-    },
-    {
-      id: 'evervault-cipher',
-      name: 'Evervault Cipher Matrix',
-      group: '3D, Glas & Karten',
-      source: 'Aceternity · Evervault Card',
-      badge: 'Cursor Mask · Live Cipher',
-      builderBlock: 'motion-3d-card',
-      hasHue: false,
-      desc: 'Fahren Sie über die Karte: Ein radialer Lichtkreis legt eine dynamische Zeichenmatrix frei.',
-      benefit: 'Kommuniziert Sicherheit, Datenschutz (DSGVO), IT-Kompetenz und technische Präzision.'
-    },
-    {
-      id: 'crystal-loupe',
-      name: 'Crystal Optical Magnifier Loupe',
-      group: '3D, Glas & Karten',
-      source: 'SmoothUI Loupe · Magic UI Lens',
-      badge: '2.2× Zoom · Interactive',
-      builderBlock: 'content-before-after',
-      hasHue: false,
-      desc: 'Eine runde Kristall-Lupe folgt dem Mauszeiger und vergrößert feine Details direkt auf dem Bild oder Layout.',
-      benefit: 'Herausragend für Handwerk, Goldschmiede, Architektur, Zahntechnik und Gastronomie-Fotos.'
-    },
-    {
-      id: 'border-beam-spotlight',
-      name: 'Border-Beam & Magic Spotlight',
-      group: '3D, Glas & Karten',
-      source: 'Magic UI · Border Beam',
-      badge: '60 FPS · Conic Glow',
+      id: 'glowing-bento',
+      label: 'Glowing Border',
+      source: 'Aceternity UI · Glowing Effect',
+      badge: 'Cursor Proximity · 1px Rim',
       builderBlock: 'content-bento',
-      hasHue: true,
-      desc: 'Ein kontinuierlicher Lichtstrahl umkreist den 1px-Rahmen Ihrer wichtigsten Preiskarte mit Cursor-Spotlight.',
-      benefit: 'Steigert nachweislich die Klickrate auf Ihr beliebtestes Paket oder Ihr Hauptformular.'
-    },
-
-    // 3. PHYSIK, GLOBUS & INTERAKTION (5)
-    {
-      id: 'matter-ballpit',
-      name: '2D Matter-Physics Pill Sandbox',
-      group: 'Physik, Globus & Interaktion',
-      source: 'Matter.js · React Bits Ballpit',
-      badge: 'Real 2D Collisions',
-      builderBlock: 'motion-physics',
-      hasHue: true,
-      desc: 'Echte Schwerkraft, Elastizität und Maus-Abstoßung: Klicken Sie in das Feld, um Ihre Leistungs-Tags springen zu lassen.',
-      benefit: 'Macht Ihre Stärken spielerisch erlebbar und erhöht die Verweildauer deutlich.'
+      desc: 'Ein präziser 1px-Lichtsaum reagiert fließend auf die Mausposition über benachbarte Karten hinweg – bekannt aus Linear, Vercel und modernen Premium-Studios.'
     },
     {
-      id: 'dot-globe-3d',
-      name: 'Interactive 3D DACH Dot-Globe',
-      group: 'Physik, Globus & Interaktion',
+      id: 'card-3d',
+      label: '3D Card Effect',
+      source: 'Aceternity UI · 3D Card Effect',
+      badge: 'CSS Perspective · translateZ',
+      builderBlock: 'motion-3d-card',
+      desc: 'Kontrollierte Tiefenwirkung mit schwebenden Z-Ebenen: Typografie, Kennzahlen und CTA heben sich bei Interaktion spürbar von der Oberfläche ab.'
+    },
+    {
+      id: 'vortex-canvas',
+      label: 'Simplex Vortex',
+      source: 'Aceternity UI · Vortex Engine',
+      badge: '60 FPS · Ice-Silver Flow',
+      builderBlock: 'hero-vortex',
+      desc: 'Organischer 3D-Simplex-Noise-Partikelstrom in zurückhaltendem Silber- und Eisblau-Spektrum, der sanft auf den Mauszeiger reagiert.'
+    },
+    {
+      id: 'dach-globe',
+      label: '3D DACH-Globus',
       source: 'Magic UI · Cobe 3D Globe',
-      badge: 'Drag to Rotate · 3D',
+      badge: 'Frei drehbar · Standort-Pins',
       builderBlock: 'contact-map',
-      hasHue: true,
-      hasSpeed: true,
-      desc: 'Frei drehbarer 3D-Punkte-Globus mit leuchtenden Standort-Beacons für Gerlingen, Stuttgart, München und Zürich.',
-      benefit: 'Zeigt regionale Verankerung und überregionale Reichweite auf modernstem Agentur-Niveau.'
+      desc: 'Interaktiver 3D-Punkte-Globus mit Standort-Markierungen für Gerlingen, Stuttgart, München und Zürich – ideal für regionale und überregionale Präsenz.'
     },
     {
-      id: 'macos-dock',
-      name: 'macOS Magnetic Proximity Dock',
-      group: 'Physik, Globus & Interaktion',
-      source: 'Magic UI Dock · Motion.dev',
-      badge: 'Gaussian Spring Curve',
+      id: 'magnetic-dock',
+      label: 'Magnetic Dock',
+      source: 'Apple / Aceternity · Floating Dock',
+      badge: 'Gaussian Proximity',
       builderBlock: 'contact-dock',
-      hasHue: false,
-      desc: 'Eine schwebende Kontakt-Leiste, deren Symbole sich bei Mausnähe geschmeidig vergrößern.',
-      benefit: 'Bündelt Anruf, WhatsApp, Route, Termin und Angebot dauerhaft griffbereit.'
+      desc: 'Kompakte Schnell-Aktionsleiste für Anruf, WhatsApp, Google-Route und Terminbuchung, deren Symbole sich bei Mausnähe geschmeidig vergrößern.'
     },
     {
-      id: 'dynamic-island',
-      name: 'Dynamic Island Status-Capsule',
-      group: 'Physik, Globus & Interaktion',
-      source: 'SmoothUI · Dynamic Island',
-      badge: 'Spring Morphing Pill',
-      builderBlock: 'industry-booking',
-      hasHue: false,
-      desc: 'Eine federnd expandierende Status-Kapsel für Live-Hinweise wie freie Termine, Notdienst oder Bestellbestätigung.',
-      benefit: 'Schafft App-Gefühl und kommuniziert Verfügbarkeit ohne nervige Pop-ups.'
-    },
-    {
-      id: 'stacked-swipe-deck',
-      name: '3D Stacked Swipe Card Deck',
-      group: 'Physik, Globus & Interaktion',
-      source: 'Swiper · Cult UI · SmoothUI',
-      badge: '3D Depth Stack · Touch',
-      builderBlock: 'industry-reviews',
-      hasHue: false,
-      desc: 'Fünf gestapelte 3D-Bewertungs- oder Referenzkarten, die per Klick mit Federphysik rotieren.',
-      benefit: 'Präsentiert 4,9★ Google-Bewertungen platzsparend und spürbar hochwertiger als Standard-Slider.'
-    },
-
-    // 4. TYPOGRAFIE & CONVERSION (5)
-    {
-      id: 'split-flap-board',
-      name: 'Vestaboard Split-Flap & Scramble',
-      group: 'Typografie & Conversion',
-      source: 'Aceternity Flip · React Bits',
-      badge: 'Mechanical Flip · Cipher',
+      id: 'split-flap',
+      label: 'Split-Flap Text',
+      source: 'Aceternity · Flip Words & Board',
+      badge: 'Mechanische Typografie',
       builderBlock: 'hero-split',
-      hasHue: false,
-      desc: 'Mechanische Anzeigetafel wie am Flughafen kombiniert mit blitzschnellem Hyper-Text-Decoding.',
-      benefit: 'Stoppt den Scroll-Reflex sofort und lenkt 100 % Aufmerksamkeit auf Ihre Kernbotschaft.'
+      desc: 'Präzise umklappende Anzeigetafel für prägnante Markenbotschaften, Leistungsversprechen oder Standort-Hinweise.'
     },
     {
-      id: 'multi-node-beam',
-      name: 'Animated Multi-Node Beam Graph',
-      group: 'Typografie & Conversion',
-      source: 'Magic UI · Animated Beam',
-      badge: 'Bidirectional SVG Pulse',
-      builderBlock: 'motion-beam',
-      hasHue: false,
-      desc: 'Leuchtende Datenpulse verbinden Google-Suche, Maps und Instagram mit Ihrer Website und Neukunden-Anfragen.',
-      benefit: 'Erklärt Ihren Kunden in 2 Sekunden, wie aus Sichtbarkeit echte Anfragen entstehen.'
-    },
-    {
-      id: 'tracing-beam',
-      name: 'Sticky Tracing-Beam Timeline',
-      group: 'Typografie & Conversion',
-      source: 'Aceternity · Tracing Beam',
-      badge: 'Progress Glow · Interactive',
-      builderBlock: 'content-process',
-      hasHue: false,
-      desc: 'Ein vertikaler leuchtender Gradienten-Strahl füllt sich beim Durchlaufen Ihrer 4 Projekt-Meilensteine.',
-      benefit: 'Nimmt Interessenten die Unsicherheit und zeigt transparent, wie einfach die Zusammenarbeit läuft.'
-    },
-    {
-      id: 'liquid-glass-tabs',
-      name: 'Liquid Glass & Morphing Tabs',
-      group: 'Typografie & Conversion',
-      source: 'Aceternity Glass · Motion layoutId',
-      badge: 'Refractive Frost · Spring',
-      builderBlock: 'industry-menu',
-      hasHue: false,
-      desc: 'Refraktive Glas-Oberfläche mit chromatischem Rand und gleitender Feder-Auswahl für Kategorien oder Tarife.',
-      benefit: 'Gliedert Speisekarten, Preislisten oder Leistungen elegant ohne Seiten-Neuladen.'
-    },
-    {
-      id: 'live-audit-terminal',
-      name: 'Live Lighthouse & DSGVO Terminal',
-      group: 'Typografie & Conversion',
-      source: 'AffectUI · Origin UI Trace',
-      badge: 'Staggered Diagnostic',
+      id: 'live-audit',
+      label: 'Live-Audit Trace',
+      source: 'Editorial Diagnostic Trace',
+      badge: 'Lighthouse · SSL · DSGVO',
       builderBlock: 'content-stats',
-      hasHue: false,
-      desc: 'Simulierter Echtzeit-Check für Ladezeit, SSL, Schema.org und DSGVO mit laufenden Kennzahlen.',
-      benefit: 'Beweist technische Überlegenheit schwarz auf weiß statt leerer Werbeversprechen.'
+      desc: 'Klare technische Echtzeit-Ausgabe für Ladezeit, HTTPS-Sicherheit, Schema.org und Barrierefreiheit – Substanz statt leerer Werbeversprechen.'
     }
   ];
 
   function escapeHtml(str) {
-    return String(str)
+    return String(str || '')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
 
-  function initMotionAtelier() {
-    const sidebar = document.getElementById('explorerSidebar');
-    const stage = document.getElementById('explorerStage');
-    const titleEl = document.getElementById('expTitle');
-    const sourceEl = document.getElementById('expSource');
-    const badgeEl = document.getElementById('expBadge');
-    const descEl = document.getElementById('expDesc');
-    const benefitEl = document.getElementById('expBenefit');
-    const addBuilderBtn = document.getElementById('expAddToBuilder');
-    const hueWrap = document.getElementById('expHueWrap');
-    const hueRange = document.getElementById('expHueRange');
-    const speedWrap = document.getElementById('expSpeedWrap');
-    const speedRange = document.getElementById('expSpeedRange');
-    const searchInput = document.getElementById('explorerSearch');
-    const counterEl = document.getElementById('motionCounter');
-    const viewStageBtn = document.getElementById('expViewStageBtn');
-    const viewGridBtn = document.getElementById('expViewGridBtn');
-    const splitWrap = document.getElementById('aceternityExplorer');
-    const gridWrap = document.getElementById('explorerOverviewGrid');
+  function initCapabilityTabs() {
+    const tabBar = document.getElementById('capabilityTabs');
+    const indicator = document.getElementById('capabilityIndicator');
+    const stage = document.getElementById('capabilityStage');
+    const sourceEl = document.getElementById('capSource');
+    const titleEl = document.getElementById('capTitle');
+    const badgeEl = document.getElementById('capBadge');
+    const descEl = document.getElementById('capDesc');
+    const addBtn = document.getElementById('capAddToBuilder');
 
-    if (!sidebar || !stage) return;
+    if (!tabBar || !stage) return;
 
-    let activeId = 'vortex';
-    let currentCleanup = null;
-    let currentController = null;
-    let filterQuery = '';
+    let activeId = CAPABILITIES[0].id;
+    let cleanup = null;
 
-    const destroyCurrent = () => {
-      if (currentCleanup) {
-        try { currentCleanup(); } catch (_) {}
-        currentCleanup = null;
-      }
-      currentController = null;
-    };
+    // Render tab buttons keeping indicator as first child
+    CAPABILITIES.forEach((cap, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `atab-btn${idx === 0 ? ' active' : ''}`;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(idx === 0));
+      btn.dataset.capId = cap.id;
+      btn.textContent = cap.label;
+      btn.addEventListener('click', () => selectCapability(cap.id));
+      tabBar.appendChild(btn);
+    });
 
-    function renderSidebar() {
-      const q = filterQuery.trim().toLowerCase();
-      const filtered = COMPONENTS.filter(
-        (c) =>
-          !q ||
-          c.name.toLowerCase().includes(q) ||
-          c.group.toLowerCase().includes(q) ||
-          c.source.toLowerCase().includes(q) ||
-          c.desc.toLowerCase().includes(q)
-      );
-
-      if (counterEl) {
-        counterEl.textContent = `${filtered.length} von ${COMPONENTS.length} Live-Komponenten`;
-      }
-
-      const groups = [...new Set(filtered.map((c) => c.group))];
-      sidebar.innerHTML = groups
-        .map((g) => {
-          const items = filtered.filter((c) => c.group === g);
-          return `
-          <div class="exp-group">
-            <div class="exp-group-label">${escapeHtml(g)}</div>
-            ${items
-              .map(
-                (item) => `
-              <button type="button" class="exp-nav-btn ${item.id === activeId ? 'active' : ''}" data-exp-id="${item.id}">
-                <span>${escapeHtml(item.name)}</span>
-                <small>${escapeHtml(item.source.split('·')[0].trim())}</small>
-              </button>`
-              )
-              .join('')}
-          </div>`;
-        })
-        .join('');
-
-      sidebar.querySelectorAll('[data-exp-id]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          selectComponent(btn.dataset.expId);
-        });
-      });
+    function moveIndicator(btn) {
+      if (!indicator || !btn) return;
+      indicator.style.width = `${btn.offsetWidth}px`;
+      indicator.style.transform = `translateX(${btn.offsetLeft - 5}px)`;
     }
 
-    function renderOverviewGrid() {
-      if (!gridWrap) return;
-      gridWrap.innerHTML = COMPONENTS.map(
-        (c, i) => `
-        <article class="exp-ov-card" data-ov-id="${c.id}">
-          <div class="exp-ov-top">
-            <span class="exp-ov-num">${String(i + 1).padStart(2, '0')}</span>
-            <span class="exp-ov-badge">${escapeHtml(c.badge)}</span>
-          </div>
-          <h4>${escapeHtml(c.name)}</h4>
-          <p>${escapeHtml(c.desc)}</p>
-          <div class="exp-ov-foot">
-            <span>${escapeHtml(c.source)}</span>
-            <button type="button" class="exp-ov-open" data-ov-open="${c.id}">Live auf Bühne →</button>
-          </div>
-        </article>`
-      ).join('');
-
-      gridWrap.querySelectorAll('[data-ov-open]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          selectComponent(btn.dataset.ovOpen);
-          if (viewStageBtn) viewStageBtn.click();
-          splitWrap?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-      });
+    function destroyStage() {
+      if (cleanup) {
+        try {
+          cleanup();
+        } catch (_) {}
+        cleanup = null;
+      }
     }
 
-    function selectComponent(id) {
-      const comp = COMPONENTS.find((c) => c.id === id) || COMPONENTS[0];
-      activeId = comp.id;
-      destroyCurrent();
+    function selectCapability(id) {
+      const cap = CAPABILITIES.find((c) => c.id === id) || CAPABILITIES[0];
+      activeId = cap.id;
+      destroyStage();
 
-      sidebar.querySelectorAll('[data-exp-id]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.expId === activeId);
+      let activeBtn = null;
+      tabBar.querySelectorAll('.atab-btn').forEach((b) => {
+        const match = b.dataset.capId === cap.id;
+        b.classList.toggle('active', match);
+        b.setAttribute('aria-selected', String(match));
+        if (match) activeBtn = b;
       });
+      moveIndicator(activeBtn);
 
-      if (titleEl) titleEl.textContent = comp.name;
-      if (sourceEl) sourceEl.textContent = comp.source;
-      if (badgeEl) badgeEl.textContent = comp.badge;
-      if (descEl) descEl.textContent = comp.desc;
-      if (benefitEl) benefitEl.textContent = comp.benefit;
-
-      if (hueWrap) hueWrap.style.display = comp.hasHue ? 'flex' : 'none';
-      if (speedWrap) speedWrap.style.display = comp.hasSpeed ? 'flex' : 'none';
-      if (hueRange) hueRange.value = '218';
-      if (speedRange) speedRange.value = '55';
-
-      if (addBuilderBtn) {
-        addBuilderBtn.dataset.block = comp.builderBlock;
-        addBuilderBtn.dataset.compName = comp.name;
+      if (sourceEl) sourceEl.textContent = cap.source;
+      if (titleEl) titleEl.textContent = cap.label;
+      if (badgeEl) badgeEl.textContent = cap.badge;
+      if (descEl) descEl.textContent = cap.desc;
+      if (addBtn) {
+        addBtn.dataset.block = cap.builderBlock;
+        addBtn.dataset.compName = cap.label;
       }
 
-      mountStageFor(comp);
+      mountCapability(cap);
     }
 
-    function mountStageFor(comp) {
+    function mountCapability(cap) {
       const Shaders = window.CaptanShaders;
 
-      if (comp.id === 'vortex') {
+      if (cap.id === 'spotlight-beams') {
         stage.innerHTML = `
-          <canvas class="exp-full-canvas" id="expVortexCanvas"></canvas>
-          <div class="exp-overlay-copy">
-            <span class="exp-pill-glow">● ACETERNITY VORTEX ENGINE · LIVE</span>
-            <h3>Bewegung, die im Kopf bleibt.</h3>
-            <p>Fahren Sie mit der Maus durch den Partikelstrom oder ändern Sie oben Farbton &amp; Geschwindigkeit in Echtzeit.</p>
-            <div class="exp-overlay-btns">
-              <button type="button" class="btn btn-primary btn-sm" id="expVortexPulse">Farb-Impuls wechseln</button>
+          <svg viewBox="0 0 960 400" fill="none" class="cap-full-canvas" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="capSpotGrad" cx="35%" cy="18%" r="65%">
+                <stop offset="0%" stop-color="#FAFAFA" stop-opacity="0.16" />
+                <stop offset="45%" stop-color="#93C5FD" stop-opacity="0.06" />
+                <stop offset="100%" stop-color="#08080A" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="capBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#93C5FD" stop-opacity="0" />
+                <stop offset="50%" stop-color="#FAFAFA" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <rect width="960" height="400" fill="url(#capSpotGrad)" />
+            <path d="M-40 110 C 220 40, 520 260, 1000 130" class="beam-base" />
+            <path d="M-40 220 C 280 140, 600 330, 1000 220" class="beam-base" />
+            <path d="M-40 310 C 310 240, 660 370, 1000 300" class="beam-base" />
+            <path d="M-40 110 C 220 40, 520 260, 1000 130" class="beam-anim b1" stroke="url(#capBeamGrad)" />
+            <path d="M-40 220 C 280 140, 600 330, 1000 220" class="beam-anim b2" stroke="url(#capBeamGrad)" />
+          </svg>
+          <div class="cap-overlay">
+            <h4>Architektonisches Licht.</h4>
+            <p>Volumetrisches SVG-Spotlight kombiniert mit subtilen Hintergrund-Strahlen – null Ablenkung von Ihrer Kernbotschaft.</p>
+          </div>`;
+        return;
+      }
+
+      if (cap.id === 'glowing-bento') {
+        stage.innerHTML = `
+          <div class="cap-glow-pair" data-glow-group>
+            <div class="cap-glow-box" data-glow-card>
+              <span>01 / PROXIMITY LIGHT</span>
+              <strong>Präziser 1px-Lichtsaum</strong>
+              <p>Bewegen Sie den Mauszeiger über beide Karten – der Rahmen leuchtet exakt entlang Ihrer Cursor-Position.</p>
+            </div>
+            <div class="cap-glow-box" data-glow-card>
+              <span>02 / HAIRLINE DEPTH</span>
+              <strong>Kein Neon-Overkill</strong>
+              <p>Kontrollierter Weiß-Eisblau-Kontrast auf Obsidian-Oberflächen, inspiriert von Linear &amp; Aceternity UI.</p>
             </div>
           </div>`;
-        const cvs = document.getElementById('expVortexCanvas');
-        const ctrl = Shaders?.mountVortex(cvs, { particleCount: 560, baseHue: 218, rangeY: 145 });
-        currentController = ctrl;
-        currentCleanup = () => ctrl && ctrl.destroy();
-        const pulseBtn = document.getElementById('expVortexPulse');
-        if (pulseBtn) {
-          let h = 218;
-          pulseBtn.addEventListener('click', () => {
-            h = (h + 52) % 360;
-            if (hueRange) hueRange.value = String(h);
-            ctrl?.update({ baseHue: h });
-          });
+        if (typeof window.bindGlowGroups === 'function') {
+          window.bindGlowGroups(stage);
         }
         return;
       }
 
-      if (comp.id === 'wavy-ribbons') {
+      if (cap.id === 'card-3d') {
         stage.innerHTML = `
-          <canvas class="exp-full-canvas" id="expWavyCanvas"></canvas>
-          <div class="exp-overlay-copy">
-            <span class="exp-pill-glow">● WAVY SIMPLEX SHADER</span>
-            <h3>Flüssige Eleganz im Hintergrund.</h3>
-            <p>Fünf organische Lichtbänder verleihen ruhigen Premium-Marken spürbare Tiefe ohne Unruhe.</p>
-          </div>`;
-        const ctrl = Shaders?.mountWavy(document.getElementById('expWavyCanvas'), { baseHue: 218 });
-        currentController = ctrl;
-        currentCleanup = () => ctrl && ctrl.destroy();
-        return;
-      }
-
-      if (comp.id === 'collision-beams') {
-        stage.innerHTML = `
-          <canvas class="exp-full-canvas" id="expBeamsCanvas"></canvas>
-          <div class="exp-overlay-copy">
-            <span class="exp-pill-glow">● COLLISION BEAMS</span>
-            <h3>Energie trifft Präzision.</h3>
-            <p>Lichtstrahlen kollidieren physikalisch mit der Bodenlinie und lösen feine Funken-Explosionen aus.</p>
-          </div>`;
-        const ctrl = Shaders?.mountCollisionBeams(document.getElementById('expBeamsCanvas'), { baseHue: 218 });
-        currentController = ctrl;
-        currentCleanup = () => ctrl && ctrl.destroy();
-        return;
-      }
-
-      if (comp.id === 'lamp-spotlight') {
-        stage.innerHTML = `
-          <div class="exp-lamp-scene" id="expLampScene" style="--lamp-hue: 218;">
-            <div class="exp-lamp-cone exp-lamp-left"></div>
-            <div class="exp-lamp-cone exp-lamp-right"></div>
-            <div class="exp-lamp-bar"></div>
-            <div class="exp-lamp-content">
-              <span class="exp-pill-glow">● CONIC STAGE SPOTLIGHT</span>
-              <h3>Ihr Angebot im Rampenlicht.</h3>
-              <p>Reines GPU-CSS ohne JavaScript-Last – maximale Kontrastwirkung für Hero-Sektionen.</p>
-            </div>
-          </div>`;
-        const lamp = document.getElementById('expLampScene');
-        currentController = {
-          update(next) {
-            if (next.baseHue !== undefined && lamp) lamp.style.setProperty('--lamp-hue', String(next.baseHue));
-          }
-        };
-        return;
-      }
-
-      if (comp.id === 'meteors-starfield') {
-        const meteors = Array.from({ length: 18 }, (_, i) => {
-          const left = (i * 19) % 100;
-          const delay = ((i * 0.43) % 4).toFixed(2);
-          const dur = (2.2 + (i % 4) * 0.7).toFixed(2);
-          return `<span class="exp-meteor" style="left:${left}%; animation-delay:${delay}s; animation-duration:${dur}s;"></span>`;
-        }).join('');
-        stage.innerHTML = `
-          <div class="exp-meteor-box">
-            ${meteors}
-            <div class="exp-meteor-card">
-              <span class="exp-pill-glow">● MAGIC UI METEORS</span>
-              <h3>Midnight Launch Card</h3>
-              <p>Subtile Sternschnuppen erzeugen Premium-Atmosphäre auf dunklen Paket- oder Feature-Karten.</p>
-              <span class="btn btn-primary btn-sm">Paket ansehen →</span>
-            </div>
-          </div>`;
-        return;
-      }
-
-      if (comp.id === 'comet-3d-foil') {
-        stage.innerHTML = `
-          <div class="exp-3d-arena">
-            <div class="exp-comet-card" id="expCometCard">
-              <div class="exp-comet-foil"></div>
-              <div class="exp-comet-top"><span>CAPTAN SIGNATURE</span><span>★ 4,9 GOOGLE</span></div>
-              <div class="exp-comet-mid">
-                <strong>Meisterbetrieb Flagship</strong>
-                <p>Bewegen Sie die Maus über die Karte – 3D-Neigung, schwebende Z-Ebenen &amp; Hologramm-Reflex.</p>
+          <div class="cap-3d-wrap">
+            <div class="cap-3d-card" id="cap3dCard">
+              <span class="cap-source" data-3d-lift="16">CAPTAN · 3D PERSPECTIVE</span>
+              <strong data-3d-lift="28">Räumliche Tiefe per Mausbewegung</strong>
+              <p data-3d-lift="18">Überschrift, Kennzahlen und Aktion heben sich auf eigenen Z-Ebenen ab – butterweich ohne WebGL-Last.</p>
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.76rem; color:#A1A1AA; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1);" data-3d-lift="22">
+                <span>0,58 s LCP</span>
+                <span style="color:#FAFAFA;">99 / 100 SEO</span>
               </div>
-              <div class="exp-comet-foot"><span>Ladezeit 0,58 s</span><span>DSGVO-konform</span></div>
             </div>
           </div>`;
-        const card = document.getElementById('expCometCard');
+        const card = document.getElementById('cap3dCard');
+        const lifts = card.querySelectorAll('[data-3d-lift]');
         const onMove = (e) => {
           const r = card.getBoundingClientRect();
           const px = (e.clientX - r.left) / r.width;
           const py = (e.clientY - r.top) / r.height;
-          card.style.setProperty('--rx', `${((0.5 - py) * 22).toFixed(1)}deg`);
-          card.style.setProperty('--ry', `${((px - 0.5) * 22).toFixed(1)}deg`);
-          card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
-          card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+          card.style.setProperty('--rx', `${((0.5 - py) * 16).toFixed(1)}deg`);
+          card.style.setProperty('--ry', `${((px - 0.5) * 16).toFixed(1)}deg`);
+          lifts.forEach((el) => {
+            el.style.transform = `translateZ(${el.getAttribute('data-3d-lift') || 18}px)`;
+          });
         };
         const onLeave = () => {
           card.style.setProperty('--rx', '0deg');
           card.style.setProperty('--ry', '0deg');
+          lifts.forEach((el) => {
+            el.style.transform = 'translateZ(0px)';
+          });
         };
         card.addEventListener('pointermove', onMove);
         card.addEventListener('pointerleave', onLeave);
-        return;
-      }
-
-      if (comp.id === 'macbook-3d-scroll') {
-        stage.innerHTML = `
-          <div class="exp-mac-scene">
-            <div class="exp-mac-stage">
-              <div class="exp-mac-lid" id="expMacLid">
-                <div class="exp-mac-chrome"><span></span><span></span><span></span><em>bycaptan.de</em></div>
-                <div class="exp-mac-screen">
-                  <span class="exp-pill-glow">LIVE RELAUNCH</span>
-                  <h4>Ihr moderner Webauftritt</h4>
-                  <div class="exp-mac-grid"><div><strong>0,6 s</strong><small>Speed</small></div><div><strong>99/100</strong><small>SEO</small></div><div><strong>+164 %</strong><small>Anfragen</small></div></div>
-                </div>
-              </div>
-              <div class="exp-mac-base"></div>
-            </div>
-            <label class="exp-mac-slider">
-              <span>Scroll-Fortschritt simulieren: <strong id="expMacPct">68 %</strong></span>
-              <input type="range" id="expMacRange" min="0" max="100" value="68" />
-            </label>
-          </div>`;
-        const lid = document.getElementById('expMacLid');
-        const rng = document.getElementById('expMacRange');
-        const pct = document.getElementById('expMacPct');
-        const applyTilt = (v) => {
-          const p = Number(v) / 100;
-          const rot = 62 * (1 - p);
-          const sc = 0.82 + p * 0.18;
-          lid.style.transform = `rotateX(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
-          pct.textContent = `${v} %`;
+        cleanup = () => {
+          card.removeEventListener('pointermove', onMove);
+          card.removeEventListener('pointerleave', onLeave);
         };
-        applyTilt(68);
-        rng.addEventListener('input', (e) => applyTilt(e.target.value));
         return;
       }
 
-      if (comp.id === 'evervault-cipher') {
-        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/+#*=<>:';
-        const makeText = () =>
-          Array.from({ length: 1100 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+      if (cap.id === 'vortex-canvas') {
         stage.innerHTML = `
-          <div class="exp-ever-card" id="expEverCard">
-            <div class="exp-ever-matrix" id="expEverMatrix">${makeText()}</div>
-            <div class="exp-ever-center">
-              <span class="exp-ever-orb">DSGVO<br />&amp; SSL</span>
-              <small>Maus über das Feld bewegen</small>
-            </div>
+          <canvas class="cap-full-canvas" id="capVortexCvs"></canvas>
+          <div class="cap-overlay">
+            <h4>Simplex-Noise Vortex.</h4>
+            <p>Bewegen Sie den Cursor durch das Partikelfeld – zurückhaltende Eisblau- und Silberströme bei konstanten 60 FPS.</p>
           </div>`;
-        const card = document.getElementById('expEverCard');
-        const mat = document.getElementById('expEverMatrix');
-        card.addEventListener('pointermove', (e) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-          card.style.setProperty('--my', `${e.clientY - r.top}px`);
-          mat.textContent = makeText();
+        const ctrl = Shaders?.mountVortex(document.getElementById('capVortexCvs'), {
+          particleCount: 400,
+          baseHue: 214,
+          hueRange: 24,
+          rangeY: 115
         });
+        cleanup = () => ctrl && ctrl.destroy();
         return;
       }
 
-      if (comp.id === 'crystal-loupe') {
+      if (cap.id === 'dach-globe') {
         stage.innerHTML = `
-          <div class="exp-loupe-scene" id="expLoupeScene">
-            <div class="exp-loupe-artwork">
-              <div class="exp-loupe-hdr"><span>ATELIER KRAFT · STUTTGART</span><span>48°46'N · 09°10'E</span></div>
-              <h4>Architektur-Präzision bis ins kleinste Pixel.</h4>
-              <div class="exp-loupe-cols">
-                <div><strong>01 / Entwurf</strong><p>Klare Raster, feine Haarlinien und harmonische Typografie-Kontraste.</p></div>
-                <div><strong>02 / Materialität</strong><p>Bewegen Sie die Maus hierüber – die optische Lupe zoomt 2,2-fach hinein.</p></div>
-              </div>
-            </div>
-            <div class="exp-loupe-lens" id="expLoupeLens" aria-hidden="true">
-              <div class="exp-loupe-zoom" id="expLoupeZoom"></div>
-            </div>
+          <canvas class="cap-full-canvas" id="capGlobeCvs" style="cursor:grab;"></canvas>
+          <div style="position:absolute; bottom:16px; left:20px; z-index:2; font-family:var(--font-mono); font-size:0.74rem; color:#A1A1AA; pointer-events:none;">
+            Ziehen zum Drehen · Gerlingen · Stuttgart · München · Zürich
           </div>`;
-        const scene = document.getElementById('expLoupeScene');
-        const lens = document.getElementById('expLoupeLens');
-        const zoom = document.getElementById('expLoupeZoom');
-        const art = scene.querySelector('.exp-loupe-artwork');
-        zoom.innerHTML = art.innerHTML;
-        scene.addEventListener('pointermove', (e) => {
-          const r = scene.getBoundingClientRect();
-          const x = e.clientX - r.left;
-          const y = e.clientY - r.top;
-          lens.style.opacity = '1';
-          lens.style.left = `${x - 75}px`;
-          lens.style.top = `${y - 75}px`;
-          zoom.style.width = `${r.width}px`;
-          zoom.style.height = `${r.height}px`;
-          zoom.style.transform = `translate(${75 - x * 2}px, ${75 - y * 2}px) scale(2)`;
-        });
-        scene.addEventListener('pointerleave', () => {
-          lens.style.opacity = '0';
-        });
+        const ctrl = Shaders?.mountGlobe(document.getElementById('capGlobeCvs'), { baseHue: 214 });
+        cleanup = () => ctrl && ctrl.destroy();
         return;
       }
 
-      if (comp.id === 'border-beam-spotlight') {
+      if (cap.id === 'magnetic-dock') {
         stage.innerHTML = `
-          <div class="exp-beam-grid">
-            <div class="ml-beam-card exp-beam-lg" data-exp-spot>
-              <div class="ml-beam-ring"></div>
-              <div class="ml-beam-inner">
-                <span class="ml-chip-emerald">● BELIEBT · BUSINESS</span>
-                <strong style="font-size:1.35rem;">ab 1.290 €</strong>
-                <small>Kontinuierlicher Border-Beam + Cursor-Spotlight</small>
-              </div>
-            </div>
-            <div class="ml-beam-card exp-beam-lg" data-exp-spot>
-              <div class="ml-beam-ring" style="animation-delay:-2s;"></div>
-              <div class="ml-beam-inner">
-                <span class="ml-chip-emerald">● FLAGSHIP · SIGNATURE</span>
-                <strong style="font-size:1.35rem;">ab 1.890 €</strong>
-                <small>Inkl. Vortex-Shader, 3D-Showcase &amp; Local SEO Pro</small>
-              </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:24px;">
+            <span id="capDockLabel" style="font-family:var(--font-mono); font-size:0.78rem; color:#A1A1AA;">
+              Maus über das Dock bewegen oder Aktion anklicken
+            </span>
+            <div class="cap-dock" id="capDock">
+              <button type="button" class="cap-dock-btn" data-info="Direkt anrufen · 07156 / 000 000">☎<span>Anruf</span></button>
+              <button type="button" class="cap-dock-btn" data-info="WhatsApp Direkt-Anfrage starten">💬<span>Chat</span></button>
+              <button type="button" class="cap-dock-btn" data-info="Google Maps Route nach Gerlingen">📍<span>Route</span></button>
+              <button type="button" class="cap-dock-btn" data-info="Online-Termin in 30 Sekunden">📅<span>Termin</span></button>
+              <button type="button" class="cap-dock-btn" data-info="Transparente Leistungsübersicht">📋<span>Preise</span></button>
+              <button type="button" class="cap-dock-btn" data-info="4,9★ Google-Bewertungen ansehen">★<span>Trust</span></button>
             </div>
           </div>`;
-        stage.querySelectorAll('[data-exp-spot]').forEach((el) => {
-          el.addEventListener('pointermove', (e) => {
-            const r = el.getBoundingClientRect();
-            el.style.setProperty('--sx', `${((e.clientX - r.left) / r.width) * 100}%`);
-            el.style.setProperty('--sy', `${((e.clientY - r.top) / r.height) * 100}%`);
-          });
-        });
-        return;
-      }
-
-      if (comp.id === 'matter-ballpit') {
-        stage.innerHTML = `
-          <canvas class="exp-full-canvas" id="expBallpitCanvas"></canvas>
-          <div class="exp-canvas-hud">
-            <span>Klicken = Impuls · Maus bewegen = Abstoßung</span>
-            <button type="button" class="ml-stage-btn" id="expDropBtn">↻ Alle neu fallen lassen</button>
-          </div>`;
-        const ctrl = Shaders?.mountBallpit(document.getElementById('expBallpitCanvas'), { baseHue: 218 });
-        currentController = ctrl;
-        currentCleanup = () => ctrl && ctrl.destroy();
-        document.getElementById('expDropBtn')?.addEventListener('click', () => ctrl?.drop());
-        return;
-      }
-
-      if (comp.id === 'dot-globe-3d') {
-        stage.innerHTML = `
-          <canvas class="exp-full-canvas" id="expGlobeCanvas" style="cursor:grab;"></canvas>
-          <div class="exp-canvas-hud">
-            <span>● Ziehen zum Drehen · DACH &amp; Region Stuttgart</span>
-          </div>`;
-        const ctrl = Shaders?.mountGlobe(document.getElementById('expGlobeCanvas'), { baseHue: 218 });
-        currentController = ctrl;
-        currentCleanup = () => ctrl && ctrl.destroy();
-        return;
-      }
-
-      if (comp.id === 'macos-dock') {
-        stage.innerHTML = `
-          <div class="exp-center-demo">
-            <span class="exp-pill-glow" id="expDockStatus">Maus über die Schnell-Aktionen bewegen</span>
-            <div class="ml-dock exp-dock-lg" id="expDock">
-              <button type="button" class="ml-dock-item" data-l="Direkt anrufen (07156...)">☎<span>Anruf</span></button>
-              <button type="button" class="ml-dock-item" data-l="WhatsApp Direkt-Chat">💬<span>Chat</span></button>
-              <button type="button" class="ml-dock-item" data-l="Google Maps Route">📍<span>Route</span></button>
-              <button type="button" class="ml-dock-item" data-l="Online Termin buchen">📅<span>Termin</span></button>
-              <button type="button" class="ml-dock-item" data-l="Digitale Preisliste">📋<span>Preise</span></button>
-              <button type="button" class="ml-dock-item" data-l="4,9★ Google Bewertungen">★<span>Reviews</span></button>
-              <button type="button" class="ml-dock-item" data-l="Kostenloser Website-Check">⚡<span>Check</span></button>
-            </div>
-          </div>`;
-        const dock = document.getElementById('expDock');
-        const status = document.getElementById('expDockStatus');
-        const items = Array.from(dock.querySelectorAll('.ml-dock-item'));
-        dock.addEventListener('pointermove', (e) => {
-          items.forEach((b) => {
+        const dock = document.getElementById('capDock');
+        const lbl = document.getElementById('capDockLabel');
+        const btns = Array.from(dock.querySelectorAll('.cap-dock-btn'));
+        const onMove = (e) => {
+          btns.forEach((b) => {
             const r = b.getBoundingClientRect();
-            const d = Math.abs(e.clientX - (r.left + r.width / 2));
-            const sc = 1 + Math.max(0, 1 - d / 120) * 0.5;
-            const ly = Math.max(0, 1 - d / 120) * -14;
-            b.style.transform = `translateY(${ly.toFixed(1)}px) scale(${sc.toFixed(2)})`;
+            const dist = Math.abs(e.clientX - (r.left + r.width / 2));
+            const scale = 1 + Math.max(0, 1 - dist / 120) * 0.44;
+            const lift = Math.max(0, 1 - dist / 120) * -12;
+            b.style.transform = `translateY(${lift.toFixed(1)}px) scale(${scale.toFixed(2)})`;
           });
-        });
-        dock.addEventListener('pointerleave', () => {
-          items.forEach((b) => (b.style.transform = 'translateY(0) scale(1)'));
-        });
-        items.forEach((b) => b.addEventListener('click', () => (status.textContent = `✓ Ausgewählt: ${b.dataset.l}`)));
-        return;
-      }
-
-      if (comp.id === 'dynamic-island') {
-        stage.innerHTML = `
-          <div class="exp-center-demo">
-            <div class="exp-island" id="expIsland" data-state="compact">
-              <div class="exp-island-head">
-                <span class="pulse-dot"></span>
-                <strong id="expIslandTitle">CAPTAN · Online in Gerlingen</strong>
-                <span class="exp-island-tag" id="expIslandTag">0,6 s</span>
-              </div>
-              <div class="exp-island-extra" id="expIslandExtra"></div>
-            </div>
-            <div class="exp-state-btns">
-              <button type="button" class="ml-stage-btn" data-isl="compact">Kompakt</button>
-              <button type="button" class="ml-stage-btn" data-isl="booking">Neuer Termin</button>
-              <button type="button" class="ml-stage-btn" data-isl="call">24h Notdienst</button>
-              <button type="button" class="ml-stage-btn" data-isl="seo">Google SEO 99/100</button>
-            </div>
-          </div>`;
-        const isl = document.getElementById('expIsland');
-        const it = document.getElementById('expIslandTitle');
-        const tg = document.getElementById('expIslandTag');
-        const ex = document.getElementById('expIslandExtra');
-        const states = {
-          compact: { t: 'CAPTAN · Online in Gerlingen', tag: '0,6 s', html: '' },
-          booking: {
-            t: 'Termin bestätigt · Morgen 10:30',
-            tag: 'KALENDER',
-            html: '<p>Automatische Bestätigung per E-Mail &amp; WhatsApp direkt an Ihren Kunden.</p>'
-          },
-          call: {
-            t: '24/7 Notdienst erreichbar',
-            tag: 'SOFORT',
-            html: '<p>Ein Fingertipp auf dem Smartphone wählt direkt Ihre Notdienst-Nummer.</p>'
-          },
-          seo: {
-            t: 'Local SEO · Platz 1–3 Potenzial',
-            tag: '99/100',
-            html: '<p>Saubere Schema.org-Struktur für Gerlingen, Stuttgart, Leonberg &amp; Ditzingen.</p>'
-          }
         };
-        stage.querySelectorAll('[data-isl]').forEach((b) => {
+        const onLeave = () => {
+          btns.forEach((b) => {
+            b.style.transform = 'translateY(0) scale(1)';
+          });
+        };
+        dock.addEventListener('pointermove', onMove);
+        dock.addEventListener('pointerleave', onLeave);
+        btns.forEach((b) => {
           b.addEventListener('click', () => {
-            const s = states[b.dataset.isl];
-            isl.dataset.state = b.dataset.isl;
-            it.textContent = s.t;
-            tg.textContent = s.tag;
-            ex.innerHTML = s.html;
+            if (lbl) lbl.textContent = `Ausgewählt: ${b.dataset.info}`;
           });
         });
-        return;
-      }
-
-      if (comp.id === 'stacked-swipe-deck') {
-        const reviews = [
-          { tag: 'HANDWERK · GERLINGEN', quote: '„Seit dem Relaunch erhalten wir doppelt so viele direkte Bad-Anfragen.“', who: 'Weber Sanitär & Heizung' },
-          { tag: 'GASTRONOMIE · STUTTGART', quote: '„Endlich eine mobile Speisekarte ohne PDF-Zoom – Gäste reservieren direkt.“', who: 'Osteria Vela' },
-          { tag: 'PRAXIS · LEONBERG', quote: '„Ruhiges, seriöses Design. Neue Patienten buchen ihren Termin in 30 Sekunden.“', who: 'Zahnarztpraxis Dr. Keller' },
-          { tag: 'KFZ · LEONBERG', quote: '„Der Service-Preisrechner spart uns täglich 15 Rückfragen am Telefon.“', who: 'Brenner Kfz-Technik' }
-        ];
-        stage.innerHTML = `
-          <div class="exp-center-demo">
-            <div class="exp-deck" id="expDeck">
-              ${reviews
-                .map(
-                  (r, i) => `
-                <div class="exp-deck-card" data-dpos="${i}">
-                  <span class="ml-chip-emerald">★★★★★ · ${r.tag}</span>
-                  <h4>${r.quote}</h4>
-                  <small>${r.who}</small>
-                </div>`
-                )
-                .join('')}
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" id="expDeckNext">Nächste Karte blättern →</button>
-          </div>`;
-        const cards = Array.from(stage.querySelectorAll('.exp-deck-card'));
-        let off = 0;
-        const cycle = () => {
-          off = (off + 1) % cards.length;
-          cards.forEach((c, i) => (c.dataset.dpos = String((i + off) % cards.length)));
+        cleanup = () => {
+          dock.removeEventListener('pointermove', onMove);
+          dock.removeEventListener('pointerleave', onLeave);
         };
-        document.getElementById('expDeckNext')?.addEventListener('click', cycle);
-        cards.forEach((c) => c.addEventListener('click', cycle));
         return;
       }
 
-      if (comp.id === 'split-flap-board') {
-        const lines = ['WEBSITES MIT CHARAKTER', 'GERLINGEN & STUTTGART ', 'UNTER 0,8 SEKUNDEN    ', 'MEHR KUNDEN VOR ORT   '];
+      if (cap.id === 'split-flap') {
+        const phrases = ['WEBSITES MIT CHARAKTER', 'GERLINGEN & STUTTGART ', 'LADEZEIT UNTER 0,8 S  ', 'DSGVO & LOCAL SEO PRO '];
         let idx = 0;
         stage.innerHTML = `
-          <div class="exp-center-demo">
-            <div class="exp-flap-board" id="expFlapBoard"></div>
-            <button type="button" class="btn btn-primary btn-sm" id="expFlapBtn">⚡ Anzeigetafel umklappen</button>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:24px;">
+            <div class="cap-flap-board" id="capFlapBoard"></div>
+            <button type="button" class="btn btn-hairline-dark btn-sm" id="capFlapNext">Nächste Botschaft umklappen ↻</button>
           </div>`;
-        const board = document.getElementById('expFlapBoard');
-        const renderBoard = (str) => {
-          board.innerHTML = str
+        const board = document.getElementById('capFlapBoard');
+        const renderFlap = (text) => {
+          board.innerHTML = text
             .split('')
-            .map((ch, i) => `<span class="exp-flap-tile" style="animation-delay:${(i * 0.025).toFixed(3)}s">${ch === ' ' ? '&nbsp;' : escapeHtml(ch)}</span>`)
+            .map((ch, i) => `<span class="cap-flap-tile" style="animation-delay:${(i * 0.022).toFixed(3)}s">${ch === ' ' ? '&nbsp;' : escapeHtml(ch)}</span>`)
             .join('');
         };
-        renderBoard(lines[0]);
-        document.getElementById('expFlapBtn')?.addEventListener('click', () => {
-          idx = (idx + 1) % lines.length;
-          renderBoard(lines[idx]);
+        renderFlap(phrases[0]);
+        document.getElementById('capFlapNext')?.addEventListener('click', () => {
+          idx = (idx + 1) % phrases.length;
+          renderFlap(phrases[idx]);
         });
         return;
       }
 
-      if (comp.id === 'multi-node-beam') {
+      if (cap.id === 'live-audit') {
+        const lines = [
+          ['00:01', 'DNS & TLS 1.3 Verbindung prüfen ......... OK (42 ms)'],
+          ['00:02', 'Largest Contentful Paint (Mobil 4G) ..... 0,58 s'],
+          ['00:03', 'Cumulative Layout Shift (CLS) ........... 0,000'],
+          ['00:04', 'Schema.org LocalBusiness & FAQPage ...... Valid'],
+          ['00:05', 'DSGVO Tracking-Check .................... 0 Fremd-Cookies'],
+          ['00:06', 'Ergebnis: 99 / 100 Lighthouse Performance ✓']
+        ];
         stage.innerHTML = `
-          <div class="exp-beam-graph">
-            <svg viewBox="0 0 600 220" class="ml-flow-svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="expBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#2563EB" stop-opacity="0" />
-                  <stop offset="50%" stop-color="#60A5FA" stop-opacity="1" />
-                  <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
-                </linearGradient>
-              </defs>
-              <path d="M90,48 C200,48 210,110 300,110" class="ml-flow-base" />
-              <path d="M90,110 C200,110 210,110 300,110" class="ml-flow-base" />
-              <path d="M90,172 C200,172 210,110 300,110" class="ml-flow-base" />
-              <path d="M300,110 C395,110 410,70 510,70" class="ml-flow-base" />
-              <path d="M300,110 C395,110 410,150 510,150" class="ml-flow-base" />
-
-              <path d="M90,48 C200,48 210,110 300,110" class="ml-flow-glow" style="stroke:url(#expBeamGrad)" />
-              <path d="M90,110 C200,110 210,110 300,110" class="ml-flow-glow ml-flow-d2" style="stroke:url(#expBeamGrad)" />
-              <path d="M90,172 C200,172 210,110 300,110" class="ml-flow-glow ml-flow-d3" style="stroke:url(#expBeamGrad)" />
-              <path d="M300,110 C395,110 410,70 510,70" class="ml-flow-glow ml-flow-d2" style="stroke:url(#expBeamGrad)" />
-              <path d="M300,110 C395,110 410,150 510,150" class="ml-flow-glow ml-flow-d3" style="stroke:url(#expBeamGrad)" />
-            </svg>
-            <span class="exp-gnode" style="left:14%;top:22%;">Google Suche</span>
-            <span class="exp-gnode" style="left:14%;top:50%;">Google Maps</span>
-            <span class="exp-gnode" style="left:14%;top:78%;">Instagram</span>
-            <span class="exp-gnode exp-gcore" style="left:50%;top:50%;">CAPTAN ENGINE</span>
-            <span class="exp-gnode exp-ggreen" style="left:85%;top:32%;">Telefon-Anrufe</span>
-            <span class="exp-gnode exp-ggreen" style="left:85%;top:68%;">Online-Termine</span>
-          </div>`;
-        return;
-      }
-
-      if (comp.id === 'tracing-beam') {
-        stage.innerHTML = `
-          <div class="exp-trace-wrap">
-            <div class="exp-trace-rail"><div class="exp-trace-fill" id="expTraceFill" style="height:68%;"></div></div>
-            <div class="exp-trace-steps" id="expTraceSteps">
-              <div class="exp-tstep active"><span>01</span><div><strong>Kostenlose Ist-Analyse</strong><small>Wir finden Schwachstellen in Mobil-Ansicht, Ladezeit &amp; Local SEO.</small></div></div>
-              <div class="exp-tstep active"><span>02</span><div><strong>Interaktiver Design-Entwurf</strong><small>Sie sehen Ihre neue Seite live, bevor eine einzige Rechnung gestellt wird.</small></div></div>
-              <div class="exp-tstep active"><span>03</span><div><strong>Feinschliff &amp; Performance</strong><small>Sauberer Code (&lt; 0,8 s), DSGVO-Struktur und Klick-zum-Anrufen.</small></div></div>
-              <div class="exp-tstep"><span>04</span><div><strong>Go-Live &amp; Betreuung</strong><small>Domain, SSL und auf Wunsch laufende Pflege aus einer Hand.</small></div></div>
+          <div class="cap-term">
+            <div class="cap-term-bar">
+              <span>captan-audit · bycaptan.de</span>
+              <button type="button" id="capTermReplay" style="border:none; background:transparent; color:#FAFAFA; font-family:var(--font-mono); font-size:0.74rem; cursor:pointer;">↻ Neu prüfen</button>
             </div>
-            <label class="exp-mac-slider">
-              <span>Projekt-Fortschritt testen:</span>
-              <input type="range" id="expTraceRng" min="15" max="100" value="68" />
-            </label>
+            <div class="cap-term-body" id="capTermBody"></div>
           </div>`;
-        const fill = document.getElementById('expTraceFill');
-        const steps = Array.from(stage.querySelectorAll('.exp-tstep'));
-        document.getElementById('expTraceRng')?.addEventListener('input', (e) => {
-          const val = Number(e.target.value);
-          fill.style.height = `${val}%`;
-          steps.forEach((st, idx) => st.classList.toggle('active', val >= (idx + 1) * 24));
-        });
-        return;
-      }
-
-      if (comp.id === 'liquid-glass-tabs') {
-        stage.innerHTML = `
-          <div class="exp-glass-scene">
-            <div class="exp-glass-orb exp-go1"></div>
-            <div class="exp-glass-orb exp-go2"></div>
-            <div class="exp-glass-panel">
-              <div class="ml-morph-bar" id="expGlassBar">
-                <div class="ml-morph-pill" id="expGlassPill"></div>
-                <button type="button" class="ml-morph-tab active" data-gc="Refraktive Glas-Oberfläche mit chromatischem Rand und höchster Lesbarkeit.">Liquid Glass</button>
-                <button type="button" class="ml-morph-tab" data-gc="Butterweicher Feder-Wechsel zwischen Leistungen, Preisen oder Öffnungszeiten.">Spring Tabs</button>
-                <button type="button" class="ml-morph-tab" data-gc="Vollständig barrierefrei, 60 FPS und perfekt auf iPhone &amp; Android bedienbar.">Mobile UX</button>
-              </div>
-              <p class="exp-glass-copy" id="expGlassCopy">Refraktive Glas-Oberfläche mit chromatischem Rand und höchster Lesbarkeit.</p>
-            </div>
-          </div>`;
-        const bar = document.getElementById('expGlassBar');
-        const pill = document.getElementById('expGlassPill');
-        const copy = document.getElementById('expGlassCopy');
-        const tabs = Array.from(bar.querySelectorAll('.ml-morph-tab'));
-        const move = (t) => {
-          pill.style.width = `${t.offsetWidth}px`;
-          pill.style.transform = `translateX(${t.offsetLeft - 4}px)`;
+        const body = document.getElementById('capTermBody');
+        let timers = [];
+        const runTrace = () => {
+          timers.forEach((t) => clearTimeout(t));
+          timers = [];
+          body.innerHTML = lines
+            .map(([ts, msg]) => `<div class="cap-tline"><em>${ts}</em>${escapeHtml(msg)}</div>`)
+            .join('');
+          const nodes = body.querySelectorAll('.cap-tline');
+          nodes.forEach((el, i) => {
+            timers.push(setTimeout(() => el.classList.add('show'), 140 + i * 210));
+          });
         };
-        requestAnimationFrame(() => move(tabs[0]));
-        tabs.forEach((t) =>
-          t.addEventListener('click', () => {
-            tabs.forEach((x) => x.classList.remove('active'));
-            t.classList.add('active');
-            move(t);
-            copy.textContent = t.dataset.gc;
-          })
-        );
-        return;
-      }
-
-      if (comp.id === 'live-audit-terminal') {
-        stage.innerHTML = `
-          <div class="exp-term-box">
-            <div class="exp-term-top"><span>captan-audit — https://ihr-betrieb.de</span><button type="button" class="ml-stage-btn" id="expTermRun">▶ Neu prüfen</button></div>
-            <div class="exp-term-body" id="expTermBody">
-              <div class="exp-tline show"><em>[0.08s]</em> ✓ TLS 1.3 / HTTPS Zertifikat verifiziert</div>
-              <div class="exp-tline show"><em>[0.24s]</em> ✓ Largest Contentful Paint (LCP): <strong>0,56 s (99/100)</strong></div>
-              <div class="exp-tline show"><em>[0.41s]</em> ✓ Mobile Tap-Targets &amp; Klick-Anruf aktiv</div>
-              <div class="exp-tline show"><em>[0.58s]</em> ✓ Schema.org LocalBusiness (Gerlingen / Stuttgart) valide</div>
-              <div class="exp-tline show"><em>[0.72s]</em> ✓ DSGVO-Check: 0 unerwünschte Dritt-Tracker erkannt</div>
-            </div>
-          </div>`;
-        const lines = Array.from(stage.querySelectorAll('.exp-tline'));
-        document.getElementById('expTermRun')?.addEventListener('click', () => {
-          lines.forEach((l) => l.classList.remove('show'));
-          lines.forEach((l, i) => setTimeout(() => l.classList.add('show'), 160 * (i + 1)));
-        });
+        runTrace();
+        document.getElementById('capTermReplay')?.addEventListener('click', runTrace);
+        cleanup = () => timers.forEach((t) => clearTimeout(t));
       }
     }
 
-    if (hueRange) {
-      hueRange.addEventListener('input', (e) => {
-        currentController?.update?.({ baseHue: Number(e.target.value) });
-      });
-    }
+    addBtn?.addEventListener('click', () => {
+      if (typeof window.addEffectBlockToBuilder === 'function') {
+        window.addEffectBlockToBuilder(addBtn.dataset.block || 'hero-vortex', addBtn.dataset.compName || '');
+      }
+    });
 
-    if (speedRange) {
-      speedRange.addEventListener('input', (e) => {
-        const v = Number(e.target.value) / 50;
-        currentController?.update?.({
-          baseSpeed: 0.25 * v,
-          rangeSpeed: 1.3 * v,
-          speed: 0.003 * v,
-          speedMult: v
-        });
-      });
-    }
+    window.addEventListener('resize', () => {
+      const currentBtn = tabBar.querySelector('.atab-btn.active');
+      if (currentBtn) moveIndicator(currentBtn);
+    });
 
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        filterQuery = e.target.value;
-        renderSidebar();
-      });
-    }
-
-    if (addBuilderBtn) {
-      addBuilderBtn.addEventListener('click', () => {
-        const blk = addBuilderBtn.dataset.block || 'hero-vortex';
-        if (typeof window.addEffectBlockToBuilder === 'function') {
-          window.addEffectBlockToBuilder(blk, addBuilderBtn.dataset.compName || '');
-        }
-      });
-    }
-
-    if (viewStageBtn && viewGridBtn && splitWrap && gridWrap) {
-      viewStageBtn.addEventListener('click', () => {
-        viewStageBtn.classList.add('active');
-        viewGridBtn.classList.remove('active');
-        splitWrap.hidden = false;
-        gridWrap.hidden = true;
-      });
-      viewGridBtn.addEventListener('click', () => {
-        viewGridBtn.classList.add('active');
-        viewStageBtn.classList.remove('active');
-        splitWrap.hidden = true;
-        gridWrap.hidden = false;
-      });
-    }
-
-    renderSidebar();
-    renderOverviewGrid();
-    selectComponent('vortex');
+    // Initial mount
+    selectCapability(CAPABILITIES[0].id);
+    requestAnimationFrame(() => {
+      const firstBtn = tabBar.querySelector('.atab-btn.active');
+      if (firstBtn) moveIndicator(firstBtn);
+    });
   }
 
-  window.CAPTAN_MOTION_DEMOS = COMPONENTS;
-  window.initMotionAtelier = initMotionAtelier;
-  document.addEventListener('DOMContentLoaded', initMotionAtelier);
+  document.addEventListener('DOMContentLoaded', initCapabilityTabs);
 })();

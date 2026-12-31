@@ -484,7 +484,7 @@
       theme: 'obsidian',
       font: 'sans',
       accent: '#2563EB',
-      radius: '14px',
+      radius: '10px',
       seo: { name: 'Basis-SEO', price: 0 },
       addons: [],
       blocks: []
