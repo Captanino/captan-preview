@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website-Studio &amp; Effekt-Bibliothek — CAPTAN</title>
+  <meta name="description" content="Stellen Sie Ihre Website im visuellen Drag-and-Drop Website-Studio von CAPTAN zusammen – 24 Sektionen, Echtzeit-Kalkulation, A4-Projekt-Dossier und 8 interaktive Effekte." />
+  <link rel="canonical" href="https://bycaptan.de/studio.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bycaptan.de/studio.html" />
+  <meta property="og:title" content="Website-Studio &amp; Effekt-Bibliothek — CAPTAN" />
+  <meta property="og:description" content="Bausteine ziehen, Texte direkt bearbeiten, Preis in Echtzeit kalkulieren und als A4-Dossier anfragen." />
+  <meta property="og:image" content="../assets/logos/og-image.svg" />
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/brand-tokens.css?v=20261231c" />
+  <link rel="stylesheet" href="styles.css?v=20261231c" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       FLOATING NAVBAR (Shared Across All 3 Pages)
+       ====================================================================== -->
+  <div class="nav-wrap" id="navWrap">
+    <nav class="navbar" id="navbar" aria-label="Hauptnavigation">
+      <a href="index.html" class="brand-link" aria-label="CAPTAN Startseite">
+        <img src="../assets/logos/captan-logo-horizontal-light.svg" alt="CAPTAN" />
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html#leistungen">Leistungen</a></li>
+        <li><a href="index.html#referenzen">Referenzen</a></li>
+        <li><a href="index.html#prozess">Ablauf</a></li>
+        <li><a href="branchen.html">Branchen</a></li>
+        <li><a href="studio.html" aria-current="page">Studio</a></li>
+        <li><a href="index.html#pakete">Pakete</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="index.html#kontakt" class="btn btn-light-solid btn-sm">Projekt starten</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menü öffnen" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="index.html#leistungen">Leistungen</a>
+    <a href="index.html#referenzen">Referenzen</a>
+    <a href="index.html#prozess">Ablauf</a>
+    <a href="branchen.html">Branchen (96)</a>
+    <a href="studio.html" aria-current="page">Website-Studio</a>
+    <a href="index.html#pakete">Pakete</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="index.html#kontakt" class="btn btn-light-solid" style="margin-top:12px;">Projekt starten</a>
+  </div>
+
+  <!-- ======================================================================
+       COMPACT PAGE HERO
+       ====================================================================== -->
+  <header class="subpage-hero section-dark" id="top">
+    <div class="container container-wide">
+      <div class="subpage-hero-inner" data-reveal>
+        <span class="eyebrow">VISUELLES WEBSITE-STUDIO</span>
+        <h1 class="subpage-title">Website-<span class="serif-accent">Studio.</span></h1>
+        <p class="section-lead">
+          Wählen Sie eine Branchen-Startvorlage oder ziehen Sie aus 24 Sektionen Ihre Wunsch-Website zusammen – inklusive Echtzeit-Kalkulation und A4-Projekt-Dossier.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       01. VISUELLES WEBSITE-STUDIO (DRAG & DROP + ORDER SYSTEM)
+       ====================================================================== -->
+  <section class="section-dark section-pad-tight section-hairline-top" id="konfigurator">
+    <div class="container container-wide">
+      <div class="ob-studio" id="odooBuilderStudio" data-reveal>
+        <!-- TOP STUDIO BAR -->
+        <div class="ob-topbar">
+          <div class="ob-tb-left">
+            <label for="obPresetSelect">Vorlage:</label>
+            <select id="obPresetSelect">
+              <option value="handwerk">Handwerk &amp; Meisterbetrieb</option>
+              <option value="gastro">Gastronomie &amp; Restaurant</option>
+              <option value="praxis">Arzt- &amp; Zahnarztpraxis</option>
+              <option value="kfz">Kfz-Meisterwerkstatt</option>
+              <option value="architektur">Architektur &amp; Innenausbau</option>
+              <option value="beauty">Beauty, Kosmetik &amp; Spa</option>
+              <option value="kanzlei">Kanzlei &amp; Beratung</option>
+              <option value="handel">Einzelhandel &amp; Feinkost</option>
+              <option value="tech">Tech, SaaS &amp; Digital-Flagship</option>
+              <option value="blank">Leere Leinwand</option>
+            </select>
+          </div>
+
+          <div class="ob-tb-center" role="group" aria-label="Ansicht">
+            <button type="button" class="ob-vp-btn active" data-ob-vp="desktop">Desktop</button>
+            <button type="button" class="ob-vp-btn" data-ob-vp="tablet">Tablet</button>
+            <button type="button" class="ob-vp-btn" data-ob-vp="mobile">Mobil</button>
+          </div>
+
+          <div class="ob-tb-right">
+            <button type="button" class="ob-mini-btn" id="obUndoBtn">↶ Zurück</button>
+            <button type="button" class="ob-mini-btn" id="obClearBtn">Leeren</button>
+            <span class="ob-stat-mono" id="obBlockCount">7 Sektionen</span>
+            <span class="ob-stat-price" id="obTopPrice">ab 1.290 €</span>
+          </div>
+        </div>
+
+        <!-- 3-PANEL WORKSPACE -->
+        <div class="ob-panels">
+          <!-- LEFT PALETTE -->
+          <aside class="ob-left">
+            <div class="ob-panel-hdr">
+              <span>BAUSTEINE (24)</span>
+              <small>Ziehen oder +</small>
+            </div>
+            <div class="ob-ptabs" id="obPaletteTabs">
+              <button type="button" class="ob-ptab active" data-pcat="Hero &amp; Shader">Hero</button>
+              <button type="button" class="ob-ptab" data-pcat="Inhalte &amp; Bento">Inhalte</button>
+              <button type="button" class="ob-ptab" data-pcat="Branchen-Module">Branchen</button>
+              <button type="button" class="ob-ptab" data-pcat="Motion &amp; 3D">Motion</button>
+              <button type="button" class="ob-ptab" data-pcat="Kontakt &amp; Recht">Kontakt</button>
+            </div>
+            <div class="ob-plist" id="obPaletteList"></div>
+          </aside>
+
+          <!-- CENTER CANVAS -->
+          <div class="ob-center">
+            <div class="ob-canvas-frame" id="obCanvasFrame" data-theme="obsidian" data-font="sans" data-vp="desktop">
+              <div class="ob-canvas-inner" id="obCanvasInner"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT INSPECTOR -->
+          <aside class="ob-right">
+            <div class="ob-panel-hdr">
+              <span>INSPEKTOR &amp; AUFTRAG</span>
+              <small id="obTierBadge">Business · 10–14 Tage</small>
+            </div>
+
+            <div class="ob-insp-scroll">
+              <div class="ob-insp-group">
+                <label for="obBizName">Firmenname</label>
+                <input type="text" id="obBizName" value="Weber Sanitär &amp; Heizung" />
+                <label for="obCity">Stadt / Zielregion</label>
+                <input type="text" id="obCity" value="Gerlingen / Stuttgart" />
+                <label for="obDomain">Wunsch-Domain</label>
+                <input type="text" id="obDomain" value="weber-sanitaer-gerlingen.de" />
+              </div>
+
+              <div class="ob-insp-group">
+                <span class="ob-ig-label">Farbwelt</span>
+                <div class="ob-chip-grid-2">
+                  <button type="button" class="ob-chip active" data-ob-theme="obsidian">Obsidian</button>
+                  <button type="button" class="ob-chip" data-ob-theme="alabaster">Alabaster</button>
+                  <button type="button" class="ob-chip" data-ob-theme="navy">Navy</button>
+                  <button type="button" class="ob-chip" data-ob-theme="espresso">Espresso</button>
+                </div>
+
+                <span class="ob-ig-label" style="margin-top:8px;">Typografie &amp; Ecken</span>
+                <div class="ob-chip-grid-3">
+                  <button type="button" class="ob-chip active" data-ob-font="sans">Sans</button>
+                  <button type="button" class="ob-chip" data-ob-font="editorial">Serif</button>
+                  <button type="button" class="ob-chip" data-ob-font="trust">Klassisch</button>
+                </div>
+                <div class="ob-chip-grid-3" style="margin-top:6px;">
+                  <button type="button" class="ob-chip" data-ob-radius="4px">Scharf</button>
+                  <button type="button" class="ob-chip active" data-ob-radius="10px">Präzise</button>
+                  <button type="button" class="ob-chip" data-ob-radius="18px">Weich</button>
+                </div>
+
+                <span class="ob-ig-label" style="margin-top:8px;">Akzentfarbe</span>
+                <div class="ob-color-row">
+                  <div class="color-swatches" id="obColorDots">
+                    <button type="button" class="sw-dot active" data-color="#C9A96E" style="background:#C9A96E;" aria-label="Champagne Gold"></button>
+                    <button type="button" class="sw-dot" data-color="#5EF2FF" style="background:#5EF2FF;" aria-label="Neon Cyan"></button>
+                    <button type="button" class="sw-dot" data-color="#10B981" style="background:#10B981;" aria-label="Emerald"></button>
+                    <button type="button" class="sw-dot" data-color="#EA580C" style="background:#EA580C;" aria-label="Copper"></button>
+                    <button type="button" class="sw-dot" data-color="#9A5B3A" style="background:#9A5B3A;" aria-label="Bronze"></button>
+                    <button type="button" class="sw-dot" data-color="#0F766E" style="background:#0F766E;" aria-label="Petrol"></button>
+                  </div>
+                  <input type="color" id="obCustomColor" value="#C9A96E" aria-label="Eigene Farbe" class="ob-color-pick" />
+                </div>
+              </div>
+
+              <div class="ob-insp-group">
+                <span class="ob-ig-label">Lokales Google-SEO</span>
+                <div class="ob-radio-stack">
+                  <label><input type="radio" name="obSeo" value="Basis-SEO" data-price="0" checked /> <span>Basis-SEO</span><em>Inkl.</em></label>
+                  <label><input type="radio" name="obSeo" value="Local SEO Pro (3 Städte)" data-price="240" /> <span>Local SEO Pro</span><em>+240 €</em></label>
+                  <label><input type="radio" name="obSeo" value="Dominanz-SEO (5 Zielseiten)" data-price="490" /> <span>Dominanz-SEO</span><em>+490 €</em></label>
+                </div>
+
+                <span class="ob-ig-label" style="margin-top:8px;">Optionale Erweiterungen</span>
+                <div class="ob-addon-stack" id="obAddons">
+                  <label><input type="checkbox" value="Profi-Copywriting (Texte)" data-once="190" data-monthly="0" /> <span>Profi-Texte</span><em>+190 €</em></label>
+                  <label><input type="checkbox" value="Mehrsprachig (DE/EN/TR)" data-once="290" data-monthly="0" /> <span>2 Sprachen</span><em>+290 €</em></label>
+                  <label><input type="checkbox" value="Logo &amp; Marken-Refresh" data-once="220" data-monthly="0" /> <span>Logo-Refresh</span><em>+220 €</em></label>
+                  <label><input type="checkbox" value="Express-Umsetzung (4 Tage)" data-once="250" data-monthly="0" /> <span>Express 4 Tage</span><em>+250 €</em></label>
+                  <label><input type="checkbox" value="Care &amp; Hosting Wartung" data-once="0" data-monthly="39" /> <span>Care &amp; Hosting</span><em>+39 €/Mt.</em></label>
+                </div>
+              </div>
+
+              <div class="ob-serp-box">
+                <span class="ob-serp-tag">GOOGLE LOCAL-SEO VORSCHAU</span>
+                <div class="ob-serp-url" id="obSerpUrl">https://weber-sanitaer-gerlingen.de</div>
+                <div class="ob-serp-title" id="obSerpTitle">Weber Sanitär &amp; Heizung | Gerlingen</div>
+                <div class="ob-serp-desc" id="obSerpDesc">Maßgeschneiderter Webauftritt in Gerlingen &amp; Stuttgart. ★ 4,9</div>
+              </div>
+
+              <div class="ob-quote-box">
+                <div class="ob-breakdown" id="obBreakdown"></div>
+                <div class="ob-total-row">
+                  <span>Gesamtbetrag</span>
+                  <strong id="obTotalPrice">ab 1.290 € *</strong>
+                </div>
+                <small id="obMonthlyPrice"></small>
+              </div>
+            </div>
+
+            <div class="ob-insp-foot">
+              <button type="button" class="btn btn-light-solid" id="obOpenOrderBtn" style="width:100%;">
+                Projekt-Dossier &amp; Bestellung erstellen →
+              </button>
+              <button type="button" class="btn btn-hairline-dark btn-sm" id="obQuickPdfBtn" style="width:100%; margin-top:8px;">
+                Entwurf als A4-PDF drucken
+              </button>
+              <p class="ob-legal">* Endpreise gemäß § 19 UStG (Kleinunternehmerregelung).</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       02. EFFEKT-BIBLIOTHEK — ANIMATED TABS (8 CURATED CAPABILITIES)
+       ====================================================================== -->
+  <section class="section-dark section-pad section-hairline-top" id="motion-studio">
+    <div class="container">
+      <div class="section-head-split" data-reveal>
+        <div>
+          <span class="eyebrow">02 / EFFEKT-BIBLIOTHEK</span>
+          <h2 class="section-heading">Effekt-<span class="serif-accent">Bibliothek.</span></h2>
+        </div>
+        <p class="section-lead">
+          Acht gezielt einsetzbare Interaktions-Module – live im Browser testbar und mit einem Klick direkt in das Website-Studio oben einfügbar.
+        </p>
+      </div>
+
+      <div class="atabs-wrap" data-reveal>
+        <div class="atabs-bar" id="capabilityTabs" role="tablist" aria-label="Interaktive Fähigkeiten">
+          <div class="atabs-indicator" id="capabilityIndicator" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="cap-stage-frame" data-reveal data-delay="1">
+        <div class="cap-stage-top">
+          <div>
+            <span class="cap-source" id="capSource">Aceternity UI Pattern</span>
+            <h3 id="capTitle">Spotlight &amp; Beams</h3>
+          </div>
+          <span class="cap-badge" id="capBadge">60 FPS · GPU</span>
+        </div>
+
+        <div class="cap-stage-viewport" id="capabilityStage"></div>
+
+        <div class="cap-stage-foot">
+          <p id="capDesc"></p>
+          <button type="button" class="btn btn-light-solid btn-sm" id="capAddToBuilder" data-block="hero-lamp">
+            Im Website-Studio einsetzen →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FOOTER (Shared Across All 3 Pages)
+       ====================================================================== -->
+  <footer class="site-footer section-dark section-hairline-top">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="brand-link">
+          <img src="../assets/logos/captan-logo-horizontal-light.svg" alt="CAPTAN" style="height:22px;" />
+        </a>
+
+        <nav class="footer-links" aria-label="Footer-Navigation">
+          <a href="index.html#leistungen">Leistungen</a>
+          <a href="index.html#referenzen">Referenzen</a>
+          <a href="index.html#prozess">Ablauf</a>
+          <a href="branchen.html">Branchen (96)</a>
+          <a href="studio.html" aria-current="page">Website-Studio</a>
+          <a href="index.html#pakete">Pakete</a>
+          <a href="../brand-guidelines.html">Brand Guidelines</a>
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 CAPTAN — Webdesign &amp; Digitale Präsenz</span>
+        <span>GERLINGEN · STUTTGART · KONTAKT@BYCAPTAN.DE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       ORDER CHECKOUT MODAL (CAP-2026-XXXX + A4 PDF DOSSIER)
+       ====================================================================== -->
+  <div class="modal-overlay" id="orderModal" hidden role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-backdrop" id="orderModalBackdrop"></div>
+    <div class="modal-dialog order-modal-dialog">
+      <div class="modal-header">
+        <span class="modal-title-mono">CAPTAN PROJEKT-BESTELLUNG &amp; DOSSIER</span>
+        <button type="button" class="modal-close-btn" id="orderModalClose" aria-label="Schließen">✕</button>
+      </div>
+
+      <div class="order-modal-body">
+        <h3 id="orderModalTitle">Ihre zusammengestellte Website anfragen</h3>
+        <div class="order-summary-strip" id="orderSummaryBox"></div>
+
+        <form id="orderCheckoutForm" class="order-form">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="orderName">Vor- &amp; Nachname *</label>
+              <input id="orderName" name="orderName" type="text" placeholder="Max Mustermann" required />
+            </div>
+            <div class="field">
+              <label for="orderContact">E-Mail oder Telefon *</label>
+              <input id="orderContact" name="orderContact" type="text" placeholder="info@ihr-betrieb.de" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="orderNotes">Wunschtermin oder Hinweise (optional)</label>
+            <textarea id="orderNotes" name="orderNotes" rows="3" placeholder="z. B. Bestehende Domain vorhanden, Go-Live nächsten Monat..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-light-solid" style="width:100%;">
+            Bestell-Referenz &amp; A4-Dossier erstellen →
+          </button>
+        </form>
+
+        <div id="orderResultBox" class="order-result" hidden>
+          <div class="order-success-banner">
+            <span>✓</span>
+            <div>
+              <strong>Projekt-Dossier erstellt · Referenz <code id="orderRefCode">CAP-2026-0000</code></strong>
+              <small>Sichern Sie das A4-Dossier als PDF oder übermitteln Sie es direkt per WhatsApp oder E-Mail:</small>
+            </div>
+          </div>
+          <div class="order-action-grid">
+            <button type="button" class="btn btn-light-solid btn-sm" id="orderPrintBtn">A4 Bestell-Dossier (PDF)</button>
+            <a href="#" target="_blank" rel="noopener" class="btn btn-hairline-dark btn-sm" id="orderWaBtn">Per WhatsApp senden</a>
+            <a href="mailto:kontakt@bycaptan.de" class="btn btn-hairline-dark btn-sm" id="orderMailBtn">Per E-Mail senden</a>
+            <button type="button" class="btn btn-hairline-dark btn-sm" id="orderCopyBtn">Bestell-Code kopieren</button>
+          </div>
+          <div class="order-copy-fb" id="orderCopyFeedback"></div>
+          <button type="button" class="order-back-link" id="orderEditBack">← Angaben bearbeiten</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vortex-engine.js?v=20261231c"></script>
+  <script src="catalog-data.js?v=20261231c"></script>
+  <script src="motion-lab.js?v=20261231c"></script>
+  <script src="builder-studio.js?v=20261231c"></script>
+  <script src="app.js?v=20261231c"></script>
+</body>
+</html>

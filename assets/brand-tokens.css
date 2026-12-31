@@ -1,49 +1,65 @@
 /* ==========================================================================
-   CAPTAN — Editorial Design System Tokens v2.0
-   Linear · Vercel · Apple · Aceternity Restraint | Gerlingen · Stuttgart
+   CAPTAN — Luxury Champagne-Obsidian Design System Tokens v3.0
+   Obsidian #08080A · Warm Ivory #F4F1EA · Champagne Gold #C9A96E ·
+   Restrained Neon Cyan Spark #5EF2FF (<= 5% Viewport Micro-Accents)
    ========================================================================== */
 
 :root {
-  /* Core Surfaces */
-  --bg-dark: #09090B;
-  --bg-dark-elevated: #111114;
-  --bg-dark-card: #141418;
+  /* Core Luxury Dark Surfaces */
+  --bg-dark: #08080A;
+  --bg-dark-elevated: #0F0F12;
+  --bg-dark-card: #131317;
+  --surface-raised: #18181D;
+
+  /* Light Surfaces (Retained for Standalone Legal Pages & Concept Demos) */
   --bg-light: #F7F7F5;
   --bg-surface: #FFFFFF;
   --bg-surface-muted: #EFEFEA;
 
-  /* Ink Hierarchy */
-  --text-light: #FAFAFA;
-  --text-muted-dark: #A1A1AA;
-  --text-subtle-dark: #71717A;
+  /* Warm Ivory & Stone Ink Hierarchy */
+  --text-light: #F4F1EA;
+  --text-muted-dark: #A39E93;
+  --text-subtle-dark: #6E6A62;
   --text-dark: #09090B;
   --text-muted-light: #52525B;
   --text-subtle-light: #71717A;
 
-  /* Controlled Accent & Optical Light */
-  --accent: #2563EB;
-  --accent-hover: #1D4ED8;
-  --accent-ice: #93C5FD;
-  --accent-soft: rgba(37, 99, 235, 0.1);
-  --accent-subtle: rgba(147, 197, 253, 0.14);
-  --accent-glow: rgba(147, 197, 253, 0.22);
+  /* Primary Accent: Champagne Gold + Single Micro-Spark: Neon Cyan */
+  --gold: #C9A96E;
+  --gold-bright: #E6CF9C;
+  --gold-deep: #8E7341;
+  --gold-soft: rgba(201, 169, 110, 0.10);
+  --gold-line: rgba(201, 169, 110, 0.28);
+  --neon-cyan: #5EF2FF;
+  --neon-cyan-glow: rgba(94, 242, 255, 0.35);
+
+  /* Semantic Accent Aliases */
+  --accent: var(--gold);
+  --accent-hover: var(--gold-bright);
+  --accent-ice: var(--neon-cyan);
+  --accent-soft: var(--gold-soft);
+  --accent-subtle: var(--gold-soft);
+  --accent-glow: rgba(201, 169, 110, 0.22);
+
+  /* Metallic Gold Gradient */
+  --grad-gold: linear-gradient(180deg, #EBD6A6 0%, #C9A96E 55%, #A8864F 100%);
 
   /* Semantic Signals (Muted & Refined) */
   --signal-green: #10B981;
-  --signal-amber: #D97706;
+  --signal-amber: #C9A96E;
   --signal-red: #DC2626;
 
-  /* Architectural 1px Hairlines */
-  --border-dark: rgba(255, 255, 255, 0.08);
-  --border-dark-strong: rgba(255, 255, 255, 0.16);
+  /* Architectural 1px Warm Hairlines */
+  --border-dark: rgba(244, 241, 234, 0.07);
+  --border-dark-strong: rgba(244, 241, 234, 0.14);
   --border-light: rgba(9, 9, 11, 0.08);
   --border-light-strong: rgba(9, 9, 11, 0.16);
 
-  /* Typography */
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Typography — Geist + Geist Mono + Instrument Serif */
+  --font-display: 'Geist', -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Geist', -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
   --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* 8pt Modular Spacing Scale */
   --space-1: 8px;
@@ -61,9 +77,9 @@
   --radius-lg: 16px;
   --radius-pill: 9999px;
 
-  /* Subtle Elevation & Motion Curves */
+  /* Elevation & Motion Curves */
   --shadow-card-light: 0 1px 2px rgba(9, 9, 11, 0.04), 0 12px 32px -16px rgba(9, 9, 11, 0.08);
-  --shadow-card-dark: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 60px -24px rgba(0, 0, 0, 0.72);
+  --shadow-card-dark: inset 0 1px 0 rgba(244, 241, 234, 0.05), 0 24px 60px -24px rgba(0, 0, 0, 0.78);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 }

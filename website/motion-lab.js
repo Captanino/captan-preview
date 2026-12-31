@@ -156,26 +156,31 @@
           <svg viewBox="0 0 960 400" fill="none" class="cap-full-canvas" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <radialGradient id="capSpotGrad" cx="35%" cy="18%" r="65%">
-                <stop offset="0%" stop-color="#FAFAFA" stop-opacity="0.16" />
-                <stop offset="45%" stop-color="#93C5FD" stop-opacity="0.06" />
+                <stop offset="0%" stop-color="#E6CF9C" stop-opacity="0.16" />
+                <stop offset="45%" stop-color="#C9A96E" stop-opacity="0.06" />
                 <stop offset="100%" stop-color="#08080A" stop-opacity="0" />
               </radialGradient>
-              <linearGradient id="capBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#93C5FD" stop-opacity="0" />
-                <stop offset="50%" stop-color="#FAFAFA" stop-opacity="0.7" />
-                <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+              <linearGradient id="capBeamGradGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#C9A96E" stop-opacity="0" />
+                <stop offset="50%" stop-color="#E6CF9C" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#C9A96E" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="capBeamGradCyan" x1="100%" y1="0%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#5EF2FF" stop-opacity="0" />
+                <stop offset="50%" stop-color="#5EF2FF" stop-opacity="0.52" />
+                <stop offset="100%" stop-color="#5EF2FF" stop-opacity="0" />
               </linearGradient>
             </defs>
             <rect width="960" height="400" fill="url(#capSpotGrad)" />
             <path d="M-40 110 C 220 40, 520 260, 1000 130" class="beam-base" />
             <path d="M-40 220 C 280 140, 600 330, 1000 220" class="beam-base" />
             <path d="M-40 310 C 310 240, 660 370, 1000 300" class="beam-base" />
-            <path d="M-40 110 C 220 40, 520 260, 1000 130" class="beam-anim b1" stroke="url(#capBeamGrad)" />
-            <path d="M-40 220 C 280 140, 600 330, 1000 220" class="beam-anim b2" stroke="url(#capBeamGrad)" />
+            <path d="M-40 110 C 220 40, 520 260, 1000 130" class="beam-anim b1" stroke="url(#capBeamGradGold)" />
+            <path d="M-40 220 C 280 140, 600 330, 1000 220" class="beam-anim b2" stroke="url(#capBeamGradCyan)" />
           </svg>
           <div class="cap-overlay">
             <h4>Architektonisches Licht.</h4>
-            <p>Volumetrisches SVG-Spotlight kombiniert mit subtilen Hintergrund-Strahlen – null Ablenkung von Ihrer Kernbotschaft.</p>
+            <p>Champagne-Gold SVG-Spotlight kombiniert mit feinen Gold- &amp; Cyan-Strahlen – null Ablenkung von Ihrer Kernbotschaft.</p>
           </div>`;
         return;
       }
@@ -250,8 +255,8 @@
           </div>`;
         const ctrl = Shaders?.mountVortex(document.getElementById('capVortexCvs'), {
           particleCount: 400,
-          baseHue: 214,
-          hueRange: 24,
+          baseHue: 38,
+          hueRange: 18,
           rangeY: 115
         });
         cleanup = () => ctrl && ctrl.destroy();
@@ -264,7 +269,7 @@
           <div style="position:absolute; bottom:16px; left:20px; z-index:2; font-family:var(--font-mono); font-size:0.74rem; color:#A1A1AA; pointer-events:none;">
             Ziehen zum Drehen · Gerlingen · Stuttgart · München · Zürich
           </div>`;
-        const ctrl = Shaders?.mountGlobe(document.getElementById('capGlobeCvs'), { baseHue: 214 });
+        const ctrl = Shaders?.mountGlobe(document.getElementById('capGlobeCvs'), { baseHue: 38 });
         cleanup = () => ctrl && ctrl.destroy();
         return;
       }

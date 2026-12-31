@@ -113,8 +113,8 @@
     if (!canvas) return { update: () => {}, destroy: () => {} };
     const cfg = {
       particleCount: opts.particleCount || 420,
-      baseHue: opts.baseHue ?? 214,
-      hueRange: opts.hueRange ?? 24,
+      baseHue: opts.baseHue ?? 38,
+      hueRange: opts.hueRange ?? 18,
       rangeY: opts.rangeY ?? 120,
       baseSpeed: opts.baseSpeed ?? 0.3,
       rangeSpeed: opts.rangeSpeed ?? 1.15,
@@ -217,8 +217,8 @@
             const halfTtl = p.ttl * 0.5;
             const alpha = Math.max(0, 1 - Math.abs(p.life - halfTtl) / halfTtl) * 0.62;
             const hue = (cfg.baseHue + p.hueOffset) % 360;
-            const sat = p.isSilver ? 18 : 68;
-            const light = p.isSilver ? 84 : 74;
+            const sat = p.isSilver ? 16 : 52;
+            const light = p.isSilver ? 88 : 66;
 
             ctx.lineCap = 'round';
             ctx.lineWidth = p.radius;
@@ -365,7 +365,7 @@
 
         ctx.clearRect(0, 0, w, h);
         const halo = ctx.createRadialGradient(cx, cy, R * 0.25, cx, cy, R * 1.25);
-        halo.addColorStop(0, 'rgba(147, 197, 253, 0.10)');
+        halo.addColorStop(0, 'rgba(201, 169, 110, 0.11)');
         halo.addColorStop(1, 'transparent');
         ctx.fillStyle = halo;
         ctx.fillRect(0, 0, w, h);
@@ -373,7 +373,7 @@
         dots.forEach((d) => {
           const p = project(d, cx, cy, R);
           const depth = (p.z + 1) * 0.5;
-          ctx.fillStyle = `rgba(228, 228, 231, ${(0.08 + depth * 0.55).toFixed(2)})`;
+          ctx.fillStyle = `rgba(244, 241, 234, ${(0.08 + depth * 0.52).toFixed(2)})`;
           ctx.beginPath();
           ctx.arc(p.x, p.y, 1.0 + depth * 1.25, 0, Math.PI * 2);
           ctx.fill();
@@ -382,17 +382,17 @@
         markers.forEach((m) => {
           const p = project(m.pos, cx, cy, R);
           if (p.z > -0.15) {
-            ctx.fillStyle = m.main ? '#22C55E' : '#93C5FD';
+            ctx.fillStyle = m.main ? '#5EF2FF' : '#C9A96E';
             ctx.beginPath();
             ctx.arc(p.x, p.y, m.main ? 4.8 : 3.2, 0, Math.PI * 2);
             ctx.fill();
-            ctx.strokeStyle = m.main ? 'rgba(34,197,94,0.45)' : 'rgba(147,197,253,0.35)';
+            ctx.strokeStyle = m.main ? 'rgba(94,242,255,0.45)' : 'rgba(201,169,110,0.4)';
             ctx.lineWidth = 1.5;
             ctx.beginPath();
             ctx.arc(p.x, p.y, m.main ? 9.5 : 6.5, 0, Math.PI * 2);
             ctx.stroke();
-            ctx.fillStyle = '#FAFAFA';
-            ctx.font = '500 11px "JetBrains Mono", monospace';
+            ctx.fillStyle = '#F4F1EA';
+            ctx.font = '500 11px "Geist Mono", monospace';
             ctx.fillText(m.label, p.x + 12, p.y + 4);
           }
         });

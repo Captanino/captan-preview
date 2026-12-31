@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPricingHooks();
   initFaqAccordion();
   initContactForm();
+  initStudioDeepLink();
 });
 
 function escapeHtml(str) {
@@ -777,8 +778,11 @@ function initDistinctCatalog() {
       openModal(catalog.find((x) => x.id === prevBtn.dataset.preview));
     } else if (pickBtn) {
       const item = catalog.find((x) => x.id === pickBtn.dataset.pick);
-      if (item && typeof window.openBlueprintInBuilder === 'function') {
+      if (!item) return;
+      if (typeof window.openBlueprintInBuilder === 'function') {
         window.openBlueprintInBuilder(item);
+      } else {
+        window.location.href = `studio.html?blueprint=${encodeURIComponent(item.id)}`;
       }
     }
   });
@@ -787,8 +791,11 @@ function initDistinctCatalog() {
   modalBackdrop?.addEventListener('click', closeModal);
   modalUseBtn?.addEventListener('click', () => {
     closeModal();
-    if (modalCurrentItem && typeof window.openBlueprintInBuilder === 'function') {
+    if (!modalCurrentItem) return;
+    if (typeof window.openBlueprintInBuilder === 'function') {
       window.openBlueprintInBuilder(modalCurrentItem);
+    } else {
+      window.location.href = `studio.html?blueprint=${encodeURIComponent(modalCurrentItem.id)}`;
     }
   });
   modalViewDesktop?.addEventListener('click', () => {
@@ -814,11 +821,32 @@ function initDistinctCatalog() {
 function initPricingHooks() {
   document.querySelectorAll('[data-open-preset]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
-      e.preventDefault();
       if (typeof window.selectBuilderPreset === 'function') {
+        e.preventDefault();
         window.selectBuilderPreset(btn.dataset.openPreset);
       }
     });
+  });
+}
+
+function initStudioDeepLink() {
+  if (!document.getElementById('odooBuilderStudio')) return;
+  const params = new URLSearchParams(window.location.search);
+  const blueprintId = params.get('blueprint');
+  const presetKey = params.get('preset');
+  if (!blueprintId && !presetKey) return;
+
+  requestAnimationFrame(() => {
+    if (blueprintId && Array.isArray(window.CAPTAN_CATALOG) && typeof window.openBlueprintInBuilder === 'function') {
+      const item = window.CAPTAN_CATALOG.find((x) => x.id === blueprintId);
+      if (item) {
+        window.openBlueprintInBuilder(item);
+        return;
+      }
+    }
+    if (presetKey && typeof window.selectBuilderPreset === 'function') {
+      window.selectBuilderPreset(presetKey);
+    }
   });
 }
 

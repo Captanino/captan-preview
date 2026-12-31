@@ -321,8 +321,8 @@
       name: 'Weber Sanitär & Heizung',
       city: 'Gerlingen / Stuttgart',
       domain: 'weber-sanitaer-gerlingen.de',
-      theme: 'navy',
-      accent: '#EA580C',
+      theme: 'obsidian',
+      accent: '#C9A96E',
       font: 'sans',
       blocks: ['hero-emergency', 'content-stats', 'content-bento', 'content-before-after', 'industry-reviews', 'contact-form', 'contact-footer']
     },
@@ -394,7 +394,7 @@
       city: 'Stuttgart / DACH',
       domain: 'nexaflow.de',
       theme: 'obsidian',
-      accent: '#2563EB',
+      accent: '#C9A96E',
       font: 'sans',
       blocks: ['hero-vortex', 'motion-beam', 'content-bento', 'motion-physics', 'industry-faq', 'contact-form', 'contact-footer']
     },
@@ -403,7 +403,7 @@
       city: 'Gerlingen / Stuttgart',
       domain: 'ihr-betrieb.de',
       theme: 'obsidian',
-      accent: '#2563EB',
+      accent: '#C9A96E',
       font: 'sans',
       blocks: []
     }
@@ -483,7 +483,7 @@
       domain: 'weber-sanitaer-gerlingen.de',
       theme: 'obsidian',
       font: 'sans',
-      accent: '#2563EB',
+      accent: '#C9A96E',
       radius: '10px',
       seo: { name: 'Basis-SEO', price: 0 },
       addons: [],
@@ -936,7 +936,7 @@
         if (window.CaptanShaders?.mountVortex) {
           const ctrl = window.CaptanShaders.mountVortex(cvs, {
             particleCount: 220,
-            baseHue: 218,
+            baseHue: 38,
             rangeY: 85,
             baseSpeed: 0.25,
             rangeSpeed: 1.1
