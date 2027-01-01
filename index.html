@@ -3,789 +3,410 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAPTAN — Marken- &amp; Website-Vorschau</title>
-  <meta property="og:title" content="CAPTAN — Marken- & Website-Vorschau" />
-  <meta property="og:description" content="Webdesign & Digitale Präsenz · Agentur-Website, 3D Live-Showcase, Konzept-Studien und Marken-Identität." />
+  <title>CAPTAN — Marken- &amp; Website-Übersicht</title>
+  <meta property="og:title" content="CAPTAN — Marken- & Website-Übersicht" />
+  <meta property="og:description" content="Webdesign & Digitale Präsenz · Agentur-Website, Live-Projekte, 96 Branchen-Konzepte, Website-Studio und Marken-Unterlagen." />
   <meta property="og:image" content="assets/logos/og-image.svg" />
   <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/brand-tokens.css?v=20261231c" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/brand-tokens.css?v=20270101d" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: #000000; -webkit-font-smoothing: antialiased; }
     body {
       font-family: var(--font-body);
-      background: var(--bg-dark);
-      color: var(--text-light);
-      line-height: 1.6;
+      background: #000000;
+      color: #FFFFFF;
+      font-size: 1rem;
+      line-height: 1.65;
       min-height: 100vh;
-      padding-bottom: 84px;
-      position: relative;
-      overflow-x: hidden;
     }
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 15%, #000 35%, transparent 100%);
-      pointer-events: none;
-    }
-    .bg-glow {
-      position: fixed;
-      top: -160px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(960px, 120vw);
-      height: 460px;
-      background: radial-gradient(ellipse at center, rgba(201, 169, 110, 0.10) 0%, transparent 70%);
-      filter: blur(40px);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .container {
-      position: relative;
-      z-index: 2;
-      width: min(1140px, calc(100% - 40px));
-      margin: 0 auto;
-    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 1.5px solid #FFFFFF; outline-offset: 3px; }
+
+    .container { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
+
     .topbar {
-      padding: 24px 0;
-      border-bottom: 1px solid var(--border-dark);
+      height: 68px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
     }
-    .topbar-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-    .draft-pill {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-line);
-      color: var(--gold-bright);
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .draft-note {
       font-family: var(--font-mono);
       font-size: 0.72rem;
       letter-spacing: 0.06em;
+      color: #8A8A93;
     }
-    .copy-btn {
-      padding: 8px 15px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-line);
+    .btn-outline-sm {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       background: transparent;
-      color: var(--text-light);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .btn-outline-sm:hover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.04); }
+
+    .hero { padding: 96px 0 88px; }
+    .hero-kicker {
       font-family: var(--font-mono);
       font-size: 0.74rem;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .copy-btn:hover {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-    }
-
-    .hero { padding: 48px 0 38px; }
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.2rem, 4.8vw, 3.6rem);
-      font-weight: 500;
-      letter-spacing: -0.04em;
-      line-height: 1.04;
-    }
-    .hero h1 em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      background: var(--grad-gold);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .hero p {
-      margin-top: 14px;
-      max-width: 60ch;
-      color: var(--text-muted-dark);
-      font-size: 1.03rem;
-    }
-
-    .featured-card {
-      margin-top: 28px;
-      background: linear-gradient(180deg, #131317 0%, #0D0D10 100%);
-      border: 1px solid var(--gold-line);
-      border-radius: 16px;
-      padding: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-      box-shadow: inset 0 1px 0 rgba(244, 241, 234, 0.06), 0 24px 60px -24px rgba(0, 0, 0, 0.8);
-    }
-    .featured-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--gold);
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
+      color: #8A8A93;
       text-transform: uppercase;
     }
-    .featured-card h2 {
-      margin-top: 8px;
-      font-family: var(--font-display);
-      font-size: clamp(1.45rem, 2.8vw, 2rem);
+    .hero h1 {
+      margin-top: 18px;
+      font-size: clamp(2.5rem, 4.8vw, 4.2rem);
       font-weight: 500;
+      line-height: 1.05;
       letter-spacing: -0.03em;
+      color: #FFFFFF;
     }
-    .featured-card p {
-      margin-top: 8px;
-      color: var(--text-muted-dark);
-      max-width: 56ch;
-      font-size: 0.95rem;
+    .hero p {
+      margin-top: 22px;
+      max-width: 58ch;
+      font-size: 1.0625rem;
+      color: #A1A1AA;
     }
-    .featured-actions {
+    .hero-actions {
+      margin-top: 36px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 14px;
     }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 20px;
-      border-radius: 10px;
-      background: var(--grad-gold);
-      color: #0A0A0B;
-      text-decoration: none;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px -12px rgba(201, 169, 110, 0.55);
-      transition: filter 0.2s ease, transform 0.2s ease;
-    }
-    .btn-primary:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-    .btn-secondary {
+    .btn-solid {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 13px 18px;
-      border-radius: 10px;
-      background: transparent;
-      border: 1px solid var(--gold-line);
-      color: var(--text-light);
-      text-decoration: none;
-      font-family: var(--font-display);
+      padding: 12px 22px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: #000000;
+      font-size: 0.92rem;
       font-weight: 500;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      transition: background 0.18s ease;
     }
-    .btn-secondary:hover {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      transform: translateY(-1px);
+    .btn-solid:hover { background: #E5E5E5; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
+    .btn-outline:hover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.04); }
 
-    /* 3D Kinetic Moving Showcase (Strictly Full Projects) */
-    .showcase-band {
-      position: relative;
-      z-index: 2;
-      margin-top: 34px;
-      padding-block: 10px 8px;
-      overflow: hidden;
+    .section {
+      padding: 88px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .showcase-top {
+    .sec-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: baseline;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 12px;
+      gap: 16px;
+      margin-bottom: 44px;
     }
-    .showcase-top h3 {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .sec-head h2 {
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
     }
-    .showcase-top p {
-      font-size: 0.9rem;
-      color: var(--text-muted-dark);
-      margin-top: 4px;
-    }
-    .sc-controls { display: inline-flex; gap: 8px; }
-    .sc-btn {
-      height: 36px;
-      min-width: 36px;
-      padding-inline: 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.04);
-      color: #F6F5F1;
+    .sec-head span {
       font-family: var(--font-mono);
       font-size: 0.74rem;
-      cursor: pointer;
+      letter-spacing: 0.08em;
+      color: #8A8A93;
     }
-    .sc-btn:hover { background: rgba(255,255,255,0.12); }
 
-    .marquee-viewport {
-      padding-block: 30px;
-      overflow: hidden;
-      perspective: 1400px;
-      mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
     }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: panelMarquee 32s linear infinite;
-    }
-    .marquee-track.is-paused { animation-play-state: paused; }
-    .marquee-group { display: flex; gap: 22px; padding-right: 22px; }
-    @keyframes panelMarquee {
-      0% { transform: translate3d(0,0,0); }
-      100% { transform: translate3d(-50%,0,0); }
-    }
-    .sc-card {
+    .work-item { display: flex; flex-direction: column; }
+    .work-frame {
       position: relative;
-      width: 380px;
-      flex-shrink: 0;
-      border-radius: 18px;
-      background: #12141A;
-      border: 1px solid rgba(255,255,255,0.11);
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      transform-style: preserve-3d;
-      transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1)) translateY(var(--ty, 0px));
-      transition: transform 0.36s cubic-bezier(0.16,1,0.3,1), border-color 0.25s ease, box-shadow 0.36s ease, opacity 0.25s ease;
-      box-shadow: 0 20px 44px -20px rgba(0,0,0,0.75);
-    }
-    .marquee-track.has-focus .sc-card:not(:hover) { opacity: 0.46; }
-    .sc-card:hover {
-      --sc: 1.07;
-      --ty: -8px;
-      z-index: 20;
-      border-color: var(--gold-line);
-      box-shadow: 0 30px 64px -18px rgba(0,0,0,0.85), 0 0 28px -10px rgba(201,169,110,0.35);
-    }
-    .sc-chrome {
-      height: 34px;
-      padding-inline: 12px;
-      background: #0D0D10;
-      border-bottom: 1px solid var(--border-dark);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .sc-dots { display: flex; gap: 5px; }
-    .sc-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(163,158,147,0.35); }
-    .sc-badge {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      font-weight: 500;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      color: var(--gold-bright);
-      border: 1px solid var(--gold-line);
-    }
-    .sc-badge-real {
-      background: var(--gold-soft);
-      color: var(--gold-bright);
-      border: 1px solid var(--gold-line);
-    }
-    .sc-live {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      color: var(--text-subtle-dark);
-    }
-    .sc-card:hover .sc-live { color: var(--neon-cyan); }
-    .sc-media {
-      position: relative;
-      width: 100%;
       aspect-ratio: 16 / 10;
-      background: #08090C;
+      border-radius: 2px;
       overflow: hidden;
+      background: #0A0A0A;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: border-color 0.2s ease;
     }
-    .sc-media img, .sc-media video {
+    .work-item:hover .work-frame { border-color: rgba(255, 255, 255, 0.36); }
+    .work-frame img, .work-frame video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      object-position: top center;
     }
-    .sc-media video { opacity: 0; transition: opacity 0.32s ease; }
-    .sc-card.is-playing video, .sc-card:hover video { opacity: 1; }
-    .sc-sheen {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(240px circle at var(--sx, 50%) var(--sy, 50%), rgba(255,255,255,0.18), transparent 65%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-    .sc-card:hover .sc-sheen { opacity: 1; }
-    .sc-foot {
-      padding: 15px 18px;
+    .work-frame video { opacity: 0; transition: opacity 0.3s ease; }
+    .work-item.is-playing video, .work-item:hover video { opacity: 1; }
+    .work-meta {
+      margin-top: 16px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 12px;
     }
-    .sc-foot h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 500; color: var(--text-light); }
-    .sc-foot span { font-size: 0.78rem; color: var(--text-muted-dark); }
-    .sc-go { font-family: var(--font-mono); font-size: 0.74rem; color: var(--gold-bright) !important; white-space: nowrap; }
+    .work-meta h3 { font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.015em; }
+    .work-meta span { display: block; margin-top: 3px; font-size: 0.875rem; color: #A1A1AA; }
+    .work-go { font-family: var(--font-mono); font-size: 0.78rem !important; color: #A1A1AA !important; white-space: nowrap; }
+    .work-item:hover .work-go { color: #FFFFFF !important; }
 
-    /* Grids */
-    .section-head {
-      margin-top: 48px;
-      margin-bottom: 18px;
+    .index-table { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+    .index-row {
+      display: grid;
+      grid-template-columns: 160px minmax(200px, 1fr) minmax(0, 1.4fr) auto;
+      align-items: center;
+      gap: 24px;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .index-tag { font-family: var(--font-mono); font-size: 0.74rem; color: #8A8A93; text-transform: uppercase; letter-spacing: 0.06em; }
+    .index-row strong { font-size: 1rem; font-weight: 500; color: #FFFFFF; }
+    .index-desc { font-size: 0.9rem; color: #A1A1AA; }
+    .index-go { font-family: var(--font-mono); font-size: 0.78rem; color: #A1A1AA; white-space: nowrap; transition: color 0.18s ease; }
+    .index-row:hover .index-go { color: #FFFFFF; }
+
+    .portal-footer {
+      padding: 40px 0 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
       flex-wrap: wrap;
-      gap: 10px;
-    }
-    .section-head h3 {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .section-head span {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-muted-dark);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .card {
-      background: var(--bg-dark-elevated);
-      border: 1px solid var(--border-dark);
-      border-radius: 16px;
-      padding: 22px;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold-line);
-    }
-    .card-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-    .card h4 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 500; }
-    .card p { font-size: 0.88rem; color: var(--text-muted-dark); flex: 1; }
-    .card-open {
-      margin-top: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--gold-bright);
+      gap: 12px;
+      font-size: 0.8125rem;
+      color: #737373;
     }
 
     .toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: #12141A;
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      color: #A7F3D0;
-      padding: 11px 18px;
-      border-radius: 10px;
+      background: #0A0A0A;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 4px;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       opacity: 0;
       transform: translateY(8px);
       transition: opacity 0.2s ease, transform 0.2s ease;
       pointer-events: none;
-      z-index: 50;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr; }
+      .works-grid { grid-template-columns: 1fr; }
+      .index-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
     }
-    @media (max-width: 640px) {
-      .sc-card { width: 300px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .marquee-track { animation: none; }
+    @media (max-width: 520px) {
+      .container { width: calc(100% - 32px); }
+      .hero { padding: 64px 0 56px; }
+      .draft-note { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
-
   <div class="container">
     <header class="topbar">
-      <img src="assets/logos/captan-logo-horizontal-light.svg" alt="CAPTAN" style="height:26px;" />
+      <a href="website/index.html" class="brand" aria-label="CAPTAN">
+        <svg width="18" height="18" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M14 6H42V14H15V22.5H6V14L14 6Z" fill="#FFFFFF" />
+          <path d="M6 25.5H15V34H42V42H14L6 34V25.5Z" fill="#FFFFFF" />
+          <path d="M23 20H35L39 24L35 28H23V20Z" fill="#FFFFFF" />
+        </svg>
+        <span>CAPTAN</span>
+      </a>
       <div class="topbar-right">
-        <span class="draft-pill">● ENTWURF · NAME &amp; LOGO ANPASSBAR</span>
-        <button class="copy-btn" id="copyUrlBtn" type="button">Link kopieren</button>
+        <span class="draft-note">ENTWURF · NAME &amp; LOGO ANPASSBAR</span>
+        <button class="btn-outline-sm" id="copyUrlBtn" type="button">Link kopieren</button>
       </div>
     </header>
 
     <section class="hero">
-      <h1>Marken- &amp; Website-<em>Vorschau</em></h1>
+      <span class="hero-kicker">ZENTRALE VORSCHAU · DREI FOKUSSIERTE SEITEN</span>
+      <h1>Marken- &amp; Website-Übersicht.</h1>
       <p>
-        Zentrale Übersicht der neuen Webdesign-Agentur für lokale Unternehmen: vollständige Agentur-Website, interaktiver 3D Live-Showcase umgesetzter Projekte, Branchen-Konzeptstudien und das Website-Studio für 96 Branchen.
+        Zentrale Übersicht der Webdesign-Agentur für lokale Unternehmen: minimalistische Agentur-Startseite, 96 Branchen-Konzepte, visuelles Website-Studio sowie alle Marken- und Druckunterlagen.
       </p>
-
-      <div class="featured-card">
-        <div>
-          <span class="featured-kicker">01 / DREI FOKUSSIERTE SEITEN · CHAMPAGNE OBSIDIAN</span>
-          <h2>CAPTAN Plattform öffnen</h2>
-          <p>Ruhige 7-Sektionen-Startseite im Champagne-Obsidian-Designsystem, separater Branchen-Katalog (96 Konzepte + Vorher/Nachher) und dediziertes Drag-&amp;-Drop Website-Studio mit Effekt-Bibliothek.</p>
-        </div>
-        <div class="featured-actions">
-          <a class="btn-primary" href="website/index.html">Website →</a>
-          <a class="btn-secondary" href="website/branchen.html">Branchen (96)</a>
-          <a class="btn-secondary" href="website/studio.html">Studio</a>
-        </div>
+      <div class="hero-actions">
+        <a class="btn-solid" href="website/index.html">Agentur-Website öffnen →</a>
+        <a class="btn-outline" href="website/branchen.html">96 Branchen-Konzepte</a>
+        <a class="btn-outline" href="website/studio.html">Website-Studio</a>
       </div>
     </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>Ausgewählte Live-Projekte</h2>
+        <span>01 / REFERENZEN &amp; SHOWCASES</span>
+      </div>
+      <div class="works-grid">
+        <a href="website/projects/lavanta-market/index.html" target="_blank" rel="noopener" class="work-item" data-portal-video>
+          <div class="work-frame">
+            <img src="assets/previews/lavanta-market-poster.jpg" alt="Lavanta Markt &amp; Paket" loading="lazy" />
+            <video src="assets/previews/lavanta-market-preview.mp4" poster="assets/previews/lavanta-market-poster.jpg" muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="work-meta">
+            <div>
+              <h3>Lavanta Markt &amp; Paket</h3>
+              <span>Gailingen · Einzelhandel</span>
+            </div>
+            <span class="work-go">Live ↗</span>
+          </div>
+        </a>
+
+        <a href="website/projects/atelier-kraft/index.html" target="_blank" rel="noopener" class="work-item" data-portal-video>
+          <div class="work-frame">
+            <img src="assets/previews/atelier-kraft-poster.jpg" alt="Atelier KRAFT Stuttgart" loading="lazy" />
+            <video src="assets/previews/atelier-kraft-preview.mp4" poster="assets/previews/atelier-kraft-poster.jpg" muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="work-meta">
+            <div>
+              <h3>Atelier KRAFT Stuttgart</h3>
+              <span>Stuttgart · Architektur &amp; Innenausbau</span>
+            </div>
+            <span class="work-go">Live ↗</span>
+          </div>
+        </a>
+
+        <a href="website/projects/autohaus-brenner/index.html" target="_blank" rel="noopener" class="work-item" data-portal-video>
+          <div class="work-frame">
+            <img src="assets/previews/autohaus-brenner-poster.jpg" alt="Brenner Kfz-Technik" loading="lazy" />
+            <video src="assets/previews/autohaus-brenner-preview.mp4" poster="assets/previews/autohaus-brenner-poster.jpg" muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="work-meta">
+            <div>
+              <h3>Brenner Kfz-Technik</h3>
+              <span>Leonberg · Meisterwerkstatt</span>
+            </div>
+            <span class="work-go">Live ↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>Konzept-Studien &amp; Marken-Unterlagen</h2>
+        <span>02 / DEMOS, STUDIO &amp; DOKUMENTE</span>
+      </div>
+      <div class="index-table">
+        <a class="index-row" href="website/demos/weber-sanitaer.html">
+          <span class="index-tag">Konzept 01</span>
+          <strong>Weber Sanitär &amp; Heizung</strong>
+          <span class="index-desc">Meisterbetrieb in Gerlingen mit 24h Notdienst-Fokus</span>
+          <span class="index-go">Öffnen →</span>
+        </a>
+        <a class="index-row" href="website/demos/osteria-vela.html">
+          <span class="index-tag">Konzept 02</span>
+          <strong>Osteria Vela (Stuttgart)</strong>
+          <span class="index-desc">Restaurant-Website mit mobiler Abendkarte &amp; Reservierung</span>
+          <span class="index-go">Öffnen →</span>
+        </a>
+        <a class="index-row" href="website/demos/praxis-keller.html">
+          <span class="index-tag">Konzept 03</span>
+          <strong>Zahnarztpraxis Dr. Keller</strong>
+          <span class="index-desc">Ruhige, strukturierte Patientenführung für Praxen in Leonberg</span>
+          <span class="index-go">Öffnen →</span>
+        </a>
+        <a class="index-row" href="brand-guidelines.html">
+          <span class="index-tag">Brand Book</span>
+          <strong>Brand Guidelines</strong>
+          <span class="index-desc">Logo-Varianten, Hintergrund-Tester, Farbwerte und Typografie</span>
+          <span class="index-go">Ansehen →</span>
+        </a>
+        <a class="index-row" href="templates/visitenkarte.html">
+          <span class="index-tag">Print · 85 × 55 mm</span>
+          <strong>Zweiseitige Visitenkarte</strong>
+          <span class="index-desc">Druckfertige Visitenkarte mit editierbarer Rückseite und PDF-Export</span>
+          <span class="index-go">Ansehen →</span>
+        </a>
+        <a class="index-row" href="templates/website-audit-report.html">
+          <span class="index-tag">Kunden-Check</span>
+          <strong>Website-Check PDF-Report</strong>
+          <span class="index-desc">A4-Kurzanalyse zur Aufdeckung von Mobil- und SSL-Fehlern</span>
+          <span class="index-go">Ansehen →</span>
+        </a>
+        <a class="index-row" href="templates/angebot-und-rechnung.html">
+          <span class="index-tag">Finanzen · § 19 UStG</span>
+          <strong>Angebot &amp; Rechnung</strong>
+          <span class="index-desc">Interaktiver A4-Generator mit Live-Berechnung</span>
+          <span class="index-go">Ansehen →</span>
+        </a>
+        <a class="index-row" href="assets/export-png.html">
+          <span class="index-tag">Logo-Export</span>
+          <strong>1-Klick PNG-Exporter</strong>
+          <span class="index-desc">Logos und Social-Media-Banner lokal als PNG herunterladen</span>
+          <span class="index-go">Öffnen →</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="portal-footer">
+      <span>© 2027 CAPTAN — Webdesign &amp; Digitale Präsenz</span>
+      <span>Gerlingen · Stuttgart · kontakt@bycaptan.de</span>
+    </footer>
   </div>
 
-  <!-- ======================================================================
-       SECTION 1: 3D LIVE-SHOWCASE (NUR VOLLSTÄNDIGE REFERENZ-PROJEKTE)
-       ====================================================================== -->
-  <section class="showcase-band" aria-label="3D Live-Showcase">
-    <div class="container">
-      <div class="showcase-top">
-        <div>
-          <h3>3D Live-Showcase (Ausgewählte Projekte)</h3>
-          <p>Fahren Sie mit der Maus über eine Karte – sie vergrößert sich in 3D und spielt die Video-Vorschau ab. Ein Klick öffnet die vollständige Website.</p>
-        </div>
-        <div class="sc-controls">
-          <button type="button" class="sc-btn" id="panelScPrev" aria-label="Nach links">←</button>
-          <button type="button" class="sc-btn" id="panelScToggle" aria-pressed="false">❚❚ Pause</button>
-          <button type="button" class="sc-btn" id="panelScNext" aria-label="Nach rechts">→</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="marquee-viewport" id="panelMarqueeViewport">
-      <div class="marquee-track" id="panelMarqueeTrack">
-        <div class="marquee-group">
-          <a href="website/projects/lavanta-market/index.html" target="_blank" rel="noopener" class="sc-card" data-panel-tilt>
-            <div class="sc-chrome">
-              <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge sc-badge-real">REALPROJEKT</span>
-              <span class="sc-live">● VIDEO</span>
-            </div>
-            <div class="sc-media">
-              <img src="assets/previews/lavanta-market-poster.jpg" alt="Lavanta Markt &amp; Paket" loading="lazy" />
-              <video src="assets/previews/lavanta-market-preview.mp4" poster="assets/previews/lavanta-market-poster.jpg" muted loop playsinline preload="metadata"></video>
-              <div class="sc-sheen" aria-hidden="true"></div>
-            </div>
-            <div class="sc-foot">
-              <div>
-                <h4>Lavanta Markt &amp; Paket</h4>
-                <span>Gailingen am Hochrhein · Einzelhandel</span>
-              </div>
-              <span class="sc-go">Öffnen ↗</span>
-            </div>
-          </a>
-
-          <a href="website/projects/atelier-kraft/index.html" target="_blank" rel="noopener" class="sc-card" data-panel-tilt>
-            <div class="sc-chrome">
-              <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge sc-badge-real">SHOWCASE-PROJEKT</span>
-              <span class="sc-live">● VIDEO</span>
-            </div>
-            <div class="sc-media">
-              <img src="assets/previews/atelier-kraft-poster.jpg" alt="Atelier KRAFT Architektur" loading="lazy" />
-              <video src="assets/previews/atelier-kraft-preview.mp4" poster="assets/previews/atelier-kraft-poster.jpg" muted loop playsinline preload="metadata"></video>
-              <div class="sc-sheen" aria-hidden="true"></div>
-            </div>
-            <div class="sc-foot">
-              <div>
-                <h4>Atelier KRAFT</h4>
-                <span>Stuttgart · Architektur &amp; Innenausbau</span>
-              </div>
-              <span class="sc-go">Öffnen ↗</span>
-            </div>
-          </a>
-
-          <a href="website/projects/autohaus-brenner/index.html" target="_blank" rel="noopener" class="sc-card" data-panel-tilt>
-            <div class="sc-chrome">
-              <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge sc-badge-real">SHOWCASE-PROJEKT</span>
-              <span class="sc-live">● VIDEO</span>
-            </div>
-            <div class="sc-media">
-              <img src="assets/previews/autohaus-brenner-poster.jpg" alt="Brenner Kfz-Meisterbetrieb" loading="lazy" />
-              <video src="assets/previews/autohaus-brenner-preview.mp4" poster="assets/previews/autohaus-brenner-poster.jpg" muted loop playsinline preload="metadata"></video>
-              <div class="sc-sheen" aria-hidden="true"></div>
-            </div>
-            <div class="sc-foot">
-              <div>
-                <h4>Brenner Kfz-Technik</h4>
-                <span>Leonberg · Kfz-Meisterbetrieb</span>
-              </div>
-              <span class="sc-go">Öffnen ↗</span>
-            </div>
-          </a>
-        </div>
-
-        <div class="marquee-group" aria-hidden="true">
-          <a href="website/projects/lavanta-market/index.html" target="_blank" rel="noopener" class="sc-card" tabindex="-1" data-panel-tilt>
-            <div class="sc-chrome">
-              <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge sc-badge-real">REALPROJEKT</span>
-              <span class="sc-live">● VIDEO</span>
-            </div>
-            <div class="sc-media">
-              <img src="assets/previews/lavanta-market-poster.jpg" alt="" loading="lazy" />
-              <video src="assets/previews/lavanta-market-preview.mp4" poster="assets/previews/lavanta-market-poster.jpg" muted loop playsinline preload="metadata"></video>
-              <div class="sc-sheen" aria-hidden="true"></div>
-            </div>
-            <div class="sc-foot">
-              <div>
-                <h4>Lavanta Markt &amp; Paket</h4>
-                <span>Gailingen am Hochrhein · Einzelhandel</span>
-              </div>
-              <span class="sc-go">Öffnen ↗</span>
-            </div>
-          </a>
-
-          <a href="website/projects/atelier-kraft/index.html" target="_blank" rel="noopener" class="sc-card" tabindex="-1" data-panel-tilt>
-            <div class="sc-chrome">
-              <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge sc-badge-real">SHOWCASE-PROJEKT</span>
-              <span class="sc-live">● VIDEO</span>
-            </div>
-            <div class="sc-media">
-              <img src="assets/previews/atelier-kraft-poster.jpg" alt="" loading="lazy" />
-              <video src="assets/previews/atelier-kraft-preview.mp4" poster="assets/previews/atelier-kraft-poster.jpg" muted loop playsinline preload="metadata"></video>
-              <div class="sc-sheen" aria-hidden="true"></div>
-            </div>
-            <div class="sc-foot">
-              <div>
-                <h4>Atelier KRAFT</h4>
-                <span>Stuttgart · Architektur &amp; Innenausbau</span>
-              </div>
-              <span class="sc-go">Öffnen ↗</span>
-            </div>
-          </a>
-
-          <a href="website/projects/autohaus-brenner/index.html" target="_blank" rel="noopener" class="sc-card" tabindex="-1" data-panel-tilt>
-            <div class="sc-chrome">
-              <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge sc-badge-real">SHOWCASE-PROJEKT</span>
-              <span class="sc-live">● VIDEO</span>
-            </div>
-            <div class="sc-media">
-              <img src="assets/previews/autohaus-brenner-poster.jpg" alt="" loading="lazy" />
-              <video src="assets/previews/autohaus-brenner-preview.mp4" poster="assets/previews/autohaus-brenner-poster.jpg" muted loop playsinline preload="metadata"></video>
-              <div class="sc-sheen" aria-hidden="true"></div>
-            </div>
-            <div class="sc-foot">
-              <div>
-                <h4>Brenner Kfz-Technik</h4>
-                <span>Leonberg · Kfz-Meisterbetrieb</span>
-              </div>
-              <span class="sc-go">Öffnen ↗</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       SECTION 2: BRANCHEN-KONZEPT-STUDIEN (SAUBER GETRENNT VOM 3D SHOWCASE)
-       ====================================================================== -->
-  <div class="container">
-    <div class="section-head">
-      <h3>Branchen-Konzept-Studien</h3>
-      <span>3 SEPARATE DESIGN-STUDIEN</span>
-    </div>
-    <section class="grid">
-      <a class="card" href="website/demos/weber-sanitaer.html">
-        <span class="card-kicker">Konzept 01 · Handwerk</span>
-        <h4>Weber Sanitär &amp; Heizung</h4>
-        <p>Vertrauensstarker Auftritt für Meisterbetriebe in Gerlingen mit 24h Notdienst-Fokus.</p>
-        <span class="card-open">Konzept-Demo öffnen →</span>
-      </a>
-      <a class="card" href="website/demos/osteria-vela.html">
-        <span class="card-kicker">Konzept 02 · Gastronomie</span>
-        <h4>Osteria Vela (Stuttgart)</h4>
-        <p>Atmosphärische Restaurant-Website ohne PDF-Chaos – mobil lesbare Karte &amp; Reservierung.</p>
-        <span class="card-open">Konzept-Demo öffnen →</span>
-      </a>
-      <a class="card" href="website/demos/praxis-keller.html">
-        <span class="card-kicker">Konzept 03 · Medizin</span>
-        <h4>Zahnarztpraxis Dr. Keller</h4>
-        <p>Ruhige, vertrauensbildende Patientenführung für Praxen in Leonberg.</p>
-        <span class="card-open">Konzept-Demo öffnen →</span>
-      </a>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 3: BRANCHEN-BIBLIOTHEK & MARKEN-IDENTITÄT
-         ====================================================================== -->
-    <div class="section-head">
-      <h3>Branchen-Bibliothek, Konfigurator &amp; Markenunterlagen</h3>
-      <span>KOMPLETTES MARKENPAKET</span>
-    </div>
-    <section class="grid">
-      <a class="card" href="website/index.html#motion-studio">
-        <span class="card-kicker">Neu · 20 Live-Komponenten</span>
-        <h4>Aceternity-Style UI &amp; Shader-Studio</h4>
-        <p>Vortex-Partikel, Wavy Shader, Collision Beams, 3D-Globus, Evervault Cipher, Kristall-Lupe &amp; Dynamic Island auf großer Bühne testen.</p>
-        <span class="card-open">Studio öffnen →</span>
-      </a>
-      <a class="card" href="website/index.html#konfigurator">
-        <span class="card-kicker">Odoo-Style · 24 Bausteine</span>
-        <h4>Drag-&amp;-Drop Baukasten &amp; Bestellung</h4>
-        <p>Sektionen per Drag &amp; Drop auf die Live-Leinwand ziehen, Texte direkt bearbeiten und A4-Projekt-Dossier erstellen.</p>
-        <span class="card-open">Baukasten öffnen →</span>
-      </a>
-      <a class="card" href="brand-guidelines.html">
-        <span class="card-kicker">Brand Book</span>
-        <h4>Brand Guidelines</h4>
-        <p>Logo-Varianten, Hintergrund-Tester, kopierbare Farbwerte und Typografie-System.</p>
-        <span class="card-open">Ansehen →</span>
-      </a>
-      <a class="card" href="templates/visitenkarte.html">
-        <span class="card-kicker">Print (85 × 55 mm)</span>
-        <h4>Zweiseitige Visitenkarte</h4>
-        <p>Druckfertige Visitenkarte mit editierbarer Rückseite und PDF-Export.</p>
-        <span class="card-open">Ansehen →</span>
-      </a>
-      <a class="card" href="templates/website-audit-report.html">
-        <span class="card-kicker">Kunden-Check</span>
-        <h4>Website-Check PDF-Report</h4>
-        <p>A4-Kurzanalyse zur direkten Aufdeckung von Mobil- und SSL-Fehlern bei Bestandskunden.</p>
-        <span class="card-open">Ansehen →</span>
-      </a>
-      <a class="card" href="templates/angebot-und-rechnung.html">
-        <span class="card-kicker">Finanzen (§ 19 UStG)</span>
-        <h4>Angebot &amp; Rechnung</h4>
-        <p>Interaktiver A4-Generator mit Live-Berechnung für Angebote und Rechnungen.</p>
-        <span class="card-open">Ansehen →</span>
-      </a>
-      <a class="card" href="assets/export-png.html">
-        <span class="card-kicker">Logo-Export</span>
-        <h4>1-Klick PNG-Exporter</h4>
-        <p>Logos und Social-Media-Banner lokal als hochauflösende PNG-Dateien herunterladen.</p>
-        <span class="card-open">Öffnen →</span>
-      </a>
-    </section>
-  </div>
-
-  <div class="toast" id="toast">Link in die Zwischenablage kopiert!</div>
+  <div class="toast" id="toast">Link in die Zwischenablage kopiert</div>
 
   <script>
     const btn = document.getElementById('copyUrlBtn');
     const toast = document.getElementById('toast');
     let timer;
-    btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-      } catch (_) {}
+    btn?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(window.location.href); } catch (_) {}
       toast.classList.add('show');
       clearTimeout(timer);
       timer = setTimeout(() => toast.classList.remove('show'), 2000);
     });
-
-    (function initPanelShowcase() {
-      const vp = document.getElementById('panelMarqueeViewport');
-      const tr = document.getElementById('panelMarqueeTrack');
-      const tg = document.getElementById('panelScToggle');
-      const prev = document.getElementById('panelScPrev');
-      const next = document.getElementById('panelScNext');
-      if (!vp || !tr) return;
-
-      let paused = false;
-      const sync = (hov) => {
-        tr.classList.toggle('is-paused', paused || hov);
-        tr.classList.toggle('has-focus', hov);
-      };
-
-      if (tg) {
-        tg.addEventListener('click', () => {
-          paused = !paused;
-          tg.textContent = paused ? '▶ Weiter' : '❚❚ Pause';
-          tg.setAttribute('aria-pressed', String(paused));
-          sync(false);
-        });
-      }
-
-      if (prev && next) {
-        let nudge = 0;
-        const go = (d) => {
-          nudge = Math.max(-380, Math.min(380, nudge + d));
-          tr.style.marginLeft = `${nudge}px`;
-        };
-        prev.addEventListener('click', () => go(240));
-        next.addEventListener('click', () => go(-240));
-      }
-
-      tr.querySelectorAll('[data-panel-tilt]').forEach((card) => {
-        const vid = card.querySelector('video');
-        card.addEventListener('pointerenter', () => {
-          sync(true);
-          if (vid) {
-            card.classList.add('is-playing');
-            vid.play().catch(() => {});
-          }
-        });
-        card.addEventListener('pointermove', (e) => {
-          if (e.pointerType === 'touch') return;
-          const r = card.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width;
-          const py = (e.clientY - r.top) / r.height;
-          card.style.setProperty('--rx', `${((0.5 - py) * 11).toFixed(2)}deg`);
-          card.style.setProperty('--ry', `${((px - 0.5) * 11).toFixed(2)}deg`);
-          card.style.setProperty('--sx', `${(px * 100).toFixed(1)}%`);
-          card.style.setProperty('--sy', `${(py * 100).toFixed(1)}%`);
-        });
-        card.addEventListener('pointerleave', () => {
-          card.style.setProperty('--rx', '0deg');
-          card.style.setProperty('--ry', '0deg');
-          if (vid) {
-            card.classList.remove('is-playing');
-            vid.pause();
-            vid.currentTime = 0;
-          }
-          sync(false);
-        });
+    document.querySelectorAll('[data-portal-video]').forEach((item) => {
+      const vid = item.querySelector('video');
+      if (!vid) return;
+      item.addEventListener('pointerenter', () => {
+        item.classList.add('is-playing');
+        vid.play().catch(() => {});
       });
-    })();
+      item.addEventListener('pointerleave', () => {
+        item.classList.remove('is-playing');
+        vid.pause();
+        vid.currentTime = 0;
+      });
+    });
   </script>
 </body>
 </html>

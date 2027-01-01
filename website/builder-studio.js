@@ -2,7 +2,7 @@
    CAPTAN — Odoo-Style 3-Panel Drag-and-Drop Website Builder & Order Studio
    24 Draggable & Clickable Visual Sections · 9 Industry Starter Presets ·
    Inline Text Editing · Desktop/Tablet/Mobil Canvas · § 19 UStG Live Quote ·
-   Real Multi-Channel Order Checkout (CAP-2026-XXXX + A4 PDF Dossier + WA/Mail)
+   Real Multi-Channel Order Checkout (CAP-YYYY-XXXX + A4 PDF Dossier + WA/Mail)
    ========================================================================== */
 
 (function () {
@@ -11,7 +11,7 @@
     {
       type: 'hero-vortex',
       cat: 'Hero & Shader',
-      icon: '🌀',
+      icon: '01',
       label: 'Vortex Partikel-Hero',
       tag: 'Shader +180 €',
       premium: 180,
@@ -25,7 +25,7 @@
     {
       type: 'hero-split',
       cat: 'Hero & Shader',
-      icon: '◧',
+      icon: '02',
       label: 'Split-Screen Business-Hero',
       tag: 'Basis Inkl.',
       premium: 0,
@@ -39,7 +39,7 @@
     {
       type: 'hero-lamp',
       cat: 'Hero & Shader',
-      icon: '✦',
+      icon: '03',
       label: 'Lamp Spotlight Editorial-Hero',
       tag: 'Motion Inkl.',
       premium: 0,
@@ -53,7 +53,7 @@
     {
       type: 'hero-emergency',
       cat: 'Hero & Shader',
-      icon: '☎',
+      icon: '04',
       label: '24h Notdienst & Sofort-Anruf',
       tag: 'Handwerk Inkl.',
       premium: 0,
@@ -61,13 +61,13 @@
         badge: '24/7 SOFORTHILFE VOR ORT',
         title: 'In 45 Minuten bei Ihnen – sauber & zum Festpreis.',
         sub: 'Direkter Klick-Anruf für eilige Kunden in Gerlingen, Leonberg, Ditzingen und Stuttgart.',
-        cta: '☎ 07156 / 000 000 anrufen'
+        cta: '07156 / 000 000 anrufen'
       }
     },
     {
       type: 'hero-showcase',
       cat: 'Hero & Shader',
-      icon: '▣',
+      icon: '05',
       label: '3D Perspektiv-Showcase Hero',
       tag: '3D +180 €',
       premium: 180,
@@ -83,19 +83,19 @@
     {
       type: 'content-bento',
       cat: 'Inhalte & Bento',
-      icon: '⊞',
+      icon: '06',
       label: 'Asymmetrisches Bento-Gitter',
-      tag: 'Anti-Slop Inkl.',
+      tag: 'Struktur Inkl.',
       premium: 0,
       defaults: {
         title: 'Unsere Leistungen im klaren Überblick',
-        sub: 'Vier strukturierte Bento-Kacheln statt endloser Textwände.'
+        sub: 'Vier strukturierte Leistungsfelder statt endloser Textwände.'
       }
     },
     {
       type: 'content-before-after',
       cat: 'Inhalte & Bento',
-      icon: '⇄',
+      icon: '07',
       label: 'Vorher / Nachher Vergleich',
       tag: 'Interaktiv Inkl.',
       premium: 0,
@@ -107,7 +107,7 @@
     {
       type: 'content-team',
       cat: 'Inhalte & Bento',
-      icon: '👥',
+      icon: '08',
       label: 'Team, Meisterbrief & Werte',
       tag: 'Vertrauen Inkl.',
       premium: 0,
@@ -119,9 +119,9 @@
     {
       type: 'content-process',
       cat: 'Inhalte & Bento',
-      icon: '⇣',
+      icon: '09',
       label: '4-Schritte Ablauf-Timeline',
-      tag: 'Tracing Beam',
+      tag: 'Ablauf Inkl.',
       premium: 0,
       defaults: {
         title: 'In 4 klaren Schritten zum Ergebnis',
@@ -131,13 +131,13 @@
     {
       type: 'content-stats',
       cat: 'Inhalte & Bento',
-      icon: '📊',
+      icon: '10',
       label: 'Zahlen-Ticker & Google-Trust',
       tag: 'Conversion',
       premium: 0,
       defaults: {
         title: 'Zahlen, auf die Sie sich verlassen können',
-        sub: '4,9★ Google-Schnitt · 18+ Jahre Erfahrung · < 0,8 s Ladezeit'
+        sub: '4,9 Google-Schnitt · 18+ Jahre Erfahrung · < 0,8 s Ladezeit'
       }
     },
 
@@ -145,7 +145,7 @@
     {
       type: 'industry-menu',
       cat: 'Branchen-Module',
-      icon: '📋',
+      icon: '11',
       label: 'Digitale Speise- & Preisliste',
       tag: 'Modul +160 €',
       premium: 160,
@@ -157,7 +157,7 @@
     {
       type: 'industry-booking',
       cat: 'Branchen-Module',
-      icon: '📅',
+      icon: '12',
       label: 'Online-Termin & Wunschzeit',
       tag: 'Modul +140 €',
       premium: 140,
@@ -169,7 +169,7 @@
     {
       type: 'industry-calculator',
       cat: 'Branchen-Module',
-      icon: '🧮',
+      icon: '13',
       label: 'Interaktiver Preis-Rechner',
       tag: 'Modul +180 €',
       premium: 180,
@@ -181,7 +181,7 @@
     {
       type: 'industry-gallery',
       cat: 'Branchen-Module',
-      icon: '🖼',
+      icon: '14',
       label: 'Projekt- & Showroom-Galerie',
       tag: 'Filterbar Inkl.',
       premium: 0,
@@ -193,8 +193,8 @@
     {
       type: 'industry-reviews',
       cat: 'Branchen-Module',
-      icon: '★',
-      label: '3D Google-Bewertungen (4,9★)',
+      icon: '15',
+      label: 'Google-Bewertungen (4,9)',
       tag: 'Social Proof',
       premium: 0,
       defaults: {
@@ -205,7 +205,7 @@
     {
       type: 'industry-faq',
       cat: 'Branchen-Module',
-      icon: '❓',
+      icon: '16',
       label: 'FAQ-Akkordeon (Antworten)',
       tag: 'SEO-Schema',
       premium: 0,
@@ -219,43 +219,43 @@
     {
       type: 'motion-beam',
       cat: 'Motion & 3D',
-      icon: '⚡',
+      icon: '17',
       label: 'Animated Conversion-Beam',
-      tag: 'Magic UI',
+      tag: 'Motion Inkl.',
       premium: 0,
       defaults: {
         title: 'Von der Google-Suche direkt zur Anfrage',
-        sub: 'Animierte Lichtbahnen visualisieren Ihren digitalen Kundengewinnungs-Prozess.'
+        sub: 'Animierte Linien visualisieren Ihren digitalen Kundengewinnungs-Prozess.'
       }
     },
     {
       type: 'motion-3d-card',
       cat: 'Motion & 3D',
-      icon: '💎',
-      label: '3D Hologramm- & Gutschein-Karte',
+      icon: '18',
+      label: '3D Perspektiv- & Gutschein-Karte',
       tag: '3D +180 €',
       premium: 180,
       defaults: {
         title: 'Exklusives Angebot & 3D-Highlight',
-        sub: 'Fühlbare Perspektive und Lichtreflexe auf jedem Desktop & Smartphone.'
+        sub: 'Fühlbare Perspektive auf jedem Desktop & Smartphone.'
       }
     },
     {
       type: 'motion-physics',
       cat: 'Motion & 3D',
-      icon: '🫧',
+      icon: '19',
       label: '2D Physik-Badges & Tag-Wolke',
       tag: 'Physik +180 €',
       premium: 180,
       defaults: {
-        title: 'Unsere Stärken zum Anfassen',
-        sub: 'Interaktive Leistungs-Tags mit spielerischer Physik-Anmutung.'
+        title: 'Unsere Stärken im Überblick',
+        sub: 'Interaktive Leistungs-Tags mit präziser Reaktion.'
       }
     },
     {
       type: 'motion-marquee',
       cat: 'Motion & 3D',
-      icon: '∞',
+      icon: '20',
       label: 'Endlose Regional- & Marken-Leiste',
       tag: 'Marquee Inkl.',
       premium: 0,
@@ -269,7 +269,7 @@
     {
       type: 'contact-form',
       cat: 'Kontakt & Recht',
-      icon: '✉',
+      icon: '21',
       label: 'Anfrageformular & Rückruf',
       tag: 'DSGVO Inkl.',
       premium: 0,
@@ -281,7 +281,7 @@
     {
       type: 'contact-map',
       cat: 'Kontakt & Recht',
-      icon: '📍',
+      icon: '22',
       label: 'Standort, Anfahrt & Öffnungszeiten',
       tag: 'Local SEO',
       premium: 0,
@@ -293,7 +293,7 @@
     {
       type: 'contact-dock',
       cat: 'Kontakt & Recht',
-      icon: '📱',
+      icon: '23',
       label: 'Sticky WhatsApp- & Anruf-Dock',
       tag: 'Mobile UX',
       premium: 0,
@@ -305,7 +305,7 @@
     {
       type: 'contact-footer',
       cat: 'Kontakt & Recht',
-      icon: '⚖',
+      icon: '24',
       label: 'DSGVO-Footer & Pflichtseiten',
       tag: '§ 5 DDG Inkl.',
       premium: 0,
@@ -322,7 +322,7 @@
       city: 'Gerlingen / Stuttgart',
       domain: 'weber-sanitaer-gerlingen.de',
       theme: 'obsidian',
-      accent: '#C9A96E',
+      accent: '#FFFFFF',
       font: 'sans',
       blocks: ['hero-emergency', 'content-stats', 'content-bento', 'content-before-after', 'industry-reviews', 'contact-form', 'contact-footer']
     },
@@ -331,7 +331,7 @@
       city: 'Stuttgart-West',
       domain: 'osteria-vela.de',
       theme: 'espresso',
-      accent: '#D4A373',
+      accent: '#E4E4E7',
       font: 'editorial',
       blocks: ['hero-lamp', 'industry-menu', 'industry-booking', 'industry-reviews', 'contact-map', 'contact-footer']
     },
@@ -340,7 +340,7 @@
       city: 'Leonberg / Gerlingen',
       domain: 'praxis-dr-keller.de',
       theme: 'alabaster',
-      accent: '#0F766E',
+      accent: '#18181B',
       font: 'trust',
       blocks: ['hero-split', 'content-bento', 'industry-booking', 'content-team', 'industry-faq', 'contact-map', 'contact-footer']
     },
@@ -349,7 +349,7 @@
       city: 'Leonberg',
       domain: 'brenner-kfz.de',
       theme: 'obsidian',
-      accent: '#D9381E',
+      accent: '#FFFFFF',
       font: 'sans',
       blocks: ['hero-vortex', 'industry-calculator', 'content-bento', 'industry-reviews', 'contact-dock', 'contact-footer']
     },
@@ -358,7 +358,7 @@
       city: 'Stuttgart',
       domain: 'atelier-kraft.de',
       theme: 'alabaster',
-      accent: '#9A5B3A',
+      accent: '#18181B',
       font: 'editorial',
       blocks: ['hero-showcase', 'industry-gallery', 'content-process', 'content-team', 'contact-form', 'contact-footer']
     },
@@ -367,7 +367,7 @@
       city: 'Stuttgart-Mitte',
       domain: 'lumina-studio.de',
       theme: 'espresso',
-      accent: '#C084FC',
+      accent: '#E4E4E7',
       font: 'editorial',
       blocks: ['hero-lamp', 'industry-menu', 'motion-3d-card', 'industry-booking', 'industry-reviews', 'contact-footer']
     },
@@ -376,7 +376,7 @@
       city: 'Stuttgart / Ditzingen',
       domain: 'kanzlei-berger.de',
       theme: 'alabaster',
-      accent: '#1D4ED8',
+      accent: '#18181B',
       font: 'trust',
       blocks: ['hero-split', 'content-stats', 'content-process', 'industry-faq', 'contact-form', 'contact-footer']
     },
@@ -385,7 +385,7 @@
       city: 'Gailingen / Region',
       domain: 'lavanta-markt.de',
       theme: 'alabaster',
-      accent: '#8367C7',
+      accent: '#18181B',
       font: 'sans',
       blocks: ['hero-split', 'industry-gallery', 'motion-marquee', 'contact-map', 'contact-dock', 'contact-footer']
     },
@@ -394,7 +394,7 @@
       city: 'Stuttgart / DACH',
       domain: 'nexaflow.de',
       theme: 'obsidian',
-      accent: '#C9A96E',
+      accent: '#FFFFFF',
       font: 'sans',
       blocks: ['hero-vortex', 'motion-beam', 'content-bento', 'motion-physics', 'industry-faq', 'contact-form', 'contact-footer']
     },
@@ -403,7 +403,7 @@
       city: 'Gerlingen / Stuttgart',
       domain: 'ihr-betrieb.de',
       theme: 'obsidian',
-      accent: '#C9A96E',
+      accent: '#FFFFFF',
       font: 'sans',
       blocks: []
     }
@@ -483,8 +483,8 @@
       domain: 'weber-sanitaer-gerlingen.de',
       theme: 'obsidian',
       font: 'sans',
-      accent: '#C9A96E',
-      radius: '10px',
+      accent: '#FFFFFF',
+      radius: '6px',
       seo: { name: 'Basis-SEO', price: 0 },
       addons: [],
       blocks: []
@@ -662,7 +662,7 @@
         case 'hero-emergency':
           return `
             <div class="ob-sec ob-sec-emerg">
-              <div class="ob-emerg-top">⚡ 24h NOTDIENST IN ${city.toUpperCase()} · FESTPREIS-GARANTIE</div>
+              <div class="ob-emerg-top">24H NOTDIENST IN ${city.toUpperCase()} · FESTPREIS-GARANTIE</div>
               <div class="ob-sec-split" style="padding:20px 0 0;">
                 <div>
                   <h2 contenteditable="true" data-field="title">${escapeHtml(d.title)}</h2>
@@ -794,9 +794,9 @@
             <div class="ob-sec">
               <h3 contenteditable="true" data-field="title">${escapeHtml(d.title)}</h3>
               <div class="ob-cols-3">
-                <div class="ob-mini-card"><span style="color:#F59E0B;">★★★★★</span><p>„Sehr pünktlich, transparent und top Ergebnis!“</p><small>Kunde aus ${city}</small></div>
-                <div class="ob-mini-card"><span style="color:#F59E0B;">★★★★★</span><p>„Klare Kommunikation von Anfang bis Ende.“</p><small>Google Bewertung</small></div>
-                <div class="ob-mini-card"><span style="color:#F59E0B;">★★★★★</span><p>„Absolute Empfehlung in der Region!“</p><small>Stammkunde</small></div>
+                <div class="ob-mini-card"><span class="ob-stars">★★★★★</span><p>„Sehr pünktlich, transparent und top Ergebnis!“</p><small>Kunde aus ${city}</small></div>
+                <div class="ob-mini-card"><span class="ob-stars">★★★★★</span><p>„Klare Kommunikation von Anfang bis Ende.“</p><small>Google Bewertung</small></div>
+                <div class="ob-mini-card"><span class="ob-stars">★★★★★</span><p>„Absolute Empfehlung in der Region!“</p><small>Stammkunde</small></div>
               </div>
             </div>`;
         case 'industry-faq':
@@ -813,14 +813,14 @@
             <div class="ob-sec">
               <h3 contenteditable="true" data-field="title">${escapeHtml(d.title)}</h3>
               <div class="ob-beam-inline">
-                <span>Google Suche</span><em>━━⚡━━▶</em><strong>${biz}</strong><em>━━⚡━━▶</em><span class="ob-green">Neukunde</span>
+                <span>Google Suche</span><em>────→</em><strong>${biz}</strong><em>────→</em><span class="ob-green">Neukunde</span>
               </div>
             </div>`;
         case 'motion-3d-card':
           return `
             <div class="ob-sec">
               <div class="ob-3d-banner">
-                <span>✦ 3D HOLOGRAMM-HIGHLIGHT</span>
+                <span>01 / 3D PERSPEKTIV-HIGHLIGHT</span>
                 <h3 contenteditable="true" data-field="title">${escapeHtml(d.title)}</h3>
                 <p contenteditable="true" data-field="sub">${escapeHtml(d.sub)}</p>
               </div>
@@ -836,7 +836,7 @@
         case 'motion-marquee':
           return `
             <div class="ob-sec ob-sec-marq">
-              <div class="ob-marq-strip"><span>${city}</span><span>★ 4,9 Google</span><span>${biz}</span><span>Schnelle Termine</span><span>Festpreis-Garantie</span></div>
+              <div class="ob-marq-strip"><span>${city}</span><span>4,9 Google</span><span>${biz}</span><span>Schnelle Termine</span><span>Festpreis-Garantie</span></div>
             </div>`;
         case 'contact-form':
           return `
@@ -856,20 +856,20 @@
                 <p class="ob-sub" contenteditable="true" data-field="sub">${escapeHtml(d.sub)}</p>
                 <small>Mo–Fr: 08:00–18:00 · ${city}</small>
               </div>
-              <div class="ob-map-card">📍 Google Maps · ${city}<br /><small>Route mit 1 Klick starten</small></div>
+              <div class="ob-map-card">Google Maps · ${city}<br /><small>Route mit 1 Klick starten</small></div>
             </div>`;
         case 'contact-dock':
           return `
             <div class="ob-sec" style="text-align:center;">
               <div class="ob-dock-preview">
-                <span>☎ Anruf</span><span>💬 WhatsApp</span><span>📍 Route</span><span>📅 Termin</span>
+                <span>Anruf</span><span>WhatsApp</span><span>Route</span><span>Termin</span>
               </div>
             </div>`;
         case 'contact-footer':
         default:
           return `
             <div class="ob-sec ob-sec-foot">
-              <strong>© 2026 ${biz} · ${city}</strong>
+              <strong>© 2027 ${biz} · ${city}</strong>
               <span>Impressum (§ 5 DDG) · Datenschutz (DSGVO) · ${escapeHtml(state.domain)}</span>
             </div>`;
       }
@@ -935,11 +935,10 @@
       canvasInner.querySelectorAll('[data-ob-vortex]').forEach((cvs) => {
         if (window.CaptanShaders?.mountVortex) {
           const ctrl = window.CaptanShaders.mountVortex(cvs, {
-            particleCount: 220,
-            baseHue: 38,
+            particleCount: 180,
             rangeY: 85,
-            baseSpeed: 0.25,
-            rangeSpeed: 1.1
+            baseSpeed: 0.24,
+            rangeSpeed: 1.0
           });
           activeCanvasShaders.push(ctrl);
         }
@@ -1325,7 +1324,7 @@
         };
         if (!client.name || !client.contact) return;
 
-        const refId = `CAP-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+        const refId = `CAP-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
         const payload = buildOrderPayload(refId, client);
         lastOrder = { refId, client, payload };
 
@@ -1385,10 +1384,6 @@
       };
       const presetKey = catMap[item.category] || 'handwerk';
       loadPreset(presetKey, item.name, 'Gerlingen / Stuttgart');
-      if (item.accent) {
-        state.accent = item.accent;
-        if (customColor) customColor.value = item.accent;
-      }
       if (state.blocks[0]) {
         state.blocks[0].data.title = item.headline;
         state.blocks[0].data.sub = item.sub;

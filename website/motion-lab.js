@@ -33,9 +33,9 @@
       id: 'vortex-canvas',
       label: 'Simplex Vortex',
       source: 'Aceternity UI · Vortex Engine',
-      badge: '60 FPS · Ice-Silver Flow',
+      badge: '60 FPS · Monochrome Flow',
       builderBlock: 'hero-vortex',
-      desc: 'Organischer 3D-Simplex-Noise-Partikelstrom in zurückhaltendem Silber- und Eisblau-Spektrum, der sanft auf den Mauszeiger reagiert.'
+      desc: 'Organischer 3D-Simplex-Noise-Partikelstrom in zurückhaltendem Monochrom-Spektrum, der sanft auf den Mauszeiger reagiert.'
     },
     {
       id: 'dach-globe',
@@ -110,7 +110,7 @@
     function moveIndicator(btn) {
       if (!indicator || !btn) return;
       indicator.style.width = `${btn.offsetWidth}px`;
-      indicator.style.transform = `translateX(${btn.offsetLeft - 5}px)`;
+      indicator.style.transform = `translateX(${btn.offsetLeft}px)`;
     }
 
     function destroyStage() {
@@ -156,31 +156,31 @@
           <svg viewBox="0 0 960 400" fill="none" class="cap-full-canvas" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <radialGradient id="capSpotGrad" cx="35%" cy="18%" r="65%">
-                <stop offset="0%" stop-color="#E6CF9C" stop-opacity="0.16" />
-                <stop offset="45%" stop-color="#C9A96E" stop-opacity="0.06" />
-                <stop offset="100%" stop-color="#08080A" stop-opacity="0" />
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08" />
+                <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.02" />
+                <stop offset="100%" stop-color="#050505" stop-opacity="0" />
               </radialGradient>
-              <linearGradient id="capBeamGradGold" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#C9A96E" stop-opacity="0" />
-                <stop offset="50%" stop-color="#E6CF9C" stop-opacity="0.72" />
-                <stop offset="100%" stop-color="#C9A96E" stop-opacity="0" />
+              <linearGradient id="capBeamGradPrimary" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+                <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.48" />
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
               </linearGradient>
-              <linearGradient id="capBeamGradCyan" x1="100%" y1="0%" x2="0%" y2="0%">
-                <stop offset="0%" stop-color="#5EF2FF" stop-opacity="0" />
-                <stop offset="50%" stop-color="#5EF2FF" stop-opacity="0.52" />
-                <stop offset="100%" stop-color="#5EF2FF" stop-opacity="0" />
+              <linearGradient id="capBeamGradSubtle" x1="100%" y1="0%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#A1A1AA" stop-opacity="0" />
+                <stop offset="50%" stop-color="#A1A1AA" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#A1A1AA" stop-opacity="0" />
               </linearGradient>
             </defs>
             <rect width="960" height="400" fill="url(#capSpotGrad)" />
             <path d="M-40 110 C 220 40, 520 260, 1000 130" class="beam-base" />
             <path d="M-40 220 C 280 140, 600 330, 1000 220" class="beam-base" />
             <path d="M-40 310 C 310 240, 660 370, 1000 300" class="beam-base" />
-            <path d="M-40 110 C 220 40, 520 260, 1000 130" class="beam-anim b1" stroke="url(#capBeamGradGold)" />
-            <path d="M-40 220 C 280 140, 600 330, 1000 220" class="beam-anim b2" stroke="url(#capBeamGradCyan)" />
+            <path d="M-40 110 C 220 40, 520 260, 1000 130" class="beam-anim b1" stroke="url(#capBeamGradPrimary)" />
+            <path d="M-40 220 C 280 140, 600 330, 1000 220" class="beam-anim b2" stroke="url(#capBeamGradSubtle)" />
           </svg>
           <div class="cap-overlay">
             <h4>Architektonisches Licht.</h4>
-            <p>Champagne-Gold SVG-Spotlight kombiniert mit feinen Gold- &amp; Cyan-Strahlen – null Ablenkung von Ihrer Kernbotschaft.</p>
+            <p>Monochrome SVG-Linienführung kombiniert mit feiner Lichtbewegung – null Ablenkung von Ihrer Kernbotschaft.</p>
           </div>`;
         return;
       }
@@ -191,12 +191,12 @@
             <div class="cap-glow-box" data-glow-card>
               <span>01 / PROXIMITY LIGHT</span>
               <strong>Präziser 1px-Lichtsaum</strong>
-              <p>Bewegen Sie den Mauszeiger über beide Karten – der Rahmen leuchtet exakt entlang Ihrer Cursor-Position.</p>
+              <p>Bewegen Sie den Mauszeiger über beide Flächen – der Rahmen reagiert exakt entlang Ihrer Cursor-Position.</p>
             </div>
             <div class="cap-glow-box" data-glow-card>
               <span>02 / HAIRLINE DEPTH</span>
-              <strong>Kein Neon-Overkill</strong>
-              <p>Kontrollierter Weiß-Eisblau-Kontrast auf Obsidian-Oberflächen, inspiriert von Linear &amp; Aceternity UI.</p>
+              <strong>Reiner Monochrom-Kontrast</strong>
+              <p>Kontrollierte Weiß-auf-Schwarz-Präzision ohne Farbeffekte – inspiriert von Linear &amp; Vercel.</p>
             </div>
           </div>`;
         if (typeof window.bindGlowGroups === 'function') {
@@ -251,13 +251,11 @@
           <canvas class="cap-full-canvas" id="capVortexCvs"></canvas>
           <div class="cap-overlay">
             <h4>Simplex-Noise Vortex.</h4>
-            <p>Bewegen Sie den Cursor durch das Partikelfeld – zurückhaltende Eisblau- und Silberströme bei konstanten 60 FPS.</p>
+            <p>Bewegen Sie den Cursor durch das Partikelfeld – zurückhaltende monochrome Ströme bei konstanten 60 FPS.</p>
           </div>`;
         const ctrl = Shaders?.mountVortex(document.getElementById('capVortexCvs'), {
-          particleCount: 400,
-          baseHue: 38,
-          hueRange: 18,
-          rangeY: 115
+          particleCount: 340,
+          rangeY: 110
         });
         cleanup = () => ctrl && ctrl.destroy();
         return;
@@ -269,7 +267,7 @@
           <div style="position:absolute; bottom:16px; left:20px; z-index:2; font-family:var(--font-mono); font-size:0.74rem; color:#A1A1AA; pointer-events:none;">
             Ziehen zum Drehen · Gerlingen · Stuttgart · München · Zürich
           </div>`;
-        const ctrl = Shaders?.mountGlobe(document.getElementById('capGlobeCvs'), { baseHue: 38 });
+        const ctrl = Shaders?.mountGlobe(document.getElementById('capGlobeCvs'));
         cleanup = () => ctrl && ctrl.destroy();
         return;
       }
@@ -281,12 +279,12 @@
               Maus über das Dock bewegen oder Aktion anklicken
             </span>
             <div class="cap-dock" id="capDock">
-              <button type="button" class="cap-dock-btn" data-info="Direkt anrufen · 07156 / 000 000">☎<span>Anruf</span></button>
-              <button type="button" class="cap-dock-btn" data-info="WhatsApp Direkt-Anfrage starten">💬<span>Chat</span></button>
-              <button type="button" class="cap-dock-btn" data-info="Google Maps Route nach Gerlingen">📍<span>Route</span></button>
-              <button type="button" class="cap-dock-btn" data-info="Online-Termin in 30 Sekunden">📅<span>Termin</span></button>
-              <button type="button" class="cap-dock-btn" data-info="Transparente Leistungsübersicht">📋<span>Preise</span></button>
-              <button type="button" class="cap-dock-btn" data-info="4,9★ Google-Bewertungen ansehen">★<span>Trust</span></button>
+              <button type="button" class="cap-dock-btn" data-info="Direkt anrufen · 07156 / 000 000"><em>TEL</em><span>Anruf</span></button>
+              <button type="button" class="cap-dock-btn" data-info="WhatsApp Direkt-Anfrage starten"><em>CHAT</em><span>Chat</span></button>
+              <button type="button" class="cap-dock-btn" data-info="Google Maps Route nach Gerlingen"><em>MAP</em><span>Route</span></button>
+              <button type="button" class="cap-dock-btn" data-info="Online-Termin in 30 Sekunden"><em>ZEIT</em><span>Termin</span></button>
+              <button type="button" class="cap-dock-btn" data-info="Transparente Leistungsübersicht"><em>TARIF</em><span>Preise</span></button>
+              <button type="button" class="cap-dock-btn" data-info="4,9 Google-Bewertungen ansehen"><em>TRUST</em><span>Trust</span></button>
             </div>
           </div>`;
         const dock = document.getElementById('capDock');
@@ -326,7 +324,7 @@
         stage.innerHTML = `
           <div style="display:flex; flex-direction:column; align-items:center; gap:24px;">
             <div class="cap-flap-board" id="capFlapBoard"></div>
-            <button type="button" class="btn btn-hairline-dark btn-sm" id="capFlapNext">Nächste Botschaft umklappen ↻</button>
+            <button type="button" class="ed-btn-outline" id="capFlapNext">Nächste Botschaft umklappen ↻</button>
           </div>`;
         const board = document.getElementById('capFlapBoard');
         const renderFlap = (text) => {

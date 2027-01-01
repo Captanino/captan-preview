@@ -107,20 +107,20 @@
   }
 
   /* ========================================================================
-     1. REFINED MONOCHROME / ICE-BLUE SIMPLEX-NOISE VORTEX
+     1. PURE MONOCHROME SIMPLEX-NOISE VORTEX
      ======================================================================== */
   function mountVortex(canvas, opts = {}) {
     if (!canvas) return { update: () => {}, destroy: () => {} };
     const cfg = {
-      particleCount: opts.particleCount || 420,
-      baseHue: opts.baseHue ?? 38,
-      hueRange: opts.hueRange ?? 18,
-      rangeY: opts.rangeY ?? 120,
-      baseSpeed: opts.baseSpeed ?? 0.3,
-      rangeSpeed: opts.rangeSpeed ?? 1.15,
-      baseRadius: opts.baseRadius ?? 0.9,
-      rangeRadius: opts.rangeRadius ?? 1.6,
-      bgColor: opts.bgColor || '#08080A'
+      particleCount: opts.particleCount || 340,
+      baseHue: 0,
+      hueRange: 0,
+      rangeY: opts.rangeY ?? 110,
+      baseSpeed: opts.baseSpeed ?? 0.28,
+      rangeSpeed: opts.rangeSpeed ?? 1.05,
+      baseRadius: opts.baseRadius ?? 0.85,
+      rangeRadius: opts.rangeRadius ?? 1.4,
+      bgColor: opts.bgColor || '#050505'
     };
 
     const { ctx, resize, getW, getH } = setupCanvas(canvas);
@@ -186,7 +186,7 @@
       if (guard.isVisible()) {
         tick++;
         ctx.globalCompositeOperation = 'source-over';
-        ctx.fillStyle = 'rgba(8, 8, 10, 0.18)';
+        ctx.fillStyle = 'rgba(5, 5, 5, 0.22)';
         ctx.fillRect(0, 0, w, h);
 
         ctx.globalCompositeOperation = 'lighter';
@@ -215,14 +215,12 @@
             const ny = p.y + p.vy;
 
             const halfTtl = p.ttl * 0.5;
-            const alpha = Math.max(0, 1 - Math.abs(p.life - halfTtl) / halfTtl) * 0.62;
-            const hue = (cfg.baseHue + p.hueOffset) % 360;
-            const sat = p.isSilver ? 16 : 52;
-            const light = p.isSilver ? 88 : 66;
+            const alpha = Math.max(0, 1 - Math.abs(p.life - halfTtl) / halfTtl) * 0.35;
+            const light = p.isSilver ? 92 : 76;
 
             ctx.lineCap = 'round';
             ctx.lineWidth = p.radius;
-            ctx.strokeStyle = `hsla(${hue.toFixed(0)}, ${sat}%, ${light}%, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `hsla(0, 0%, ${light}%, ${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(nx, ny);
@@ -365,7 +363,7 @@
 
         ctx.clearRect(0, 0, w, h);
         const halo = ctx.createRadialGradient(cx, cy, R * 0.25, cx, cy, R * 1.25);
-        halo.addColorStop(0, 'rgba(201, 169, 110, 0.11)');
+        halo.addColorStop(0, 'rgba(255, 255, 255, 0.05)');
         halo.addColorStop(1, 'transparent');
         ctx.fillStyle = halo;
         ctx.fillRect(0, 0, w, h);
@@ -373,25 +371,25 @@
         dots.forEach((d) => {
           const p = project(d, cx, cy, R);
           const depth = (p.z + 1) * 0.5;
-          ctx.fillStyle = `rgba(244, 241, 234, ${(0.08 + depth * 0.52).toFixed(2)})`;
+          ctx.fillStyle = `rgba(255, 255, 255, ${(0.08 + depth * 0.48).toFixed(2)})`;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 1.0 + depth * 1.25, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, 1.0 + depth * 1.2, 0, Math.PI * 2);
           ctx.fill();
         });
 
         markers.forEach((m) => {
           const p = project(m.pos, cx, cy, R);
           if (p.z > -0.15) {
-            ctx.fillStyle = m.main ? '#5EF2FF' : '#C9A96E';
+            ctx.fillStyle = m.main ? '#FFFFFF' : '#A1A1AA';
             ctx.beginPath();
-            ctx.arc(p.x, p.y, m.main ? 4.8 : 3.2, 0, Math.PI * 2);
+            ctx.arc(p.x, p.y, m.main ? 4.5 : 3.0, 0, Math.PI * 2);
             ctx.fill();
-            ctx.strokeStyle = m.main ? 'rgba(94,242,255,0.45)' : 'rgba(201,169,110,0.4)';
-            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = m.main ? 'rgba(255,255,255,0.42)' : 'rgba(161,161,170,0.32)';
+            ctx.lineWidth = 1.25;
             ctx.beginPath();
-            ctx.arc(p.x, p.y, m.main ? 9.5 : 6.5, 0, Math.PI * 2);
+            ctx.arc(p.x, p.y, m.main ? 9.0 : 6.2, 0, Math.PI * 2);
             ctx.stroke();
-            ctx.fillStyle = '#F4F1EA';
+            ctx.fillStyle = m.main ? '#FFFFFF' : '#A1A1AA';
             ctx.font = '500 11px "Geist Mono", monospace';
             ctx.fillText(m.label, p.x + 12, p.y + 4);
           }

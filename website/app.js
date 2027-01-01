@@ -210,17 +210,18 @@ function initAppleCarousel() {
   const track = document.getElementById('appleCarouselTrack');
   const prevBtn = document.getElementById('applePrev');
   const nextBtn = document.getElementById('appleNext');
-  if (!track) return;
 
-  const stepSize = () => Math.min(430, Math.max(300, track.clientWidth * 0.72));
-  prevBtn?.addEventListener('click', () => {
-    track.scrollBy({ left: -stepSize(), behavior: 'smooth' });
-  });
-  nextBtn?.addEventListener('click', () => {
-    track.scrollBy({ left: stepSize(), behavior: 'smooth' });
-  });
+  if (track) {
+    const stepSize = () => Math.min(430, Math.max(300, track.clientWidth * 0.72));
+    prevBtn?.addEventListener('click', () => {
+      track.scrollBy({ left: -stepSize(), behavior: 'smooth' });
+    });
+    nextBtn?.addEventListener('click', () => {
+      track.scrollBy({ left: stepSize(), behavior: 'smooth' });
+    });
+  }
 
-  track.querySelectorAll('[data-video-card]').forEach((card) => {
+  document.querySelectorAll('[data-video-card]').forEach((card) => {
     const video = card.querySelector('video');
     if (!video) return;
 
@@ -322,23 +323,22 @@ function getArchType(item, idx) {
 
 function renderBlueprintSchematicSVG(item, idx) {
   const arch = getArchType(item, idx);
-  const bg = item.bg || '#111114';
-  const surf = item.surface || '#18181B';
-  const ink = item.ink || '#FAFAFA';
-  const acc = item.accent || '#2563EB';
-  const isLight = bg.toUpperCase().startsWith('#F') || bg.toUpperCase().startsWith('#E') || bg.toUpperCase().startsWith('#W');
-  const hairline = isLight ? 'rgba(9,9,11,0.10)' : 'rgba(255,255,255,0.12)';
-  const muted = isLight ? 'rgba(9,9,11,0.22)' : 'rgba(255,255,255,0.26)';
-  const faint = isLight ? 'rgba(9,9,11,0.10)' : 'rgba(255,255,255,0.10)';
+  const bg = '#070707';
+  const surf = '#111111';
+  const ink = '#FFFFFF';
+  const acc = '#E4E4E7';
+  const hairline = 'rgba(255,255,255,0.14)';
+  const muted = 'rgba(255,255,255,0.34)';
+  const faint = 'rgba(255,255,255,0.10)';
 
   const chrome = `
-    <rect width="320" height="168" rx="8" fill="${bg}" />
+    <rect width="320" height="168" rx="1" fill="${bg}" />
     <line x1="0" y1="22" x2="320" y2="22" stroke="${hairline}" />
-    <circle cx="14" cy="11" r="2.6" fill="${muted}" />
-    <circle cx="24" cy="11" r="2.6" fill="${muted}" />
-    <circle cx="34" cy="11" r="2.6" fill="${muted}" />
-    <rect x="254" y="7" width="52" height="8" rx="4" fill="${acc}" fill-opacity="0.22" />
-    <rect x="262" y="9.5" width="36" height="3" rx="1.5" fill="${acc}" />`;
+    <circle cx="14" cy="11" r="2.2" fill="${muted}" />
+    <circle cx="24" cy="11" r="2.2" fill="${muted}" />
+    <circle cx="34" cy="11" r="2.2" fill="${muted}" />
+    <rect x="254" y="7" width="52" height="8" rx="1" fill="${acc}" fill-opacity="0.16" />
+    <rect x="262" y="9.5" width="36" height="3" rx="1" fill="${acc}" />`;
 
   switch (arch) {
     case 0: // Split-Hero + Floating Stat Card
@@ -674,18 +674,18 @@ function initDistinctCatalog() {
     modalCurrentItem = item;
     const slug = item.id.replace(/[^a-z0-9]/gi, '-');
     modalBadge.textContent = `${item.category.toUpperCase()} · ${item.style.toUpperCase()}`;
-    modalStage.style.background = item.bg;
-    modalStage.style.color = item.ink;
+    modalStage.style.background = '#050505';
+    modalStage.style.color = '#FFFFFF';
 
     modalStage.innerHTML = `
       <div class="modal-full-site">
         <div class="modal-mock-nav">
           <strong>${escapeHtml(item.name)}</strong>
           <span>Leistungen · Bewertungen · Kontakt</span>
-          <em style="background:${item.accent}; color:#FFF; padding:5px 12px; border-radius:6px; font-style:normal; font-size:0.74rem;">Termin anfragen</em>
+          <em style="background:#FFFFFF; color:#000000; padding:6px 14px; border-radius:2px; font-style:normal; font-size:0.74rem; font-weight:500;">Termin anfragen</em>
         </div>
         <div class="modal-mock-hero">
-          <span style="display:inline-block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.08em; color:${item.accent}; margin-bottom:10px; text-transform:uppercase;">
+          <span style="display:inline-block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; color:#A1A1AA; margin-bottom:10px; text-transform:uppercase;">
             ${escapeHtml(item.category)} · ${escapeHtml(item.days || '5–7 Werktage')}
           </span>
           <h3>${escapeHtml(item.headline)}</h3>
@@ -695,15 +695,15 @@ function initDistinctCatalog() {
           ${item.features
             .map(
               (f, i) => `
-            <div style="background:${item.surface}; border:1px solid rgba(128,128,128,0.22); border-radius:8px; padding:14px;">
-              <small style="color:${item.accent}; font-family:var(--font-mono); font-size:0.68rem;">0${i + 1} / MODUL</small>
-              <strong style="display:block; margin-top:4px; font-size:0.9rem;">${escapeHtml(f)}</strong>
+            <div style="background:#0B0B0B; border:1px solid rgba(255,255,255,0.12); border-radius:2px; padding:16px;">
+              <small style="color:#8A8A93; font-family:var(--font-mono); font-size:0.68rem;">0${i + 1} / MODUL</small>
+              <strong style="display:block; margin-top:6px; font-size:0.9rem; color:#FFFFFF; font-weight:500;">${escapeHtml(f)}</strong>
             </div>`
             )
             .join('')}
         </div>
-        <div class="modal-mock-trust" style="background:${item.surface}; border:1px solid rgba(128,128,128,0.2);">
-          <span>★ 4,9 Google-Bewertung</span>
+        <div class="modal-mock-trust" style="background:#0B0B0B; border:1px solid rgba(255,255,255,0.12); border-radius:2px;">
+          <span>4,9 Google-Bewertung</span>
           <span>Ladezeit ${escapeHtml(item.speed)}</span>
           <span>SSL &amp; DSGVO-konform</span>
         </div>
@@ -895,7 +895,7 @@ function initContactForm() {
       return;
     }
 
-    const ref = `ANA-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const ref = `ANA-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
     const bodyText =
       `Anfrage-Referenz: ${ref}\nName: ${name}\nUnternehmen: ${company || '-'}\nAktuelle Website: ${url || 'Keine vorhanden'}\nKontakt: ${email}\n\nNachricht:\n${message || '-'}`;
     const subject = encodeURIComponent(`Kostenlose Website-Analyse (${ref}): ${company || name}`);

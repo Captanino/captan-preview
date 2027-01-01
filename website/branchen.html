@@ -16,20 +16,25 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../assets/brand-tokens.css?v=20261231c" />
-  <link rel="stylesheet" href="styles.css?v=20261231c" />
+  <link rel="stylesheet" href="../assets/brand-tokens.css?v=20270101d" />
+  <link rel="stylesheet" href="styles.css?v=20270101d" />
 </head>
 <body>
 
   <!-- ======================================================================
-       FLOATING NAVBAR (Shared Across All 3 Pages)
+       MINIMALIST ARCHITECTURAL NAVBAR (Unboxed, Full-Width)
        ====================================================================== -->
   <div class="nav-wrap" id="navWrap">
     <nav class="navbar" id="navbar" aria-label="Hauptnavigation">
       <a href="index.html" class="brand-link" aria-label="CAPTAN Startseite">
-        <img src="../assets/logos/captan-logo-horizontal-light.svg" alt="CAPTAN" />
+        <svg width="18" height="18" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M14 6H42V14H15V22.5H6V14L14 6Z" fill="#FFFFFF" />
+          <path d="M6 25.5H15V34H42V42H14L6 34V25.5Z" fill="#FFFFFF" />
+          <path d="M23 20H35L39 24L35 28H23V20Z" fill="#FFFFFF" />
+        </svg>
+        <span>CAPTAN</span>
       </a>
 
       <ul class="nav-links">
@@ -42,7 +47,7 @@
       </ul>
 
       <div class="nav-actions">
-        <a href="index.html#kontakt" class="btn btn-light-solid btn-sm">Projekt starten</a>
+        <a href="index.html#kontakt" class="nav-cta-minimal">Projekt starten</a>
         <button class="mobile-toggle" id="mobileToggle" aria-label="Menü öffnen" aria-expanded="false">
           <span></span><span></span>
         </button>
@@ -58,18 +63,18 @@
     <a href="studio.html">Website-Studio</a>
     <a href="index.html#pakete">Pakete</a>
     <a href="index.html#faq">FAQ</a>
-    <a href="index.html#kontakt" class="btn btn-light-solid" style="margin-top:12px;">Projekt starten</a>
+    <a href="index.html#kontakt" class="nav-cta-minimal" style="margin-top:16px;">Projekt starten</a>
   </div>
 
   <!-- ======================================================================
-       COMPACT PAGE HERO
+       COMPACT EDITORIAL PAGE HERO
        ====================================================================== -->
-  <header class="subpage-hero section-dark" id="top">
-    <div class="container">
-      <div class="subpage-hero-inner" data-reveal>
-        <span class="eyebrow">BRANCHEN-ARCHITEKTUREN</span>
-        <h1 class="subpage-title">96 Branchen-<span class="serif-accent">Konzepte.</span></h1>
-        <p class="section-lead">
+  <header class="subpage-hero" id="top">
+    <div class="ed-container">
+      <div class="subpage-hero-inner">
+        <span class="ed-index">BRANCHEN-ARCHITEKTUREN</span>
+        <h1 class="subpage-title">96 Branchen-Konzepte.</h1>
+        <p class="ed-lead" style="margin-top:20px;">
           Zwölf branchenspezifische Seiten-Strukturen mit lokalem Google-SEO und transparenten Endpreisen – jede Vorlage lässt sich mit einem Klick im Website-Studio anpassen.
         </p>
       </div>
@@ -77,21 +82,21 @@
   </header>
 
   <!-- ======================================================================
-       RELAUNCH-EFFEKT (BEFORE / AFTER COMPARISON)
+       01. RELAUNCH-EFFEKT (BEFORE / AFTER COMPARISON)
        ====================================================================== -->
-  <section class="section-dark section-pad section-hairline-top" id="vorher-nachher">
-    <div class="container">
-      <div class="section-head-split" data-reveal>
+  <section class="ed-section" id="vorher-nachher">
+    <div class="ed-container">
+      <div class="ed-head">
         <div>
-          <span class="eyebrow">01 / RELAUNCH-EFFEKT</span>
-          <h2 class="section-heading">Der Unterschied in drei <span class="serif-accent">Sekunden.</span></h2>
+          <span class="ed-index">01 / RELAUNCH-EFFEKT</span>
+          <h2 class="ed-title">Der Unterschied in drei Sekunden.</h2>
         </div>
-        <p class="section-lead">
+        <p class="ed-lead">
           Ziehen Sie den Regler nach links oder rechts: So verwandeln wir einen veralteten Auftritt von 2012 in eine ruhige, mobile Anfragen-Architektur.
         </p>
       </div>
 
-      <div class="compare-frame" data-reveal data-delay="1">
+      <div class="compare-frame">
         <div class="compare-stage" id="compareStage" style="--split: 48%;">
           <!-- AFTER -->
           <div class="compare-layer layer-after" aria-label="Nachher: Moderne CAPTAN Website">
@@ -171,24 +176,24 @@
   </section>
 
   <!-- ======================================================================
-       BRANCHEN-KATALOG (96 KONZEPTE · 12 VEKTOR-SCHEMATICS)
+       02. BRANCHEN-INDEX (96 KONZEPTE · UNBOXED HAIRLINE MATRIX)
        ====================================================================== -->
-  <section class="section-dark section-pad section-hairline-top" id="katalog">
-    <div class="container">
-      <div class="section-head-split" data-reveal>
+  <section class="ed-section" id="katalog">
+    <div class="ed-container">
+      <div class="ed-head">
         <div>
-          <span class="eyebrow">02 / KATALOG</span>
-          <h2 class="section-heading">Wählen Sie Ihre <span class="serif-accent">Branche.</span></h2>
+          <span class="ed-index">02 / VERZEICHNIS</span>
+          <h2 class="ed-title">Wählen Sie Ihre Branche.</h2>
         </div>
         <div class="catalog-head-meta">
-          <p class="section-lead">
+          <p class="ed-lead">
             Filtern Sie nach Gewerk, Stilrichtung oder SEO-Suchbegriff und öffnen Sie die Vorlage direkt im Website-Studio.
           </p>
           <span class="catalog-counter" id="catalogCounter">96 von 96 Konzepten</span>
         </div>
       </div>
 
-      <div class="catalog-toolbar" data-reveal>
+      <div class="catalog-toolbar">
         <div class="toolbar-search-row">
           <div class="search-field">
             <span aria-hidden="true">⌕</span>
@@ -226,7 +231,7 @@
       <div class="catalog-grid" id="catalogGrid"></div>
 
       <div class="catalog-more-wrap" id="catalogMoreWrap">
-        <button type="button" class="btn btn-hairline-dark" id="catalogMoreBtn">Weitere Konzepte laden</button>
+        <button type="button" class="ed-btn-outline" id="catalogMoreBtn">Weitere Konzepte laden</button>
       </div>
     </div>
   </section>
@@ -234,14 +239,19 @@
   <!-- ======================================================================
        FOOTER (Shared Across All 3 Pages)
        ====================================================================== -->
-  <footer class="site-footer section-dark section-hairline-top">
-    <div class="container">
-      <div class="footer-top">
-        <a href="index.html" class="brand-link">
-          <img src="../assets/logos/captan-logo-horizontal-light.svg" alt="CAPTAN" style="height:22px;" />
+  <footer class="ed-footer">
+    <div class="ed-container">
+      <div class="ed-footer-top">
+        <a href="index.html" class="brand-link" aria-label="CAPTAN Startseite">
+          <svg width="18" height="18" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M14 6H42V14H15V22.5H6V14L14 6Z" fill="#FFFFFF" />
+            <path d="M6 25.5H15V34H42V42H14L6 34V25.5Z" fill="#FFFFFF" />
+            <path d="M23 20H35L39 24L35 28H23V20Z" fill="#FFFFFF" />
+          </svg>
+          <span>CAPTAN</span>
         </a>
 
-        <nav class="footer-links" aria-label="Footer-Navigation">
+        <nav class="ed-footer-links" aria-label="Footer-Navigation">
           <a href="index.html#leistungen">Leistungen</a>
           <a href="index.html#referenzen">Referenzen</a>
           <a href="index.html#prozess">Ablauf</a>
@@ -254,9 +264,9 @@
         </nav>
       </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 CAPTAN — Webdesign &amp; Digitale Präsenz</span>
-        <span>GERLINGEN · STUTTGART · KONTAKT@BYCAPTAN.DE</span>
+      <div class="ed-footer-bottom">
+        <span>© 2027 CAPTAN — Webdesign &amp; Digitale Präsenz</span>
+        <span>Gerlingen · Stuttgart · kontakt@bycaptan.de</span>
       </div>
     </div>
   </footer>
@@ -292,14 +302,14 @@
       <div class="modal-footer">
         <span id="modalSpeed"></span>
         <div class="modal-foot-btns">
-          <a id="modalLiveLink" href="#" target="_blank" rel="noopener" class="btn btn-hairline-dark btn-sm" style="display:none;">Live-Demo öffnen ↗</a>
-          <button type="button" id="modalUseBtn" class="btn btn-light-solid btn-sm">Im Website-Studio bearbeiten →</button>
+          <a id="modalLiveLink" href="#" target="_blank" rel="noopener" class="ed-btn-outline" style="display:none; padding:8px 14px; font-size:0.84rem;">Live-Demo öffnen ↗</a>
+          <button type="button" id="modalUseBtn" class="ed-btn-solid" style="padding:8px 16px; font-size:0.84rem;">Im Website-Studio bearbeiten →</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="catalog-data.js?v=20261231c"></script>
-  <script src="app.js?v=20261231c"></script>
+  <script src="catalog-data.js?v=20270101d"></script>
+  <script src="app.js?v=20270101d"></script>
 </body>
 </html>

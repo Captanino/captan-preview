@@ -91,18 +91,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../assets/brand-tokens.css?v=20261231c" />
-  <link rel="stylesheet" href="styles.css?v=20261231c" />
+  <link rel="stylesheet" href="../assets/brand-tokens.css?v=20270101d" />
+  <link rel="stylesheet" href="styles.css?v=20270101d" />
 </head>
 <body>
 
   <!-- ======================================================================
-       FLOATING NAVBAR (Shared Across All 3 Pages)
+       MINIMALIST ARCHITECTURAL NAVBAR (Unboxed, Full-Width)
        ====================================================================== -->
   <div class="nav-wrap" id="navWrap">
     <nav class="navbar" id="navbar" aria-label="Hauptnavigation">
       <a href="#top" class="brand-link" aria-label="CAPTAN Startseite" aria-current="page">
-        <img src="../assets/logos/captan-logo-horizontal-light.svg" alt="CAPTAN" />
+        <svg width="18" height="18" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M14 6H42V14H15V22.5H6V14L14 6Z" fill="#FFFFFF" />
+          <path d="M6 25.5H15V34H42V42H14L6 34V25.5Z" fill="#FFFFFF" />
+          <path d="M23 20H35L39 24L35 28H23V20Z" fill="#FFFFFF" />
+        </svg>
+        <span>CAPTAN</span>
       </a>
 
       <ul class="nav-links">
@@ -115,7 +120,7 @@
       </ul>
 
       <div class="nav-actions">
-        <a href="#kontakt" class="btn btn-light-solid btn-sm">Projekt starten</a>
+        <a href="#kontakt" class="nav-cta-minimal">Projekt starten</a>
         <button class="mobile-toggle" id="mobileToggle" aria-label="Menü öffnen" aria-expanded="false">
           <span></span><span></span>
         </button>
@@ -132,528 +137,323 @@
     <a href="studio.html">Website-Studio</a>
     <a href="#pakete">Pakete</a>
     <a href="#faq">FAQ</a>
-    <a href="#kontakt" class="btn btn-light-solid" style="margin-top:12px;">Projekt starten</a>
+    <a href="#kontakt" class="nav-cta-minimal" style="margin-top:16px;">Projekt starten</a>
   </div>
 
   <!-- ======================================================================
-       01. HERO — CHAMPAGNE SPOTLIGHT + GOLD/CYAN BEAMS + TEXT GENERATE
+       01. HERO — ULTRA-MINIMALIST ARCHITECTURAL EDITORIAL
        ====================================================================== -->
   <header class="hero section-dark" id="top">
-    <svg class="aceternity-spotlight" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3787 2842" fill="none" aria-hidden="true">
-      <g filter="url(#captanSpotBlur)">
-        <ellipse cx="1924.71" cy="273.501" rx="1924.71" ry="273.501"
-          transform="matrix(-0.822377 -0.568943 -0.568943 0.822377 3631.88 2291.09)"
-          fill="#E6CF9C" fill-opacity="0.12" />
-      </g>
-      <defs>
-        <filter id="captanSpotBlur" x="0.86" y="0.838" width="3785.16" height="2840.26" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
-          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
-          <feGaussianBlur stdDeviation="151" result="effect1_foregroundBlur" />
-        </filter>
-      </defs>
-    </svg>
+    <div class="hero-layout">
+      <div class="hero-main">
+        <p class="hero-location">Gerlingen · Region Stuttgart</p>
 
-    <svg class="aceternity-beams" viewBox="0 0 1440 720" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="beamGold1" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#C9A96E" stop-opacity="0" />
-          <stop offset="50%" stop-color="#E6CF9C" stop-opacity="0.58" />
-          <stop offset="100%" stop-color="#C9A96E" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="beamCyan" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#5EF2FF" stop-opacity="0" />
-          <stop offset="50%" stop-color="#5EF2FF" stop-opacity="0.46" />
-          <stop offset="100%" stop-color="#5EF2FF" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="beamGold2" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#8E7341" stop-opacity="0" />
-          <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.44" />
-          <stop offset="100%" stop-color="#8E7341" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M-80 120 C 320 40, 620 340, 1520 180" class="beam-base" />
-      <path d="M-80 260 C 420 160, 740 460, 1520 300" class="beam-base" />
-      <path d="M-80 420 C 380 340, 820 560, 1520 440" class="beam-base" />
-      <path d="M-80 560 C 460 460, 900 640, 1520 560" class="beam-base" />
-      <path d="M-80 120 C 320 40, 620 340, 1520 180" class="beam-anim b1" stroke="url(#beamGold1)" />
-      <path d="M-80 260 C 420 160, 740 460, 1520 300" class="beam-anim b2" stroke="url(#beamCyan)" />
-      <path d="M-80 420 C 380 340, 820 560, 1520 440" class="beam-anim b3" stroke="url(#beamGold2)" />
-    </svg>
-
-    <div class="hero-grid-lines" aria-hidden="true"></div>
-
-    <div class="container">
-      <div class="hero-inner">
-        <div class="hero-kicker" data-reveal>
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>GERLINGEN · REGION STUTTGART</span>
-          <span class="kicker-sep">/</span>
-          <span>WEBDESIGN &amp; DIGITALE PRÄSENZ</span>
-        </div>
-
-        <h1 class="hero-title" data-text-generate>
-          Websites mit <span class="serif-accent">Charakter.</span><br />
+        <h1 class="hero-title">
+          Websites mit Charakter.<br />
           Gebaut für lokale Unternehmen.
         </h1>
 
-        <p class="hero-lead" data-reveal data-delay="1">
-          CAPTAN ersetzt veraltete Firmen-Websites durch ruhige, blitzschnelle digitale Flagships –
-          mit präziser Typografie, mobiler Perfektion und lokalem Google-SEO ohne Agentur-Ballast.
+        <p class="hero-lead">
+          CAPTAN gestaltet und entwickelt ruhige, schnelle Websites für Betriebe in Gerlingen und der Region Stuttgart – klar strukturiert, mobil durchdacht und lokal sichtbar.
         </p>
 
-        <div class="hero-actions" data-reveal data-delay="2">
-          <a href="studio.html" class="btn btn-light-solid">
-            <span>Website im Studio planen</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a href="#referenzen" class="btn btn-hairline-dark">
-            Ausgewählte Referenzen
-          </a>
+        <div class="hero-actions">
+          <a href="studio.html" class="hero-btn-primary">Website planen</a>
+          <a href="#referenzen" class="hero-link-secondary">Ausgewählte Referenzen →</a>
         </div>
-
-        <dl class="hero-ledger" data-reveal data-delay="3">
-          <div class="ledger-item">
-            <dt>LADEZEIT</dt>
-            <dd>&lt; 0,8 s</dd>
-          </div>
-          <div class="ledger-item">
-            <dt>PERFORMANCE</dt>
-            <dd>99 / 100</dd>
-          </div>
-          <div class="ledger-item">
-            <dt>ARCHITEKTUR</dt>
-            <dd>DSGVO-Sauber</dd>
-          </div>
-          <div class="ledger-item">
-            <dt>FOKUS</dt>
-            <dd>Local SEO</dd>
-          </div>
-        </dl>
       </div>
+
+      <dl class="hero-facts">
+        <div>
+          <dd>&lt; 0,8 s</dd>
+          <dt>Ladezeit im Mobilnetz</dt>
+        </div>
+        <div>
+          <dd>99 / 100</dd>
+          <dt>Google PageSpeed</dt>
+        </div>
+        <div>
+          <dd>DSGVO</dd>
+          <dt>Ohne Tracking-Cookies</dt>
+        </div>
+        <div>
+          <dd>Local SEO</dd>
+          <dt>Gerlingen &amp; Stuttgart</dt>
+        </div>
+      </dl>
     </div>
   </header>
 
   <!-- ======================================================================
-       02. LEISTUNGEN — ARCHITECTURAL BENTO GRID + PROXIMITY GLOWING EFFECT
+       02. LEISTUNGEN — UNBOXED ARCHITECTURAL HAIRLINE MATRIX (2x2)
        ====================================================================== -->
-  <section class="section-dark section-pad section-hairline-top" id="leistungen">
-    <div class="container">
-      <div class="section-head-split" data-reveal>
+  <section class="ed-section" id="leistungen">
+    <div class="ed-container">
+      <div class="ed-head">
         <div>
-          <span class="eyebrow">01 / LEISTUNGEN</span>
-          <h2 class="section-heading">Weniger Effekthascherei.<br />Mehr messbare <span class="serif-accent">Klarheit.</span></h2>
+          <span class="ed-index">01 / LEISTUNGEN</span>
+          <h2 class="ed-title">Weniger Effekthascherei.<br />Mehr messbare Klarheit.</h2>
         </div>
-        <p class="section-lead">
+        <p class="ed-lead">
           Jede Entscheidung im Design verfolgt einen klaren Zweck: Vertrauen aufbauen, Orientierung geben und aus Besuchern konkrete Anfragen machen.
         </p>
       </div>
 
-      <div class="bento-grid" data-glow-group>
-        <article class="bento-card span-2" data-glow-card data-reveal>
-          <div class="bento-visual bv-layout" aria-hidden="true">
-            <svg viewBox="0 0 560 156" fill="none">
-              <rect x="24" y="18" width="330" height="120" rx="8" stroke="rgba(244,241,234,0.12)" fill="rgba(244,241,234,0.015)" />
-              <line x1="24" y1="42" x2="354" y2="42" stroke="rgba(244,241,234,0.08)" />
-              <rect x="40" y="56" width="132" height="14" rx="3" fill="rgba(244,241,234,0.88)" />
-              <rect x="40" y="78" width="180" height="7" rx="2" fill="rgba(163,158,147,0.34)" />
-              <rect x="40" y="92" width="146" height="7" rx="2" fill="rgba(163,158,147,0.20)" />
-              <rect x="40" y="110" width="76" height="16" rx="4" fill="#C9A96E" />
-              <rect x="242" y="56" width="96" height="70" rx="6" stroke="rgba(201,169,110,0.36)" fill="rgba(201,169,110,0.07)" />
-              <rect x="386" y="18" width="92" height="120" rx="12" stroke="rgba(244,241,234,0.16)" fill="#0F0F12" />
-              <rect x="400" y="38" width="52" height="8" rx="2" fill="rgba(244,241,234,0.85)" />
-              <rect x="400" y="54" width="64" height="5" rx="2" fill="rgba(163,158,147,0.28)" />
-              <rect x="400" y="68" width="64" height="34" rx="5" stroke="rgba(201,169,110,0.34)" fill="rgba(201,169,110,0.06)" />
-              <rect x="400" y="110" width="64" height="14" rx="4" fill="#C9A96E" />
-            </svg>
+      <div class="ed-services-grid">
+        <article class="ed-service-cell">
+          <div class="ed-cell-meta">
+            <span>01</span>
+            <span>Individueller Entwurf</span>
           </div>
-          <div class="bento-content">
-            <span class="bento-index">01 / WEBDESIGN &amp; RELAUNCH</span>
-            <h3>Maßgeschneiderte Gestaltung statt austauschbarer Templates.</h3>
-            <p>Wir ersetzen unübersichtliche Alt-Websites durch ruhige, redaktionelle Auftritte mit klarer Typografie, mobiler Perfektion und direkter Kontaktführung.</p>
-          </div>
+          <h3>Webdesign &amp; Relaunch</h3>
+          <p>Wir ersetzen unübersichtliche Alt-Websites durch ruhige, redaktionelle Auftritte mit klarer Typografie, mobiler Perfektion und direkter Kontaktführung.</p>
         </article>
 
-        <article class="bento-card" data-glow-card data-reveal data-delay="1">
-          <div class="bento-visual bv-seo" aria-hidden="true">
-            <div class="bv-serp">
-              <div class="bv-serp-top"><span>GOOGLE MAPS · REGION STUTTGART</span><strong>#1</strong></div>
-              <div class="bv-serp-line w80"></div>
-              <div class="bv-serp-line w55"></div>
-              <div class="bv-serp-meta"><span>★ 4,9</span><span>Gerlingen · Leonberg</span></div>
-            </div>
+        <article class="ed-service-cell">
+          <div class="ed-cell-meta">
+            <span>02</span>
+            <span>Schema.org &amp; Maps</span>
           </div>
-          <div class="bento-content">
-            <span class="bento-index">02 / LOKALE SICHTBARKEIT</span>
-            <h3>Gefunden werden, wenn vor Ort gesucht wird.</h3>
-            <p>Strukturierte LocalBusiness-Daten, regionale Suchbegriffe und saubere Abstimmung mit Ihrem Google Unternehmensprofil.</p>
-          </div>
+          <h3>Lokale Sichtbarkeit</h3>
+          <p>Strukturierte LocalBusiness-Daten, regionale Suchbegriffe für Gerlingen, Stuttgart &amp; Leonberg sowie saubere Abstimmung mit Ihrem Google Unternehmensprofil.</p>
         </article>
 
-        <article class="bento-card" data-glow-card data-reveal data-delay="1">
-          <div class="bento-visual bv-speed" aria-hidden="true">
-            <div class="bv-metric-big">0,58<span>s</span></div>
-            <svg viewBox="0 0 260 54" fill="none">
-              <path d="M4 44 C 46 42, 74 36, 112 24 C 152 12, 198 10, 256 8" stroke="#C9A96E" stroke-width="1.5" />
-              <circle cx="256" cy="8" r="3.5" fill="#5EF2FF" />
-            </svg>
+        <article class="ed-service-cell">
+          <div class="ed-cell-meta">
+            <span>03</span>
+            <span>&lt; 0,8 s · TLS 1.3</span>
           </div>
-          <div class="bento-content">
-            <span class="bento-index">03 / SPEED &amp; DSGVO</span>
-            <h3>Schlanker Code ohne aufgeblähte Baukästen.</h3>
-            <p>Blitzschnelle Ladezeiten im Mobilfunknetz, vollständige HTTPS-Verschlüsselung und datensparsame Umsetzung ohne Tracking-Ballast.</p>
-          </div>
+          <h3>Speed &amp; DSGVO</h3>
+          <p>Schlanker, handwerklich sauberer Code ohne aufgeblähte Baukästen – blitzschnelle Ladezeiten im Mobilfunknetz und vollständig ohne Tracking-Ballast.</p>
         </article>
 
-        <article class="bento-card span-2" data-glow-card data-reveal data-delay="2">
-          <div class="bento-visual bv-care" aria-hidden="true">
-            <div class="bv-care-row"><span>SSL / TLS 1.3 Zertifikat</span><strong>Aktiv · Automatisch</strong></div>
-            <div class="bv-care-row"><span>Tägliche Sicherung &amp; Updates</span><strong>Verifiziert · 09:00</strong></div>
-            <div class="bv-care-row"><span>Text- &amp; Fotoänderungen</span><strong>Direkt per E-Mail / WhatsApp</strong></div>
+        <article class="ed-service-cell">
+          <div class="ed-cell-meta">
+            <span>04</span>
+            <span>Updates &amp; Backups</span>
           </div>
-          <div class="bento-content">
-            <span class="bento-index">04 / LAUFENDE BETREUUNG</span>
-            <h3>Sie führen Ihr Unternehmen. Wir halten den Rücken frei.</h3>
-            <p>Neue Öffnungszeiten, Teamfotos oder Leistungsanpassungen? Eine kurze Nachricht genügt – wir pflegen, sichern und aktualisieren Ihre Website dauerhaft.</p>
-          </div>
+          <h3>Laufende Betreuung</h3>
+          <p>Neue Öffnungszeiten, Teamfotos oder Leistungsanpassungen? Eine kurze Nachricht genügt – wir pflegen, sichern und aktualisieren Ihre Website dauerhaft.</p>
         </article>
       </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       03. REFERENZEN — APPLE CARDS CAROUSEL (3 LIVE + 3 KONZEPT-STUDIEN + CTA)
+       03. REFERENZEN — SHARP EDITORIAL GALLERY + MONOGRAPH STUDY INDEX
        ====================================================================== -->
-  <section class="section-dark section-pad section-hairline-top" id="referenzen">
-    <div class="container">
-      <div class="section-head-split" data-reveal>
+  <section class="ed-section" id="referenzen">
+    <div class="ed-container">
+      <div class="ed-head">
         <div>
-          <span class="eyebrow">02 / AUSGEWÄHLTE PROJEKTE &amp; STUDIEN</span>
-          <h2 class="section-heading">Echte Websites in <span class="serif-accent">Bewegung.</span></h2>
+          <span class="ed-index">02 / AUSGEWÄHLTE PROJEKTE</span>
+          <h2 class="ed-title">Echte Websites im Einsatz.</h2>
         </div>
-        <div class="carousel-head-right">
-          <p class="section-lead">Umgesetzte Referenzen mit Hover-Video sowie drei vollständige Branchen-Konzeptstudien – live im Browser testbar.</p>
-          <div class="carousel-nav-row">
-            <div class="carousel-nav" aria-label="Karussell Steuerung">
-              <button type="button" class="icon-circle-btn" id="applePrev" aria-label="Vorheriges Projekt">←</button>
-              <button type="button" class="icon-circle-btn" id="appleNext" aria-label="Nächstes Projekt">→</button>
-            </div>
-            <a href="branchen.html" class="editorial-link-dark">Alle 96 Branchen →</a>
-          </div>
+        <div class="ed-head-right">
+          <p class="ed-lead">
+            Umgesetzte Kunden- und Showcase-Websites mit direkter Hover-Vorschau sowie drei vollständige Branchen-Konzeptstudien zum Testen im Browser.
+          </p>
+          <a href="branchen.html" class="ed-text-link">Alle 96 Branchen-Konzepte →</a>
         </div>
       </div>
-    </div>
 
-    <div class="apple-carousel-track" id="appleCarouselTrack">
-      <!-- 1. Lavanta Markt -->
-      <a href="projects/lavanta-market/index.html" target="_blank" rel="noopener" class="apple-card" data-video-card>
-        <div class="apple-card-media">
-          <img src="../assets/previews/lavanta-market-poster.jpg" alt="Lavanta Markt &amp; Paket Website" loading="lazy" />
-          <video src="../assets/previews/lavanta-market-preview.mp4" poster="../assets/previews/lavanta-market-poster.jpg" muted loop playsinline preload="metadata"></video>
-        </div>
-        <div class="apple-card-scrim" aria-hidden="true"></div>
-        <div class="apple-card-top">
-          <span>REALPROJEKT · EINZELHANDEL</span>
-          <h3>Lavanta Markt &amp; Paket</h3>
-        </div>
-        <div class="apple-card-bottom">
-          <span>Gailingen am Hochrhein</span>
-          <span class="apple-card-go">Website öffnen ↗</span>
-        </div>
-      </a>
+      <div class="ed-works-grid">
+        <a href="projects/lavanta-market/index.html" target="_blank" rel="noopener" class="ed-work-item" data-video-card>
+          <div class="ed-work-frame">
+            <img src="../assets/previews/lavanta-market-poster.jpg" alt="Lavanta Markt &amp; Paket Website" loading="lazy" />
+            <video src="../assets/previews/lavanta-market-preview.mp4" poster="../assets/previews/lavanta-market-poster.jpg" muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="ed-work-caption">
+            <div>
+              <h3>Lavanta Markt &amp; Paket</h3>
+              <span>Gailingen · Einzelhandel</span>
+            </div>
+            <span class="ed-work-go">Live ↗</span>
+          </div>
+        </a>
 
-      <!-- 2. Atelier KRAFT -->
-      <a href="projects/atelier-kraft/index.html" target="_blank" rel="noopener" class="apple-card" data-video-card>
-        <div class="apple-card-media">
-          <img src="../assets/previews/atelier-kraft-poster.jpg" alt="Atelier KRAFT Architektur Website" loading="lazy" />
-          <video src="../assets/previews/atelier-kraft-preview.mp4" poster="../assets/previews/atelier-kraft-poster.jpg" muted loop playsinline preload="metadata"></video>
-        </div>
-        <div class="apple-card-scrim" aria-hidden="true"></div>
-        <div class="apple-card-top">
-          <span>SHOWCASE · ARCHITEKTUR</span>
-          <h3>Atelier KRAFT Stuttgart</h3>
-        </div>
-        <div class="apple-card-bottom">
-          <span>Architektur &amp; Innenausbau</span>
-          <span class="apple-card-go">Website öffnen ↗</span>
-        </div>
-      </a>
+        <a href="projects/atelier-kraft/index.html" target="_blank" rel="noopener" class="ed-work-item" data-video-card>
+          <div class="ed-work-frame">
+            <img src="../assets/previews/atelier-kraft-poster.jpg" alt="Atelier KRAFT Architektur Website" loading="lazy" />
+            <video src="../assets/previews/atelier-kraft-preview.mp4" poster="../assets/previews/atelier-kraft-poster.jpg" muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="ed-work-caption">
+            <div>
+              <h3>Atelier KRAFT Stuttgart</h3>
+              <span>Stuttgart · Architektur &amp; Innenausbau</span>
+            </div>
+            <span class="ed-work-go">Live ↗</span>
+          </div>
+        </a>
 
-      <!-- 3. Brenner Kfz-Technik -->
-      <a href="projects/autohaus-brenner/index.html" target="_blank" rel="noopener" class="apple-card" data-video-card>
-        <div class="apple-card-media">
-          <img src="../assets/previews/autohaus-brenner-poster.jpg" alt="Brenner Kfz-Meisterbetrieb Website" loading="lazy" />
-          <video src="../assets/previews/autohaus-brenner-preview.mp4" poster="../assets/previews/autohaus-brenner-poster.jpg" muted loop playsinline preload="metadata"></video>
-        </div>
-        <div class="apple-card-scrim" aria-hidden="true"></div>
-        <div class="apple-card-top">
-          <span>SHOWCASE · MEISTERWERKSTATT</span>
-          <h3>Brenner Kfz-Technik</h3>
-        </div>
-        <div class="apple-card-bottom">
-          <span>Leonberg · Mit Preisrechner</span>
-          <span class="apple-card-go">Website öffnen ↗</span>
-        </div>
-      </a>
+        <a href="projects/autohaus-brenner/index.html" target="_blank" rel="noopener" class="ed-work-item" data-video-card>
+          <div class="ed-work-frame">
+            <img src="../assets/previews/autohaus-brenner-poster.jpg" alt="Brenner Kfz-Meisterbetrieb Website" loading="lazy" />
+            <video src="../assets/previews/autohaus-brenner-preview.mp4" poster="../assets/previews/autohaus-brenner-poster.jpg" muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="ed-work-caption">
+            <div>
+              <h3>Brenner Kfz-Technik</h3>
+              <span>Leonberg · Meisterwerkstatt</span>
+            </div>
+            <span class="ed-work-go">Live ↗</span>
+          </div>
+        </a>
+      </div>
 
-      <!-- 4. Konzept-Studie: Weber Sanitär -->
-      <a href="demos/weber-sanitaer.html" class="apple-card apple-card-concept">
-        <div class="apple-card-media">
-          <svg viewBox="0 0 360 200" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="360" height="200" fill="#101218" />
-            <rect x="24" y="54" width="312" height="20" rx="4" fill="#C9A96E" fill-opacity="0.18" stroke="#C9A96E" stroke-opacity="0.45" />
-            <rect x="34" y="61" width="116" height="6" rx="2" fill="#E6CF9C" />
-            <rect x="24" y="92" width="154" height="12" rx="3" fill="#F4F1EA" fill-opacity="0.9" />
-            <rect x="24" y="112" width="132" height="7" rx="2" fill="#A39E93" fill-opacity="0.45" />
-            <rect x="24" y="136" width="90" height="22" rx="6" fill="#C9A96E" />
-            <rect x="200" y="90" width="136" height="74" rx="8" fill="#18181D" stroke="rgba(244,241,234,0.12)" />
-            <rect x="216" y="106" width="58" height="5" rx="2" fill="#A39E93" fill-opacity="0.5" />
-            <rect x="216" y="120" width="98" height="12" rx="3" fill="#E6CF9C" />
-            <rect x="216" y="142" width="80" height="5" rx="2" fill="#A39E93" fill-opacity="0.35" />
-          </svg>
+      <div class="ed-studies-block">
+        <span class="ed-index">KONZEPT-STUDIEN (LIVE TESTBAR)</span>
+        <div class="ed-studies-table">
+          <a href="demos/weber-sanitaer.html" class="ed-study-row">
+            <span class="ed-study-num">01</span>
+            <strong>Weber Sanitär &amp; Heizung</strong>
+            <span class="ed-study-meta">Handwerk · Gerlingen · 24h Notdienst · 0,6 s</span>
+            <span class="ed-study-go">Studie öffnen →</span>
+          </a>
+          <a href="demos/osteria-vela.html" class="ed-study-row">
+            <span class="ed-study-num">02</span>
+            <strong>Osteria Vela</strong>
+            <span class="ed-study-meta">Gastronomie · Stuttgart · Mobile Abendkarte · 0,7 s</span>
+            <span class="ed-study-go">Studie öffnen →</span>
+          </a>
+          <a href="demos/praxis-keller.html" class="ed-study-row">
+            <span class="ed-study-num">03</span>
+            <strong>Zahnarztpraxis Dr. Keller</strong>
+            <span class="ed-study-meta">Arztpraxis · Leonberg · Terminführung · 0,5 s</span>
+            <span class="ed-study-go">Studie öffnen →</span>
+          </a>
         </div>
-        <div class="apple-card-scrim" aria-hidden="true"></div>
-        <div class="apple-card-top">
-          <span>KONZEPT-STUDIE · HANDWERK</span>
-          <h3>Weber Sanitär &amp; Heizung</h3>
-        </div>
-        <div class="apple-card-bottom">
-          <span>Gerlingen · 24h Notdienst · 0,6 s</span>
-          <span class="apple-card-go">Studie öffnen →</span>
-        </div>
-      </a>
-
-      <!-- 5. Konzept-Studie: Osteria Vela -->
-      <a href="demos/osteria-vela.html" class="apple-card apple-card-concept">
-        <div class="apple-card-media">
-          <svg viewBox="0 0 360 200" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="360" height="200" fill="#121613" />
-            <rect x="130" y="54" width="100" height="7" rx="2" fill="#C9A96E" fill-opacity="0.72" />
-            <rect x="86" y="72" width="188" height="14" rx="3" fill="#F4F1EA" fill-opacity="0.92" />
-            <line x1="30" y1="104" x2="330" y2="104" stroke="rgba(244,241,234,0.14)" />
-            <rect x="30" y="120" width="132" height="7" rx="2" fill="#F4F1EA" fill-opacity="0.72" />
-            <rect x="188" y="120" width="132" height="7" rx="2" fill="#F4F1EA" fill-opacity="0.72" />
-            <rect x="30" y="138" width="108" height="5" rx="2" fill="#C9A96E" fill-opacity="0.55" />
-            <rect x="188" y="138" width="108" height="5" rx="2" fill="#C9A96E" fill-opacity="0.55" />
-            <rect x="122" y="160" width="116" height="22" rx="11" fill="#C9A96E" />
-          </svg>
-        </div>
-        <div class="apple-card-scrim" aria-hidden="true"></div>
-        <div class="apple-card-top">
-          <span>KONZEPT-STUDIE · GASTRONOMIE</span>
-          <h3>Osteria Vela</h3>
-        </div>
-        <div class="apple-card-bottom">
-          <span>Stuttgart · Mobile Abendkarte · 0,7 s</span>
-          <span class="apple-card-go">Studie öffnen →</span>
-        </div>
-      </a>
-
-      <!-- 6. Konzept-Studie: Zahnarztpraxis Dr. Keller -->
-      <a href="demos/praxis-keller.html" class="apple-card apple-card-concept">
-        <div class="apple-card-media">
-          <svg viewBox="0 0 360 200" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="360" height="200" fill="#111616" />
-            <rect x="26" y="58" width="116" height="7" rx="2" fill="#F4F1EA" fill-opacity="0.65" />
-            <rect x="264" y="54" width="68" height="15" rx="7" fill="#C9A96E" />
-            <rect x="26" y="88" width="160" height="13" rx="3" fill="#F4F1EA" fill-opacity="0.92" />
-            <rect x="26" y="110" width="138" height="7" rx="2" fill="#A39E93" fill-opacity="0.45" />
-            <rect x="208" y="82" width="124" height="94" rx="10" fill="#181C1D" stroke="rgba(244,241,234,0.12)" />
-            <rect x="222" y="96" width="96" height="12" rx="3" fill="#C9A96E" fill-opacity="0.22" />
-            <rect x="222" y="116" width="96" height="12" rx="3" fill="rgba(244,241,234,0.08)" />
-            <rect x="222" y="136" width="96" height="12" rx="3" fill="rgba(244,241,234,0.08)" />
-            <rect x="222" y="154" width="96" height="12" rx="4" fill="#C9A96E" />
-          </svg>
-        </div>
-        <div class="apple-card-scrim" aria-hidden="true"></div>
-        <div class="apple-card-top">
-          <span>KONZEPT-STUDIE · ARZTPRAXIS</span>
-          <h3>Zahnarztpraxis Dr. Keller</h3>
-        </div>
-        <div class="apple-card-bottom">
-          <span>Leonberg · Terminführung · 0,5 s</span>
-          <span class="apple-card-go">Studie öffnen →</span>
-        </div>
-      </a>
-
-      <!-- 7. Next Client Editorial Slot -->
-      <a href="studio.html" class="apple-card apple-card-editorial">
-        <div class="apple-card-top">
-          <span>07 / NÄCHSTES FLAGSHIP</span>
-          <h3>Ihr Unternehmen an dieser Stelle.</h3>
-        </div>
-        <p class="apple-editorial-note">
-          Planen Sie Ihre Struktur direkt im visuellen Website-Studio oder wählen Sie aus 96 Branchen-Architekturen.
-        </p>
-        <div class="apple-card-bottom">
-          <span>5–14 Werktage Umsetzung</span>
-          <span class="apple-card-go">Im Studio planen →</span>
-        </div>
-      </a>
+      </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       04. ABLAUF — STICKY SCROLL REVEAL
+       04. ABLAUF — UNBOXED 4-COLUMN ARCHITECTURAL PROCESS GRID
        ====================================================================== -->
-  <section class="section-dark section-pad section-hairline-top" id="prozess">
-    <div class="container">
-      <div class="section-head-split" data-reveal>
+  <section class="ed-section" id="prozess">
+    <div class="ed-container">
+      <div class="ed-head">
         <div>
-          <span class="eyebrow">03 / ARBEITSWEISE</span>
-          <h2 class="section-heading">Strukturiert vom ersten Check bis zum <span class="serif-accent">Go-Live.</span></h2>
+          <span class="ed-index">03 / ABLAUF</span>
+          <h2 class="ed-title">Strukturiert vom ersten Check bis zum Go-Live.</h2>
         </div>
-        <p class="section-lead">
+        <p class="ed-lead">
           Kein monatelanges Agentur-Projekt und keine unklaren Abstimmungen – vier verbindliche Phasen mit sichtbaren Zwischenergebnissen.
         </p>
       </div>
 
-      <div class="sticky-reveal-grid">
-        <div class="sticky-steps-col">
-          <div class="sticky-step is-active" data-sticky-step="0">
-            <span class="sticky-num">01 / ANALYSE &amp; POSITIONIERUNG</span>
-            <h3>Schwachstellen klar benennen.</h3>
-            <p>Wir prüfen Ihre aktuelle Seite oder Ihren lokalen Wettbewerb in Gerlingen und Stuttgart: Ladezeit, mobile Lesbarkeit, SSL-Status und Google-Auffindbarkeit.</p>
-          </div>
-          <div class="sticky-step" data-sticky-step="1">
-            <span class="sticky-num">02 / ARCHITEKTUR &amp; ENTWURF</span>
-            <h3>Sehen, bevor gebaut wird.</h3>
-            <p>Sie erhalten frühzeitig einen konkreten Design-Entwurf mit sauberer Typografie, klarer Seitenstruktur und auf Ihre Kunden abgestimmten Texten.</p>
-          </div>
-          <div class="sticky-step" data-sticky-step="2">
-            <span class="sticky-num">03 / PRÄZISIONS-ENTWICKLUNG</span>
-            <h3>Schnell, mobil und DSGVO-sauber.</h3>
-            <p>Wir setzen die Website handwerklich sauber um – ohne aufgeblähte Plugins, optimiert auf unter 0,8 Sekunden Ladezeit und perfekte Smartphone-Bedienung.</p>
-          </div>
-          <div class="sticky-step" data-sticky-step="3">
-            <span class="sticky-num">04 / GO-LIVE &amp; BETREUUNG</span>
-            <h3>Veröffentlichung ohne Technik-Stress.</h3>
-            <p>Domain-Anbindung, SSL-Zertifikat, Google-Indexierung und auf Wunsch laufende Pflege durch CAPTAN – ein direkter Ansprechpartner für alles.</p>
-          </div>
+      <div class="ed-process-grid">
+        <div class="ed-process-step">
+          <span class="ed-step-num">01</span>
+          <h3>Analyse &amp; Positionierung</h3>
+          <p>Wir prüfen Ihre aktuelle Seite oder Ihren lokalen Wettbewerb in Gerlingen und Stuttgart: Ladezeit, mobile Lesbarkeit, SSL-Status und Google-Auffindbarkeit.</p>
         </div>
 
-        <aside class="sticky-visual-col" aria-live="polite">
-          <div class="sticky-stage" id="stickyProcessStage" data-active-step="0">
-            <div class="sticky-panel sp-0 is-visible">
-              <span class="sp-label">PHASE 01 · IST-ANALYSE</span>
-              <div class="sp-audit-rows">
-                <div><span>Mobile Nutzbarkeit</span><strong>Geprüft</strong></div>
-                <div><span>Core Web Vitals (LCP)</span><strong>Ziel &lt; 0,8 s</strong></div>
-                <div><span>Local SEO &amp; Maps</span><strong>Potenzial ermittelt</strong></div>
-                <div><span>SSL / DSGVO Basis</span><strong>Checkliste erstellt</strong></div>
-              </div>
-            </div>
-            <div class="sticky-panel sp-1">
-              <span class="sp-label">PHASE 02 · DESIGN SYSTEM</span>
-              <div class="sp-type-card">
-                <div class="sp-type-hero">Aa</div>
-                <p>Typografie-Hierarchie · 8pt Raster · Kontrollierte Kontraste</p>
-              </div>
-            </div>
-            <div class="sticky-panel sp-2">
-              <span class="sp-label">PHASE 03 · CLEAN CODE</span>
-              <div class="sp-speed-card">
-                <strong>99</strong>
-                <span>LIGHTHOUSE PERFORMANCE · 0 TRACKER</span>
-              </div>
-            </div>
-            <div class="sticky-panel sp-3">
-              <span class="sp-label">PHASE 04 · LAUNCH &amp; CARE</span>
-              <div class="sp-live-card">
-                <span class="status-dot"></span>
-                <strong>https://ihr-betrieb.de ist live</strong>
-                <small>HTTPS aktiv · Sitemap indexiert · Backups laufen</small>
-              </div>
-            </div>
-          </div>
-        </aside>
+        <div class="ed-process-step">
+          <span class="ed-step-num">02</span>
+          <h3>Architektur &amp; Entwurf</h3>
+          <p>Sie erhalten frühzeitig einen konkreten Design-Entwurf mit sauberer Typografie, klarer Seitenstruktur und auf Ihre Kunden abgestimmten Texten.</p>
+        </div>
+
+        <div class="ed-process-step">
+          <span class="ed-step-num">03</span>
+          <h3>Präzisions-Entwicklung</h3>
+          <p>Wir setzen die Website handwerklich sauber um – ohne aufgeblähte Plugins, optimiert auf unter 0,8 Sekunden Ladezeit und perfekte Smartphone-Bedienung.</p>
+        </div>
+
+        <div class="ed-process-step">
+          <span class="ed-step-num">04</span>
+          <h3>Go-Live &amp; Betreuung</h3>
+          <p>Domain-Anbindung, SSL-Zertifikat, Google-Indexierung und auf Wunsch laufende Pflege durch CAPTAN – ein direkter Ansprechpartner für alles.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       05. TRANSPARENTE PAKETE (CHAMPAGNE-OBSIDIAN LUXURY PRICING)
+       05. PAKETE — UNBOXED 3-COLUMN ARCHITECTURAL PRICING LEDGER
        ====================================================================== -->
-  <section class="section-dark section-pad section-hairline-top" id="pakete">
-    <div class="container">
-      <div class="section-head-split" data-reveal>
+  <section class="ed-section" id="pakete">
+    <div class="ed-container">
+      <div class="ed-head">
         <div>
-          <span class="eyebrow">04 / INVESTITION</span>
-          <h2 class="section-heading">Klare Pakete. Keine <span class="serif-accent">versteckten</span> Kosten.</h2>
+          <span class="ed-index">04 / PAKETE</span>
+          <h2 class="ed-title">Klare Pakete.<br />Keine versteckten Kosten.</h2>
         </div>
-        <p class="section-lead">
+        <p class="ed-lead">
           Sie wissen vor Projektstart verbindlich, welche Leistungen enthalten sind, wann wir live gehen und was Ihr Auftritt kostet.
         </p>
       </div>
 
-      <div class="pricing-grid" data-glow-group>
-        <!-- Starter -->
-        <article class="price-card" data-glow-card data-reveal>
-          <span class="price-tier">STARTER · BASIS-PRÄSENZ</span>
-          <div class="price-amount">ab 690 € <span>*</span></div>
-          <p class="price-desc">Der kompakte, professionelle Einstieg für Handwerker, Dienstleister und lokale Geschäfte.</p>
-          <ul class="price-list">
+      <div class="ed-pricing-grid">
+        <article class="ed-price-col">
+          <div class="ed-price-top">
+            <span class="ed-index">STARTER · BASIS-PRÄSENZ</span>
+          </div>
+          <div class="ed-price-amount">ab 690 € <span>*</span></div>
+          <p class="ed-price-desc">Der kompakte, professionelle Einstieg für Handwerker, Dienstleister und lokale Geschäfte.</p>
+          <ul class="ed-price-list">
             <li>Moderne One-Pager-Website (alle Kerninfos auf einen Blick)</li>
             <li>Perfekt optimiert für Smartphone, Tablet &amp; Desktop</li>
             <li>Kontaktformular, Klick-zum-Anrufen &amp; Google Maps</li>
             <li>SSL-Zertifikat &amp; Struktur für Impressum &amp; Datenschutz</li>
             <li>Fertigstellung in ca. 5–7 Werktagen</li>
           </ul>
-          <a href="studio.html?preset=handwerk" data-open-preset="handwerk" class="btn btn-hairline-dark">Im Studio starten →</a>
+          <a href="studio.html?preset=handwerk" data-open-preset="handwerk" class="ed-btn-outline">Im Studio starten →</a>
         </article>
 
-        <!-- Business (Featured Champagne Gold Border) -->
-        <article class="price-card featured" data-glow-card data-reveal data-delay="1">
-          <div class="price-featured-head">
-            <span class="price-tier">BUSINESS · KOMPLETT-PAKET</span>
-            <span class="featured-tag">EMPFOHLEN</span>
+        <article class="ed-price-col is-featured">
+          <div class="ed-price-top">
+            <span class="ed-index">BUSINESS · KOMPLETT-PAKET</span>
+            <span class="ed-rec-label">EMPFOHLEN</span>
           </div>
-          <div class="price-amount">ab 1.290 € <span>*</span></div>
-          <p class="price-desc">Für Unternehmen, die lokal sichtbar wachsen und sich klar von Wettbewerbern abheben wollen.</p>
-          <ul class="price-list">
+          <div class="ed-price-amount">ab 1.290 € <span>*</span></div>
+          <p class="ed-price-desc">Für Unternehmen, die lokal sichtbar wachsen und sich klar von Wettbewerbern abheben wollen.</p>
+          <ul class="ed-price-list">
             <li>Mehrseitige Website (bis zu 5 maßgeschneiderte Unterseiten)</li>
             <li>Individuelle Struktur &amp; klare deutsche Texte</li>
             <li>Lokale Google-SEO-Optimierung (Region &amp; Branche)</li>
             <li>Optimierung Ihres Google Unternehmensprofils</li>
             <li>Persönliche Einweisung &amp; 30 Tage Support nach Launch</li>
           </ul>
-          <a href="studio.html?preset=tech" data-open-preset="tech" class="btn btn-light-solid">Business konfigurieren →</a>
+          <a href="studio.html?preset=tech" data-open-preset="tech" class="ed-btn-solid">Business konfigurieren →</a>
         </article>
 
-        <!-- Care -->
-        <article class="price-card" data-glow-card data-reveal data-delay="2">
-          <span class="price-tier">CARE &amp; WARTUNG (OPTIONAL)</span>
-          <div class="price-amount">39 € <span>/ Monat *</span></div>
-          <p class="price-desc">Verlässliche Betreuung nach dem Launch – monatlich flexibel kündbar.</p>
-          <ul class="price-list">
+        <article class="ed-price-col">
+          <div class="ed-price-top">
+            <span class="ed-index">CARE &amp; WARTUNG (OPTIONAL)</span>
+          </div>
+          <div class="ed-price-amount">39 € <span>/ Monat *</span></div>
+          <p class="ed-price-desc">Verlässliche Betreuung nach dem Launch – monatlich flexibel kündbar.</p>
+          <ul class="ed-price-list">
             <li>Zuverlässiges Hosting- &amp; Domain-Management</li>
             <li>Laufende Sicherheitsupdates &amp; automatische Backups</li>
             <li>Kleinere Text-, Preis- oder Bildänderungen inklusive</li>
             <li>Direkter Support per E-Mail oder Telefon</li>
           </ul>
-          <a href="#kontakt" class="btn btn-hairline-dark">Betreuung anfragen</a>
+          <a href="#kontakt" class="ed-btn-outline">Betreuung anfragen</a>
         </article>
       </div>
 
-      <p class="legal-price-note">
+      <p class="ed-legal-note">
         * Alle angegebenen Preise sind Endpreise. Gemäß § 19 UStG (Kleinunternehmerregelung) wird keine Umsatzsteuer ausgewiesen.
       </p>
     </div>
   </section>
 
   <!-- ======================================================================
-       06. FAQ (DARK EDITORIAL ACCORDION)
+       06. FAQ — UNBOXED HAIRLINE ACCORDION
        ====================================================================== -->
-  <section class="section-dark section-pad section-hairline-top" id="faq">
-    <div class="container">
-      <div class="faq-layout">
-        <div data-reveal>
-          <span class="eyebrow">05 / HÄUFIGE FRAGEN</span>
-          <h2 class="section-heading">Kurz &amp; ehrlich <span class="serif-accent">beantwortet.</span></h2>
-          <p class="section-lead">Alles Wichtige zu Ablauf, Domain-Übernahme, Texten und DSGVO vorab geklärt.</p>
+  <section class="ed-section" id="faq">
+    <div class="ed-container">
+      <div class="ed-split-layout">
+        <div>
+          <span class="ed-index">05 / HÄUFIGE FRAGEN</span>
+          <h2 class="ed-title">Kurz &amp; ehrlich<br />beantwortet.</h2>
+          <p class="ed-lead" style="margin-top:20px;">Alles Wichtige zu Ablauf, Domain-Übernahme, Texten und DSGVO vorab geklärt.</p>
         </div>
 
-        <div class="faq-list" data-reveal data-delay="1">
+        <div class="ed-faq-list">
           <div class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
               <span>Wie lange dauert die Erstellung einer neuen Website?</span>
@@ -699,59 +499,59 @@
   </section>
 
   <!-- ======================================================================
-       07. KONTAKT / UNVERBINDLICHE WEBSITE-ANALYSE
+       07. KONTAKT — UNBOXED ARCHITECTURAL FORM
        ====================================================================== -->
-  <section class="section-dark section-pad section-hairline-top" id="kontakt">
-    <div class="container">
-      <div class="contact-grid">
-        <div data-reveal>
-          <span class="eyebrow">06 / KONTAKT</span>
-          <h2 class="section-heading">Unverbindliche Website-Analyse <span class="serif-accent">anfragen.</span></h2>
-          <p class="section-lead">
+  <section class="ed-section" id="kontakt">
+    <div class="ed-container">
+      <div class="ed-split-layout">
+        <div>
+          <span class="ed-index">06 / KONTAKT</span>
+          <h2 class="ed-title">Unverbindliche<br />Website-Analyse anfragen.</h2>
+          <p class="ed-lead" style="margin-top:20px;">
             Senden Sie uns Ihre aktuelle Webadresse – wir zeigen Ihnen kostenlos und konkret, wo Potenzial liegt und wie Ihr neuer Auftritt wirken kann.
           </p>
 
-          <dl class="contact-ledger">
+          <dl class="ed-contact-ledger">
             <div><dt>E-MAIL</dt><dd><a href="mailto:kontakt@bycaptan.de">kontakt@bycaptan.de</a></dd></div>
             <div><dt>REGION</dt><dd>Gerlingen · Stuttgart · Leonberg · Ditzingen</dd></div>
             <div><dt>ANTWORTZEIT</dt><dd>In der Regel innerhalb von 24 Stunden</dd></div>
           </dl>
         </div>
 
-        <form class="contact-form" id="analysisForm" data-reveal data-delay="1">
-          <div class="form-row-2">
-            <div class="field">
+        <form class="ed-form" id="analysisForm">
+          <div class="ed-form-row">
+            <div class="ed-field">
               <label for="f-name">Ihr Name *</label>
               <input id="f-name" name="name" type="text" placeholder="Max Mustermann" required />
             </div>
-            <div class="field">
+            <div class="ed-field">
               <label for="f-company">Unternehmen</label>
               <input id="f-company" name="company" type="text" placeholder="Musterbetrieb GmbH" />
             </div>
           </div>
 
-          <div class="form-row-2">
-            <div class="field">
+          <div class="ed-form-row">
+            <div class="ed-field">
               <label for="f-email">E-Mail oder Telefon *</label>
               <input id="f-email" name="email" type="text" placeholder="info@firma.de" required />
             </div>
-            <div class="field">
+            <div class="ed-field">
               <label for="f-website">Aktuelle Website (optional)</label>
               <input id="f-website" name="website" type="text" placeholder="www.ihre-website.de" />
             </div>
           </div>
 
-          <div class="field">
+          <div class="ed-field">
             <label for="f-msg">Wobei können wir helfen?</label>
-            <textarea id="f-msg" name="message" rows="4" placeholder="Kurze Info zu Ihrem Betrieb oder Wunschpaket..."></textarea>
+            <textarea id="f-msg" name="message" rows="3" placeholder="Kurze Info zu Ihrem Betrieb oder Wunschpaket..."></textarea>
           </div>
 
-          <div class="form-feedback" id="formFeedback" role="status"></div>
+          <div class="ed-form-feedback" id="formFeedback" role="status"></div>
 
-          <div class="form-actions-row">
-            <button type="submit" class="btn btn-light-solid">Kostenlose Analyse anfordern</button>
-            <a id="mailtoFallback" href="mailto:kontakt@bycaptan.de" class="btn btn-hairline-dark" style="display:none;">Per E-Mail senden →</a>
-            <a id="whatsappFallback" href="#" target="_blank" rel="noopener" class="btn btn-hairline-dark" style="display:none;">Per WhatsApp senden →</a>
+          <div class="ed-form-actions">
+            <button type="submit" class="ed-btn-solid">Kostenlose Analyse anfordern</button>
+            <a id="mailtoFallback" href="mailto:kontakt@bycaptan.de" class="ed-btn-outline" style="display:none;">Per E-Mail senden →</a>
+            <a id="whatsappFallback" href="#" target="_blank" rel="noopener" class="ed-btn-outline" style="display:none;">Per WhatsApp senden →</a>
           </div>
         </form>
       </div>
@@ -759,16 +559,21 @@
   </section>
 
   <!-- ======================================================================
-       FOOTER (Shared Across All 3 Pages)
+       FOOTER — PURE MONOCHROME ARCHITECTURAL FOOTER
        ====================================================================== -->
-  <footer class="site-footer section-dark section-hairline-top">
-    <div class="container">
-      <div class="footer-top">
-        <a href="#top" class="brand-link">
-          <img src="../assets/logos/captan-logo-horizontal-light.svg" alt="CAPTAN" style="height:22px;" />
+  <footer class="ed-footer">
+    <div class="ed-container">
+      <div class="ed-footer-top">
+        <a href="#top" class="brand-link" aria-label="CAPTAN Startseite">
+          <svg width="18" height="18" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M14 6H42V14H15V22.5H6V14L14 6Z" fill="#FFFFFF" />
+            <path d="M6 25.5H15V34H42V42H14L6 34V25.5Z" fill="#FFFFFF" />
+            <path d="M23 20H35L39 24L35 28H23V20Z" fill="#FFFFFF" />
+          </svg>
+          <span>CAPTAN</span>
         </a>
 
-        <nav class="footer-links" aria-label="Footer-Navigation">
+        <nav class="ed-footer-links" aria-label="Footer-Navigation">
           <a href="#leistungen">Leistungen</a>
           <a href="#referenzen">Referenzen</a>
           <a href="#prozess">Ablauf</a>
@@ -781,13 +586,13 @@
         </nav>
       </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 CAPTAN — Webdesign &amp; Digitale Präsenz</span>
-        <span>GERLINGEN · STUTTGART · KONTAKT@BYCAPTAN.DE</span>
+      <div class="ed-footer-bottom">
+        <span>© 2027 CAPTAN — Webdesign &amp; Digitale Präsenz</span>
+        <span>Gerlingen · Stuttgart · kontakt@bycaptan.de</span>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=20261231c"></script>
+  <script src="app.js?v=20270101d"></script>
 </body>
 </html>
